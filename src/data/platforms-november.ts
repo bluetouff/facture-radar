@@ -75,3 +75,18 @@ export const november12Platforms: Platform[] = [
   }
   return platform;
 });
+
+/** Admission datée du 19 novembre, relevée sur les documents DGFiP le 24. */
+export const november24Platforms: Platform[] = [expand({
+  slug: "ey", displayName: "EY Expertises & Transactions", officialName: "EY Expertises & Transactions", registeredAt: "2026-11-19",
+  summary: "Nouvelle entrée de l’annuaire des PA agréées. Le service français, ses tarifs et ses conditions d’activation restent à documenter auprès d’EY.",
+  targets: [], ecosystem: [],
+  importantUnknowns: ["Offre PA française et activation", "Prix et volumes", "Fonctions ouvertes en production", "API, formats, hébergement et restitution"],
+})].map(platform => {
+  for (const value of Object.values(platform)) {
+    if (value && typeof value === "object" && "checkedAt" in value) value.checkedAt = "2026-11-24";
+  }
+  platform.officialStatus.sourceIds = ["dgfip-list-20261124"];
+  platform.registeredAt.sourceIds = ["dgfip-list-20261124"];
+  return platform;
+});

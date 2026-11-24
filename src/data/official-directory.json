@@ -1,10 +1,10 @@
 {
-  "snapshotDate": "2026-11-18",
+  "snapshotDate": "2026-11-24",
   "sourcePage": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
   "approvedSource": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_rapport_audit.xlsx",
-  "pendingSource": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_test_interop.xlsx",
-  "approvedSha256": "d90846ee6c67cc5d8faa9124335d9ddffdf537832637b740e17871f39540d503",
-  "pendingSha256": "65c96830044f977de227c368e550909f1eea7ca129c784aacabcc5f60f8e09e7",
+  "pendingSource": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_test_interop.ods",
+  "approvedSha256": "2d81b61301f117295b125a3c81cf9b626526108ed796d14bff40a35e2a6c5356",
+  "pendingSha256": "0df7fb47a64d9db34e08f8c72e17462c2f940749a8b5c9f8bd1448036b623062",
   "approved": [
     {
       "name": "@GP",
@@ -16,7 +16,7 @@
       "registeredAt": "2025-12-11"
     },
     {
-      "name": "A-Cube",
+      "name": "A-CUBE",
       "street": "via Pisani Vittor 20, Milan",
       "postalCode": "20124",
       "city": "Italie",
@@ -202,7 +202,7 @@
       "city": "Luxembourg",
       "website": "https://befresh.lu/",
       "contact": "info@befresh.lu",
-      "registeredAt": "En attente"
+      "registeredAt": "2026-10-12"
     },
     {
       "name": "BILLIT",
@@ -268,7 +268,7 @@
       "registeredAt": "2025-12-18"
     },
     {
-      "name": "CHAINTRUST by Visma",
+      "name": "CHAINTRUST BY VISMA",
       "street": "9 rue des Colonnes",
       "postalCode": "75002",
       "city": "Paris",
@@ -457,7 +457,7 @@
       "registeredAt": "2026-01-08"
     },
     {
-      "name": "EEZI powered by VAT IT",
+      "name": "Eezi-powered by VAT IT",
       "street": "29-31 Boulevard de le Paix",
       "postalCode": "78100",
       "city": "SaintGermain-en-Laye",
@@ -529,6 +529,15 @@
       "registeredAt": "2025-12-22"
     },
     {
+      "name": "EY Expertises & Transactions",
+      "street": "1-2 place des saisons",
+      "postalCode": "92400",
+      "city": "Courbevoie",
+      "website": "https://www.ey.com/fr_fr",
+      "contact": "pdp.ey@fr.ey.com",
+      "registeredAt": "2026-11-19"
+    },
+    {
       "name": "FACNOTE PDP",
       "street": "Sky Center La Marseille 2B Bd Euroméditerranée",
       "postalCode": "13002",
@@ -544,7 +553,7 @@
       "city": "Lyon",
       "website": "https://www.factureapp.com/",
       "contact": "contact@facturesapp.com",
-      "registeredAt": "En attente"
+      "registeredAt": "2026-10-09"
     },
     {
       "name": "FIDUCIAL CLOUD",
@@ -691,6 +700,15 @@
       "registeredAt": "2026-01-09"
     },
     {
+      "name": "Inexchange ApS",
+      "street": "Østre Fælledvej 8, Nørresundby",
+      "postalCode": "9400",
+      "city": "Danemark",
+      "website": "https://mysupply.dk/en",
+      "contact": "info@mysupply.dk",
+      "registeredAt": "2026-03-03"
+    },
+    {
       "name": "INFOLOGIC",
       "street": "99 Avenue de Lyon",
       "postalCode": "26500",
@@ -769,7 +787,7 @@
       "city": "La Ciotat",
       "website": "https://www.kalanda.net/",
       "contact": "kalandaefacture@kalanda.net",
-      "registeredAt": "En attente"
+      "registeredAt": "2026-10-09"
     },
     {
       "name": "KLEKOON",
@@ -815,15 +833,6 @@
       "website": "https://village-connecte.fr/",
       "contact": "contact-pdp@coaxis.com",
       "registeredAt": "2026-01-08"
-    },
-    {
-      "name": "Legalinvoice by Tinexta Infocert",
-      "street": "Piazzale Flaminio 1B, Rome",
-      "postalCode": "00196",
-      "city": "Italie",
-      "website": "https://www.infocert.it/",
-      "contact": "pdp@infocert.it",
-      "registeredAt": "2026-04-13"
     },
     {
       "name": "LOGILEC",
@@ -886,7 +895,7 @@
       "city": "Rillieux-la-Pape",
       "website": "https://dailyapps.fr/",
       "contact": "m.cure@my-eddy.fr",
-      "registeredAt": "En attente"
+      "registeredAt": "2026-10-12"
     },
     {
       "name": "MY FITECO",
@@ -914,15 +923,6 @@
       "website": "https://www.kinexo.fr/",
       "contact": "contact@kinexo.fr",
       "registeredAt": "2026-01-15"
-    },
-    {
-      "name": "MySupply Aps",
-      "street": "Østre Fælledvej 8, Nørresundby",
-      "postalCode": "9400",
-      "city": "Danemark",
-      "website": "https://mysupply.dk/en",
-      "contact": "info@mysupply.dk",
-      "registeredAt": "2026-03-03"
     },
     {
       "name": "N2F PDP",
@@ -985,7 +985,7 @@
       "city": "Epagny Metz-Tessy",
       "website": "https://www.openbee.com/",
       "contact": "https://www.openbee.com/nous-contacter/",
-      "registeredAt": "2026-01-13"
+      "registeredAt": "2026-01-12"
     },
     {
       "name": "OPENTEXT",
@@ -1042,13 +1042,13 @@
       "registeredAt": "2026-01-13"
     },
     {
-      "name": "Ponsot Conseil Gestion",
+      "name": "PONSOT CONSEIL GESTION",
       "street": "185 Avenue Henri Mauriat",
       "postalCode": "13100",
       "city": "Aix-en-Provence",
       "website": "https://www.ponsotconseilgestion.com/",
       "contact": "contact@ponsotconseilgestion.com",
-      "registeredAt": "En attente"
+      "registeredAt": "2026-11-02"
     },
     {
       "name": "QONTO",
@@ -1312,7 +1312,7 @@
       "registeredAt": "2026-01-06"
     },
     {
-      "name": "Transalis Limited",
+      "name": "TRANSALIS LIMITED",
       "street": "Kyriakou Matsi 16, Nicosie",
       "postalCode": "1082",
       "city": "Chypre",
@@ -1393,7 +1393,7 @@
       "registeredAt": "2025-12-23"
     },
     {
-      "name": "WiseTech GLOBAL",
+      "name": "WISETECH",
       "street": "25 Bourke Road, Alexandria NSW 2015",
       "postalCode": "/",
       "city": "Australie",
@@ -1435,7 +1435,7 @@
       "city": "Paris",
       "website": "https://www.zefyr.net/",
       "contact": "facturation-electronique@zefyr.net",
-      "registeredAt": "En attente"
+      "registeredAt": "2026-11-02"
     }
   ],
   "pending": [
@@ -1454,14 +1454,6 @@
       "city": "Belgique",
       "website": "https://eaglessoft.com/",
       "contact": "info@eaglessoft.com"
-    },
-    {
-      "name": "EY Expertises & Transactions",
-      "street": "1-2 place des saisons",
-      "postalCode": "92400",
-      "city": "Courbevoie",
-      "website": "https://www.ey.com/fr_fr",
-      "contact": "pdp.ey@fr.ey.com"
     },
     {
       "name": "Sage Holding France",

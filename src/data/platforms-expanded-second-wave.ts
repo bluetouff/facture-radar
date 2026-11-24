@@ -213,13 +213,6 @@ export const secondWavePlatforms: Platform[] = [
     importantUnknowns: ["Volume exact du plan Starter", "Prix de production", "Hébergement exact", "Coût de l'archivage"],
   }),
   expand({
-    slug: "legalinvoice", displayName: "LegalInvoice", officialName: "Legalinvoice by Tinexta Infocert", registeredAt: "2026-04-13",
-    summary: "Plateforme internationale avec intégration ERP, signature, archivage et services de confiance.",
-    targets: ["pme", "eti", "ge"], ecosystem: ["ERP", "signature", "archivage", "API"],
-    sendsInvoices: documented(true, ["legalinvoice-api-2026", "legalinvoice-france-pa-2026"]), receivesInvoices: documented(true, ["legalinvoice-api-2026", "legalinvoice-france-pa-2026"]), eReporting: documented(true, ["legalinvoice-france-pa-2026"]), publicApi: documented({ available: true, includedInFree: null }, ["legalinvoice-api-2026"]), formats: documented(["Factur-X", "XML"], ["legalinvoice-api-2026", "legalinvoice-france-pa-2026"]), integrations: documented(["ERP", "signature électronique", "archivage", "API"], ["legalinvoice-api-2026", "legalinvoice-france-pa-2026"]),
-    importantUnknowns: ["Prix et volumes", "UBL et CII en France", "Hébergement", "Conditions de sortie"],
-  }),
-  expand({
     slug: "logilec", displayName: "LOGILEC", officialName: "LOGILEC", registeredAt: "2026-01-06",
     summary: "Hub EDI de l'écosystème E.Leclerc, traitant commandes et factures à grande échelle.",
     targets: ["eti", "ge"], ecosystem: ["E.Leclerc", "EDI", "GS1", "retail"],

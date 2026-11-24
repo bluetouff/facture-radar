@@ -304,7 +304,7 @@ export const thirdWavePlatforms: Platform[] = [
     slug: "officein", displayName: "OfficeIn", officialName: "OfficeIn", registeredAt: "2026-07-09",
     summary: "Outil de contrôle et de centralisation des factures fournisseurs destiné aux pharmacies.",
     targets: ["micro", "tpe", "pme"], ecosystem: ["pharmacie", "contrôle de remises", "factures fournisseurs", "banque"],
-    integrations: documented(["factures fournisseurs", "relevés bancaires", "logiciels de pharmacie"], ["officein-home-2026"]),
+    integrations: {"value":["factures fournisseurs","relevés bancaires","logiciels de pharmacie","Pennylane","MyUnisoft","Fulll","Inexweb","ZeenDoc"],"status":"documented","sourceIds":["officein-home-2026","officein-ios-20261124"],"checkedAt":"2026-11-24","note":"La description iOS de SAS Sylvestre nomme ces logiciels pour transmettre les factures depuis OfficeIn. Les conditions et le coût de chaque connexion, ainsi que leur portée pour les flux réglementaires de la PA, sont à confirmer dans l’offre retenue."},
     importantUnknowns: ["Réception réglementaire","Émission","E-reporting","Tarif actuel : 0 € HT/mois affiché avec une condition d’inscription avant le 1er septembre","Formats, restitution et certificat ISO applicable"],
 
     accountantAccess: {"value":true,"status":"documented","sourceIds":["officein-coffre-20261022"],"checkedAt":"2026-10-22","note":"La page du coffre-fort propose un espace comptable dédié. Les conditions d’activation et d’accès dans l’offre actuellement souscrite restent à confirmer."},
@@ -361,7 +361,9 @@ export const thirdWavePlatforms: Platform[] = [
     targets: ["pme", "eti", "ge"], ecosystem: ["trésorerie", "API", "ERP", "facturation"],
     pricing: paid(79, "Essential à partir de 79 € HT par mois, plus 0,08 € par facture", ["treso2-pricing-2026"]), sendsInvoices: documented(true, ["treso2-invoices-2026"]), receivesInvoices: documented(true, ["treso2-invoices-2026"]), eReporting: documented(true, ["treso2-invoices-2026"]), publicApi: {"value":{"available":true,"includedInFree":false},"status":"documented","sourceIds":["treso2-pricing-2026","treso2-faq-20261022"],"checkedAt":"2026-10-22","note":"La FAQ décrit une entrée JSON et la génération des formats réglementaires, ainsi qu’une sandbox annoncée disponible pour tester ses propres données. Les connexions passent par API ou échange de fichiers ; le prix et les conditions de l’intégration restent à confirmer dans l’offre souscrite."}, formats: documented(["Factur-X", "UBL", "CII"], ["treso2-invoices-2026"]), integrations: {"value":["API","ERP","trésorerie","Sage","SAP","Microsoft Dynamics","Cegid","Oracle","EBP","Infor","Blackline","échange de fichiers","template Excel"],"status":"documented","sourceIds":["treso2-invoices-2026","treso2-faq-20261022"],"checkedAt":"2026-10-22","note":"ERP et logiciels comptables nommés dans la FAQ. API ou échange de fichiers ; template Excel annoncé pour les structures sans ERP. La compatibilité de chaque version et le coût de raccordement restent à confirmer."},
     importantUnknowns: ["Nombre de factures incluses", "Coût d'installation", "Engagement", "Hébergement et sortie"],
-  }),
+
+"hostingCountries": {"value":["France"],"status":"declared","sourceIds":["treso2-faq-security-20261124"],"checkedAt":"2026-11-24","note":"La FAQ attribue l’hébergement de l’ensemble des données de la plateforme TRESO2 à Scaleway en France. Le service précis, le contrat et ses éventuelles qualifications restent à vérifier. La déclaration de souveraineté est celle de l’éditeur."}
+}),
   expand({
     slug: "ventya", displayName: "Ventya", officialName: "VENTYA", registeredAt: "2025-12-18",
     summary: "Plateforme française d'EDI et de facturation couvrant les flux fiscaux et le cycle de vie.",

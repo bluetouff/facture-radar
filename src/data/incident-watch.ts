@@ -7,7 +7,7 @@ import rawResearch from "./incident-research.json" with { type: "json" };
 import { incidentDateAfter } from "../lib/incident-dates.ts";
 
 export const INCIDENT_WATCH_SINCE = "2026-09-01";
-export const INCIDENT_WATCH_CHECKED_AT = "2026-11-18";
+export const INCIDENT_WATCH_CHECKED_AT = "2026-11-24";
 const timestamp = z.union([z.iso.datetime({ offset: true }), z.iso.date()]);
 export const incidentSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -1058,6 +1058,355 @@ const november18Coverage: Record<string, {platformSlug: string; sourceIds: strin
     "note": "L’API publique retourne une liste d’événements vide dans sa fenêtre glissante. L’historique depuis septembre reste limité aux sources disponibles."
   }
 };
+const november24Coverage: Record<string, {platformSlug: string; sourceIds: string[]; checkedAt: string; status: "partial" | "reviewed"; note: string}> = {
+  "sage": {
+    "platformSlug": "sage",
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "sourceIds": [
+      "sage-status-2026-09",
+      "sage-onboarding-20261010",
+      "sage-help-fr-20261020",
+      "sage-efacture-archivage-20261020",
+      "sage-8bsqk0rjwpg9-20261112",
+      "sage-jd8s1rx86v5q-20261112",
+      "sage-efacture-observation-20261112",
+      "sage-ctpq7mlgypct-20261116",
+      "sage-ciel-jfqdhfkzr7b7-20261118",
+      "sage-ciel-resolution-20261124"
+    ],
+    "note": "L’avis Ciel Données Mobiles Sage 50 France est clôturé le 19 novembre. Les avis bancaires Absa en Afrique du Sud, Barclays au Royaume-Uni et les produits de paie restent hors des flux de facturation français."
+  },
+  "pennylane": {
+    "platformSlug": "pennylane",
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "sourceIds": [
+      "pennylane-status-2026-09",
+      "pennylane-hn2l065z54hr-20261112",
+      "pennylane-chat-kcyb49qwcrz9-20261118",
+      "pennylane-rqvcqnkmj9bl-20261124",
+      "pennylane-zkc84xkj1gjr-20261124"
+    ],
+    "note": "Deux nouveaux avis sont annoncés résolus : assistance depuis le centre d’aide le 20 novembre, puis instabilité de l’ensemble de l’application le 23. Les services d’assistance et les échanges PA gardent leurs périmètres distincts."
+  },
+  "spendesk": {
+    "platformSlug": "spendesk",
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "sourceIds": [
+      "spendesk-watch-2026-09",
+      "spendesk-3ds-20261007",
+      "spendesk-3ds-resolution-20261101",
+      "spendesk-w7sbfw2qjzpt",
+      "spendesk-5q8bzzg6ck1j-20261112",
+      "spendesk-wpnb8hjn2hps-20261124",
+      "spendesk-hg4jqd2v02wh-20261124"
+    ],
+    "note": "Les avis des 19–20 et 23 novembre portent sur la livraison ou la réception des factures électroniques, sans pays explicitement nommé. Le journal conserve le caractère conditionnel de l’impact annoncé lors de la maintenance et les reprises déclarées."
+  },
+  "fulll": {
+    "platformSlug": "fulll",
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "sourceIds": [
+      "fulll-status-20261116",
+      "fulll-incident-1112385-20261112",
+      "fulll-incident-1115547-20261112",
+      "fulll-incident-1116653-20261112",
+      "fulll-incident-1116679-20261112",
+      "fulll-incident-1119878-20261112",
+      "fulll-incident-1120747-20261112",
+      "fulll-incident-1097346-20261101",
+      "fulll-incident-1089867-20261101",
+      "fulll-1129339-20261124"
+    ],
+    "note": "Le complément du 23 novembre clôt les ralentissements d’Image, Achats et Production Compta annoncés dans la notice du 16. Les notifications automatiques déjà publiées restent dédupliquées ; la PA n’est pas nommée dans cet avis."
+  },
+  "lucca": {
+    "platformSlug": "lucca",
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "sourceIds": [
+      "lucca-watch-2026-09",
+      "lucca-zhgqxpryvyj6-20261112"
+    ],
+    "note": "Le flux relu conserve les avis antérieurs et des maintenances planifiées. Le calendrier de maintenance reste distinct du journal des incidents."
+  },
+  "superpdp": {
+    "platformSlug": "superpdp",
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "sourceIds": [
+      "superpdp-watch-2026-09",
+      "superpdp-errors-20261105-20261112",
+      "superpdp-history-20261116",
+      "superpdp-history-20261118"
+    ],
+    "note": "Le flux courant ne fournit aucun avis dans la fenêtre consultée. Cette absence ne date pas la résolution de l’alerte historique d’erreurs 500 du 5 novembre."
+  },
+  "myunisoft": {
+    "platformSlug": "myunisoft",
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "sourceIds": [
+      "myunisoft-watch-2026-09"
+    ],
+    "note": "La collecte conserve les sept avis applicatifs déjà publiés, dont Gestion financière le 13 novembre. Les dates de calendrier et les dates propres aux notifications restent distinctes."
+  },
+  "agena3000": {
+    "platformSlug": "agena3000",
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "sourceIds": [
+      "agena3000-edi1-status-20261118",
+      "agena3000-edi2-status-20261118",
+      "agena-y7hfb5t177yh-20261118",
+      "agena-2vh0kgg58lk1-20261118",
+      "agena-3xz5m4shykqn-20261118",
+      "agena-php-20261118"
+    ],
+    "note": "Les trois incidents EDI historiques sont conservés. Les mises à jour préventives PHP et les renouvellements planifiés de certificat SSL de novembre restent hors du compteur des incidents."
+  },
+  "cecurity": {
+    "platformSlug": "cecurity",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "welyb-status-20261124",
+      "cecurity-sales-preparation-20261124",
+      "cecurity-status-20261118"
+    ],
+    "status": "partial",
+    "note": "Cecurity clôt le 23 novembre le blocage des factures de vente signalé le 18. Welyb signale séparément une perturbation du connecteur eFacture (statuts et nouvelles factures), sans date propre. Le RSS officiel annoncé sur la page renvoie encore 404 ; le suivi reste manuel."
+  },
+  "medius": {
+    "platformSlug": "medius",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "medius-capture-20261113-20261124",
+      "medius-status-20261124"
+    ],
+    "status": "partial",
+    "note": "Avis Capture du 13 novembre ajouté comme rattrapage, factures reçues par e-mail en Europe et aux États-Unis, sans portée PA française établie. Les notices Cloud17/30/34 du 23 présentes dans certains index restent différées : leurs liens renvoient le contenu de l’accueil lors de la lecture fraîche. Le RSS annoncé répond 404."
+  },
+  "dokapi": {
+    "platformSlug": "dokapi",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "dokapi-watch-2026-09"
+    ],
+    "status": "partial",
+    "note": "Flux officiel relu le 24 novembre. Les avis retrouvés conservent leurs dates de publication et de résolution ; les maintenances et les services hors du périmètre français sont qualifiés séparément."
+  },
+  "ecosio-intercom": {
+    "platformSlug": "ecosio-intercom",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "ecosio-intercom-watch-2026-09"
+    ],
+    "status": "partial",
+    "note": "Flux officiel relu le 24 novembre. Les avis retrouvés conservent leurs dates de publication et de résolution ; les maintenances et les services hors du périmètre français sont qualifiés séparément."
+  },
+  "veryswing": {
+    "platformSlug": "veryswing",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "veryswing-watch-2026-09"
+    ],
+    "status": "partial",
+    "note": "Flux officiel relu le 24 novembre. Les avis retrouvés conservent leurs dates de publication et de résolution ; les maintenances et les services hors du périmètre français sont qualifiés séparément."
+  },
+  "weproc": {
+    "platformSlug": "weproc",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "weproc-watch-2026-09"
+    ],
+    "status": "partial",
+    "note": "Flux officiel relu le 24 novembre. Les avis retrouvés conservent leurs dates de publication et de résolution ; les maintenances et les services hors du périmètre français sont qualifiés séparément."
+  },
+  "swile": {
+    "platformSlug": "swile",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "swile-status-20261101"
+    ],
+    "status": "partial",
+    "note": "Flux officiel relu le 24 novembre. Les avis retrouvés conservent leurs dates de publication et de résolution ; les maintenances et les services hors du périmètre français sont qualifiés séparément."
+  },
+  "fiskaltrust": {
+    "platformSlug": "fiskaltrust",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "fiskaltrust-watch-2026-09"
+    ],
+    "status": "partial",
+    "note": "Flux officiel relu le 24 novembre. Les avis retrouvés conservent leurs dates de publication et de résolution ; les maintenances et les services hors du périmètre français sont qualifiés séparément."
+  },
+  "blg": {
+    "platformSlug": "blg",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "blg-watch-2026-09"
+    ],
+    "status": "partial",
+    "note": "Flux officiel relu le 24 novembre. Les avis retrouvés conservent leurs dates de publication et de résolution ; les maintenances et les services hors du périmètre français sont qualifiés séparément."
+  },
+  "srci": {
+    "platformSlug": "srci",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "srci-microsoft-20261113-20261124"
+    ],
+    "status": "partial",
+    "note": "Avis historique du 13 novembre retrouvé : SRCI déclare iXBus disponible et prévient d’effets indirects possibles sur notifications e-mail ou connexion Microsoft. Cet avis ne décrit pas une interruption confirmée des flux PA."
+  },
+  "docoon": {
+    "platformSlug": "docoon",
+    "sourceIds": [
+      "divalto-erp-status-20261124",
+      "divalto-crm-status-20261124"
+    ],
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "note": "Divalto a annoncé la reprise des accès le 18 novembre sous surveillance. Son bandeau courant annonce des maintenances exceptionnelles ; la fin de l’investigation de sécurité reste non datée. Le service atteint est Divalto, raccordé à Docoon ; aucune atteinte à la PA Docoon n’est établie."
+  },
+  "esker": {
+    "platformSlug": "esker",
+    "sourceIds": [
+      "esker-status-2026-09",
+      "ar24-completion-20261101",
+      "esker-peppol-20261029-20261112",
+      "esker-status-20261116"
+    ],
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "note": "La lecture des quinze environnements TrustEsker ne présente aucun avis courant. Les avis historiques retirés conservent leurs états de clôture inconnus. Flux officiel relu le 24 novembre."
+  },
+  "avalara": {
+    "platformSlug": "avalara",
+    "sourceIds": [
+      "avalara-watch-2026-09",
+      "avalara-vat-20261116"
+    ],
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "note": "Flux officiel relu le 24 novembre. Les services et pays effectivement nommés déterminent la qualification ; la fenêtre fournie reste limitée."
+  },
+  "axway": {
+    "platformSlug": "axway",
+    "sourceIds": [
+      "axway-watch-2026-09"
+    ],
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "note": "Le nouvel avis Amplify Fusion du 17 novembre concerne le plan de contrôle américain et les journaux de transactions. Les flux de données sont annoncés actifs ; le périmètre PA France reste non établi, avis exclu du journal. Flux officiel relu le 24 novembre."
+  },
+  "flowie": {
+    "platformSlug": "flowie",
+    "sourceIds": [
+      "flowie-watch-2026-09"
+    ],
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "note": "Le flux officiel est vide. Le changelog primaire relu séparément reste à son entrée du 15 novembre, déjà intégrée à la fiche. Flux officiel relu le 24 novembre."
+  },
+  "invopop": {
+    "platformSlug": "invopop",
+    "sourceIds": [
+      "invopop-watch-2026-09"
+    ],
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "note": "Le flux conserve trois avis historiques ; le dernier, sur le traitement et le téléchargement de documents, est annoncé rétabli le 3 octobre. Flux officiel relu le 24 novembre."
+  },
+  "n2f": {
+    "platformSlug": "n2f",
+    "sourceIds": [
+      "n2f-watch-2026-09"
+    ],
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "note": "Le flux officiel répond avec une liste vide. Le webinaire du 10 décembre présente une feuille de route future, sans incident ni lancement supplémentaire qualifié. Flux officiel relu le 24 novembre."
+  },
+  "pitney-bowes": {
+    "platformSlug": "pitney-bowes",
+    "sourceIds": [
+      "pitney-bowes-watch-2026-09"
+    ],
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "note": "Les avis récents portent sur les API d’expédition et transporteurs, dont UPS et USPS ; leur lien avec PB Invoice Services France reste non documenté. Flux officiel relu le 24 novembre."
+  },
+  "storecove": {
+    "platformSlug": "storecove",
+    "sourceIds": [
+      "storecove-watch-2026-09"
+    ],
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "note": "Le flux valide ne retourne pas d’avis dans la fenêtre consultée ; ce résultat ne mesure pas la disponibilité de la PA. Flux officiel relu le 24 novembre."
+  },
+  "eezi": {
+    "platformSlug": "eezi",
+    "sourceIds": [
+      "eezi-watch-2026-09"
+    ],
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "note": "Flux officiel relu le 24 novembre. Les services et pays effectivement nommés déterminent la qualification ; la fenêtre fournie reste limitée."
+  },
+  "tungsten": {
+    "platformSlug": "tungsten",
+    "sourceIds": [
+      "tungsten-watch-2026-09",
+      "tungsten-email-20261112-20261116",
+      "tungsten-connect-20261117-20261118"
+    ],
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "note": "L’avis eInvoice Connect du 17 novembre annonce le retour des connexions et de l’API puis sa clôture. La page Europe ne détaille pas le périmètre français. Les maintenances RPA, Printix et eInvoice Network restent séparées. Flux officiel relu le 24 novembre."
+  },
+  "tiime": {
+    "platformSlug": "tiime",
+    "sourceIds": [
+      "tiime-watch-2026-09"
+    ],
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "note": "L’API publique retourne une liste d’événements vide dans sa fenêtre glissante. L’historique depuis septembre reste limité aux sources disponibles. Flux officiel relu le 24 novembre."
+  },
+  "ademico": {
+    "platformSlug": "ademico",
+    "sourceIds": [
+      "ademico-watch-2026-09"
+    ],
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "note": "Flux officiel relu le 24 novembre. Les services et pays effectivement nommés déterminent la qualification ; la fenêtre fournie reste limitée."
+  },
+  "sps-commerce": {
+    "platformSlug": "sps-commerce",
+    "sourceIds": [
+      "sps-status-20261020",
+      "sps-fulfillment-20261012",
+      "sps-fulfillment-product-20261020",
+      "sps-0l1110y8gs76-20261112"
+    ],
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "note": "Le flux conserve la résolution du 9 novembre sur le traitement des documents. Le périmètre de la PA française reste non précisé. Flux officiel relu le 24 novembre."
+  },
+  "abby": {
+    "platformSlug": "abby",
+    "sourceIds": [
+      "abby-status-20261112"
+    ],
+    "checkedAt": "2026-11-24",
+    "status": "partial",
+    "note": "Flux officiel relu le 24 novembre. Les services et pays effectivement nommés déterminent la qualification ; la fenêtre fournie reste limitée."
+  }
+};
 export const incidentCoverage = [
   ...initialIncidentCoverage,
   ...incidentFeeds.filter(feed => feed.platformSlugs.length && !initialIncidentCoverage.some(item => feed.platformSlugs.includes(item.platformSlug))).flatMap(feed => feed.platformSlugs.map(platformSlug => ({
@@ -1073,11 +1422,13 @@ export const incidentCoverage = [
   {"platformSlug": "sovos", "sourceIds": ["sovos-manual-status-2026-09", "sovos-emea-status-20261020"], "checkedAt": "2026-10-22", "status": "partial", "note": "Le portail EMEA relu le 22 octobre affiche les composants France opérationnels lors de la lecture et un historique récent vide. Sa profondeur demeure inconnue ; ce constat ponctuel ne permet pas d’établir l’historique depuis septembre. Le suivi reste manuel."},
   {"platformSlug": "atgp", "sourceIds": ["atgp-status-2026-09", "atgp-beefact-20261022", "atgp-final-20261101"], "checkedAt": "2026-11-01", "status": "partial", "note": "@GP annonce l’ensemble des services rétabli le 22 octobre à 19 h, après l’accès BEE-FACT annoncé le matin. Les traitements EDI sont restés actifs. L’éditeur attribue l’interruption à une mesure préventive et déclare ses systèmes et données épargnés."},
   {"platformSlug": "fulll", "sourceIds": ["fulll-incident-1097346-20261101", "fulll-incident-1089867-20261101"], "checkedAt": "2026-11-01", "status": "partial", "note": "Treize pages d’incidents du 16 septembre au 31 octobre ont été relues. Douze avis sont regroupés après exclusion d’un doublon Caisse. Les messages PA des 14 et 21 octobre sont séparés des autres composants et des reprises successives."},
+  ...Object.values(november24Coverage),
 ].map(item => {
   const previous = novemberCoverage[item.platformSlug];
   const november16 = november16Coverage[item.platformSlug];
-  const update = november18Coverage[item.platformSlug] ?? november16 ?? previous;
-  return update ? { ...item, ...update, sourceIds: [...new Set([...item.sourceIds, ...(previous?.sourceIds ?? []), ...(november16?.sourceIds ?? []), ...update.sourceIds])] } : item;
+  const november18 = november18Coverage[item.platformSlug];
+  const update = november24Coverage[item.platformSlug] ?? november18 ?? november16 ?? previous;
+  return update ? { ...item, ...update, sourceIds: [...new Set([...item.sourceIds, ...(previous?.sourceIds ?? []), ...(november16?.sourceIds ?? []), ...(november18?.sourceIds ?? []), ...update.sourceIds])] } : item;
 }).map((item, _index, items) => ({
   ...item,
   sourceIds: [...new Set(items.filter(candidate => candidate.platformSlug === item.platformSlug).flatMap(candidate => candidate.sourceIds))],
@@ -1091,16 +1442,18 @@ for (const item of incidentCoverage) {
 }
 export const incidentWatchLimit = "Ce journal réunit les avis des éditeurs, les notifications relayées et les revendications à confirmer. Chaque signalement précise son niveau de confirmation et le service concerné. Certains avis se recoupent. La couverture reste partielle ; l’évaluation de la disponibilité et de la sécurité exige aussi des mesures techniques et des audits.";
 export const securityReview = {
-  checkedAt: "2026-11-18",
+  checkedAt: "2026-11-24",
   status: "public_search_completed" as const,
   platformCount: incidentResearch.length,
-  note: "Recherche nominative des 159 PA actualisée le 18 novembre. Divalto confirme une cyberattaque sur ses services SaaS et une reprise sous surveillance. La réponse de ConsonanceWeb est relayée avec un périmètre et des volumes précisés. Le raccordement Divalto à Docoon est documenté. L’application affectée chez ConsonanceWeb reste non identifiée : le dossier demeure hors des fiches PA. Les huit avis précédents gardent leurs dates de publication. Les bulletins de vulnérabilités sont suivis hors du compteur des incidents.",
-  sourceIds: ["tradeshift-php-notice-20261022", "tradeshift-php-review-20261118", "axway-php-response-20261023", "axonaut-claim-20260629", "fiducial-security-20261001", "aife-vosfactures-reprise-20261004", "aife-vosfactures-20261002", "factuali-notification-relayed-20261001", "fuitesinfos-vosfactures-20261001", "fakturownia-security-20260929", "cert-fr-sap-20260908", "cert-fr-sap-20261013", "sap-patch-day-20261013", "blg-security-20260810", "frenchbreaches-welyb-20260915", "welyb-cecurity-integration", "frenchbreaches-zenfirst-20260917", "zenfirst-integration-20260920", "frenchbreaches-altagem-20260921", "altagem-iopole-integration-20260923", "frenchbreaches-faktus-20260919", "faktus-financement-20260923"],
+  note: "Recherche nominative des 159 PA courantes actualisée le 24 novembre, avec EY et l’historique LegalInvoice traités séparément. Les dix dossiers de sécurité sont relus. Le communiqué Maileva modifié le 19 précise la plainte et l’information des clients. Les accès Divalto restent documentés par leur avis du 18 ; les maintenances ultérieures sont séparées de l’investigation. Les bulletins de vulnérabilités SAP et Tradeshift restent hors du compteur des incidents.",
+  sourceIds: ["tradeshift-php-notice-20261022","tradeshift-php-review-20261118","axway-php-response-20261023","axonaut-claim-20260629","fiducial-security-20261001","aife-vosfactures-reprise-20261004","aife-vosfactures-20261002","factuali-notification-relayed-20261001","fuitesinfos-vosfactures-20261001","fakturownia-security-20260929","cert-fr-sap-20260908","cert-fr-sap-20261013","sap-patch-day-20261013","blg-security-20260810","frenchbreaches-welyb-20260915","welyb-cecurity-integration","frenchbreaches-zenfirst-20260917","zenfirst-integration-20260920","frenchbreaches-altagem-20260921","altagem-iopole-integration-20260923","frenchbreaches-faktus-20260919","faktus-financement-20260923","cert-fr-sap-20261110","tradeshift-java-notice-20261124"],
   findings: [
     {"platformSlug":"tradeshift","type":"vulnerability_advisory","title":"Tradeshift : revue PHP clôturée, prestataires confirmés","note":"L’avis du 18 novembre clôt la revue préventive : dernière confirmation prestataire reçue le 10. Tradeshift déclare sa plateforme, Babelway et la PA non affectés ; les applications web auxiliaires ont été corrigées le 21 octobre. Son investigation n’identifie pas d’exploitation réussie ou d’accès aux données clients.","sourceIds":["tradeshift-php-notice-20261022","tradeshift-php-review-20261118"]},
     {"platformSlug": "axway", "type": "vulnerability_advisory", "title": "Axway : correctifs PHP déclarés dans le cloud", "note": "Le Trust Center annonce le 23 octobre des environnements cloud corrigés. Les clients utilisant PHP dans leurs installations sont invités à vérifier les mises à jour. Cet avis préventif reste distinct d’un signalement de compromission.", "sourceIds": ["axway-php-response-20261023"]},
     { platformSlug: "axonaut", type: "outside_period" as const, title: "Clients Axonaut : revendication publiée en juin", note: "FrenchBreaches rapporte le 29 juin une revendication de documents attribués à huit entreprises clientes d’Axonaut. L’authenticité, le point d’accès et une compromission de l’éditeur restent à confirmer. La publication est antérieure au 1er septembre et reste hors du journal de la période.", sourceIds: ["axonaut-claim-20260629"] },
-    { platformSlug: "sap", type: "vulnerability_advisory" as const, title: "SAP : correctifs de sécurité d’octobre", note: "Le CERT-FR publie le 13 octobre un avis sur plusieurs produits SAP. Le Patch Day de l’éditeur décrit les correctifs de différents composants, dont Cloud Connector, NetWeaver et S/4HANA. L’impact sur la PA française doit être documenté séparément ; ces bulletins restent hors du compteur des incidents.", sourceIds: ["cert-fr-sap-20261013", "sap-patch-day-20261013"] },
+    {"platformSlug":"sap","type":"vulnerability_advisory","title":"SAP : correctifs de sécurité d’octobre et novembre","note":"Les avis CERT-FR des 13 octobre et 10 novembre recensent des vulnérabilités de plusieurs produits SAP, dont NetWeaver, ABAP et Gateway, avec renvoi aux correctifs de l’éditeur. Le complément de novembre est un bulletin de vulnérabilités, pas un signalement d’incident affectant la PA française.","sourceIds":["cert-fr-sap-20261013","sap-patch-day-20261013","cert-fr-sap-20261110"]},
+
+    {"platformSlug":"tradeshift","type":"vulnerability_advisory","title":"Tradeshift : atténuations Java4Shell appliquées, prestataires en revue","note":"Dans son avis du 18 novembre, Tradeshift déclare des atténuations appliquées à sa plateforme, Babelway et la PA française pour CVE-2026-114938, avec fournisseurs tiers encore en revue. Son investigation ne trouve pas de preuve d’exploitation. Cet avis préventif reste séparé de la revue PHP clôturée et du compteur des incidents.","sourceIds":["tradeshift-java-notice-20261124"]},
   ],
 };
 export function incidentsForPlatform(slug: string) {

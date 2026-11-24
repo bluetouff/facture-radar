@@ -104,17 +104,17 @@ test("le manifeste et les ressources couvrent tout le corpus public", () => {
     questions: 25,
     enrichedPlatforms: 159,
     approvedPlatforms: 159,
-    pendingPlatforms: 6,
+    pendingPlatforms: 5,
     journeys: 159,
     invoiceRoutes: 6,
     directRoutingOptions: 3,
-    sources: 717,
-    incidentNotices: 161,
+    sources: 743,
+    incidentNotices: 170,
     observedPublicSites: 11,
   });
   const directory = getResourceByUri("pacheck://corpus/official-directory", revision) as { approved: unknown[]; pending: unknown[] };
   assert.equal(directory.approved.length, 159);
-  assert.equal(directory.pending.length, 6);
+  assert.equal(directory.pending.length, 5);
   assert.equal(getResourceByUri("file:///etc/passwd", revision), null);
 });
 

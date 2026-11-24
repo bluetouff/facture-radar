@@ -234,7 +234,7 @@
     "firstReportedAt": "2026-09-01T09:51:27Z",
     "resolutionReportedAt": "2026-09-01T11:31:26Z",
     "updatedAt": "2026-09-01T11:31:26Z",
-    "checkedAt": "2026-10-22",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "weproc-peppol-20260901-source"
     ],
@@ -254,7 +254,7 @@
     "firstReportedAt": "2026-09-01T07:29:28Z",
     "resolutionReportedAt": "2026-09-01T07:34:28Z",
     "updatedAt": "2026-09-01T07:34:28Z",
-    "checkedAt": "2026-10-22",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "weproc-piste-20260901-source"
     ],
@@ -274,7 +274,7 @@
     "firstReportedAt": "2026-09-16T06:58:00Z",
     "resolutionReportedAt": "2026-09-16T09:14:18Z",
     "updatedAt": "2026-09-16T09:14:18Z",
-    "checkedAt": "2026-10-22",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "dokapi-emails-20260916-source"
     ],
@@ -539,7 +539,7 @@
     "firstReportedAt": "2026-09-15",
     "resolutionReportedAt": null,
     "updatedAt": "2026-09-15",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "frenchbreaches-welyb-20260915",
       "frenchbreaches-welyb-20260915-relecture-20261112",
@@ -613,7 +613,7 @@
     "firstReportedAt": "2026-09-17",
     "resolutionReportedAt": null,
     "updatedAt": "2026-09-17",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "frenchbreaches-zenfirst-20260917",
       "frenchbreaches-zenfirst-20260917-relecture-20261112",
@@ -635,7 +635,7 @@
     "firstReportedAt": "2026-09-21T10:27:53Z",
     "resolutionReportedAt": "2026-09-21T12:13:23Z",
     "updatedAt": "2026-09-21T12:13:23Z",
-    "checkedAt": "2026-10-22",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "ecosio-france-20260921-source"
     ],
@@ -715,7 +715,7 @@
     "firstReportedAt": "2026-09-21",
     "resolutionReportedAt": null,
     "updatedAt": "2026-09-21",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "frenchbreaches-altagem-20260921",
       "cyberattaque-altagem-20260921",
@@ -746,7 +746,7 @@
     "firstReportedAt": "2026-09-19",
     "resolutionReportedAt": null,
     "updatedAt": "2026-09-20",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "frenchbreaches-faktus-20260919",
       "frenchbreaches-faktus-20260919-relecture-20261112",
@@ -836,7 +836,7 @@
     "firstReportedAt": "2026-09-25T13:28:00Z",
     "resolutionReportedAt": "2026-09-25T15:13:28Z",
     "updatedAt": "2026-09-25T15:13:28Z",
-    "checkedAt": "2026-10-22",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "weproc-incident-1073900"
     ],
@@ -1010,7 +1010,7 @@
     "firstReportedAt": "2026-10-01",
     "resolutionReportedAt": null,
     "updatedAt": "2026-10-01",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "factuali-notification-relayed-20261001",
       "fuitesinfos-vosfactures-20261001",
@@ -1128,7 +1128,7 @@
     "firstReportedAt": "2026-10-03T07:40:00Z",
     "resolutionReportedAt": "2026-10-03T13:24:28Z",
     "updatedAt": "2026-10-03T13:24:28Z",
-    "checkedAt": "2026-10-22",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "weproc-incident-1080572",
       "weproc-incident-1080599",
@@ -1195,7 +1195,7 @@
     "firstReportedAt": "2026-10-01",
     "resolutionReportedAt": null,
     "updatedAt": "2026-10-01",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "fiducial-security-20261001",
       "fiducial-security-20261001-relecture-20261112",
@@ -1281,7 +1281,7 @@
     "firstReportedAt": "2026-10-07T08:12:00Z",
     "resolutionReportedAt": "2026-10-07T08:17:28Z",
     "updatedAt": "2026-10-07T08:17:28Z",
-    "checkedAt": "2026-10-22",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "weproc-incident-1083848"
     ],
@@ -1600,11 +1600,12 @@
     "firstReportedAt": null,
     "resolutionReportedAt": null,
     "updatedAt": null,
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "welyb-status-20261101",
       "welyb-status-20261112",
-      "welyb-status-20261118"
+      "welyb-status-20261118",
+      "welyb-status-20261124"
     ],
     "limitations": "La rubrique reste sans date propre. La première copie conservée le 14 octobre portait une date générale de mise à jour du 13. La relecture du 20 confirme la présence de l’avis, sans nouvel horaire de début ni notification de résolution. L’attribution vient de Welyb et aucun opérateur PA particulier n’est désigné.",
     "affectedService": "Connecteur Welyb vers Ami Compta",
@@ -2128,7 +2129,7 @@
     "firstObservedAt": "2026-11-01",
     "resolutionReportedAt": "2026-10-29T04:30:28Z",
     "updatedAt": "2026-10-29T04:30:28Z",
-    "checkedAt": "2026-11-01",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "weproc-1107374"
     ],
@@ -2195,7 +2196,7 @@
     "firstObservedAt": "2026-11-01",
     "resolutionReportedAt": "2026-11-02T09:40:36Z",
     "updatedAt": "2026-11-02T09:40:36Z",
-    "checkedAt": "2026-11-12",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "ecosio-intercom-01m6b6e5mvdhptvw16rghsvbsv"
     ],
@@ -2238,11 +2239,12 @@
     "firstObservedAt": "2026-11-01",
     "resolutionReportedAt": null,
     "updatedAt": null,
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "welyb-status-20261101",
       "welyb-status-20261112",
-      "welyb-status-20261118"
+      "welyb-status-20261118",
+      "welyb-status-20261124"
     ],
     "limitations": "La page d’ensemble est datée du 30 octobre, sans date propre de début ou de première publication pour cette rubrique. Le service Welyb est concerné ; aucun impact sur les infrastructures d’une PA n’est établi."
   },
@@ -2261,11 +2263,12 @@
     "firstObservedAt": "2026-11-01",
     "resolutionReportedAt": null,
     "updatedAt": null,
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "welyb-status-20261101",
       "welyb-status-20261112",
-      "welyb-status-20261118"
+      "welyb-status-20261118",
+      "welyb-status-20261124"
     ],
     "limitations": "La page d’ensemble est datée du 30 octobre, sans date propre de début ou de première publication pour cette rubrique. Le service Welyb est concerné ; aucun impact sur les infrastructures d’une PA n’est établi."
   },
@@ -2334,7 +2337,7 @@
     "firstObservedAt": "2026-11-01",
     "resolutionReportedAt": "2026-11-05T10:30:09Z",
     "updatedAt": "2026-11-05T10:30:09Z",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "veryswing-vsdb-20261029",
       "veryswing-201-resolution-20261112"
@@ -2680,7 +2683,7 @@
     "firstObservedAt": "2026-11-12",
     "resolutionReportedAt": null,
     "updatedAt": "2026-09-10",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "blg-security-20260810-review-20261112",
       "blg-security-20260910",
@@ -3368,21 +3371,22 @@
     "scope": "ecosystem_service",
     "verification": "primary_notice",
     "affectedService": "Envoi de documents et de courriers par Maileva",
-    "title": "Maileva : fuite de données confirmée, 22 millions de destinataires concernés",
-    "summary": "Le 15 novembre, La Poste confirme une cyberattaque de Maileva survenue à la mi-septembre et une fuite des noms, prénoms et adresses postales de 22 millions de destinataires. Des clients de Maileva signalent aussi une exposition possible du contenu de leurs courriers : Flandre Opale Habitat cite notamment des montants de factures. La Poste déclare la CNIL notifiée, une plainte déposée et une enquête judiciaire en cours.",
+    "title": "Maileva : La Poste précise la plainte et l’information des clients",
+    "summary": "La Poste confirme une cyberattaque de Maileva survenue à la mi-septembre. Dans la version de son communiqué modifiée le 19 novembre, le groupe précise qu’une plainte a été déposée le 18 septembre et que la BL2C / Direction de la Police Judiciaire est chargée de l’enquête. Il déclare avoir informé ses 20 000 clients entreprises dans les jours suivant la détection. Il indique également avoir informé la CNIL et l’ANSSI, sans date individuelle publiée. La version précédente, consultée par PA Check le 18 novembre, mentionnait une fuite des noms, prénoms et adresses postales de 22 millions de destinataires. Flandre Opale Habitat signalait aussi une exposition possible du contenu de courriers, dont des montants de factures.",
     "status": "unknown",
     "startedAt": null,
     "detectedAt": null,
     "firstReportedAt": null,
     "firstObservedAt": "2026-11-16",
     "resolutionReportedAt": null,
-    "updatedAt": "2026-11-15",
-    "checkedAt": "2026-11-18",
+    "updatedAt": "2026-11-19T20:01:24Z",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "laposte-maileva-20261115",
-      "foh-maileva-20261103"
+      "foh-maileva-20261103",
+      "laposte-maileva-update-20261124"
     ],
-    "limitations": "Le 15 novembre date la confirmation du groupe ; des signalements antérieurs existent, sans première publication précisément établie ici. Le début exact et la clôture restent non datés. Les 22 millions désignent des destinataires de courriers, pas des utilisateurs de PA. Maileva est hors de l’annuaire des PA ; le lien de groupe avec Docaposte n’établit aucun impact sur Seres ou sur les échanges réglementaires. Les catégories de données supplémentaires varient selon le client."
+    "limitations": "Les 20 000 entreprises clientes et les 22 millions de destinataires désignent deux populations différentes. Le second chiffre figurait dans la version précédente du communiqué ; il n’est plus repris dans le texte relu le 24 novembre. La date de modification provient des métadonnées éditoriales de La Poste. Les métadonnées datent ce communiqué du 15 novembre à 18 h 17 UTC. Le premier signalement public de l’incident, le début précis de l’attaque et la clôture de l’investigation restent à dater. Le dossier concerne le service de courrier Maileva, hors annuaire PA."
   },
   {
     "id": "agena-edi-network-20261005",
@@ -3490,11 +3494,12 @@
     "firstObservedAt": "2026-11-16",
     "resolutionReportedAt": null,
     "updatedAt": null,
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
-      "welyb-status-20261118"
+      "welyb-status-20261118",
+      "welyb-status-20261124"
     ],
-    "limitations": "Rubrique sans date propre, déjà présente dans la capture du 16 novembre et ajoutée au journal lors du rattrapage du 18. La date globale du 17 novembre ne date pas le début du problème. La page ne fournit pas de clôture générale. Le service Welyb et l’ouverture locale des documents sont concernés, sans impact PA documenté.",
+    "limitations": "Rubrique sans date propre, déjà présente dans la capture du 16 novembre et ajoutée au journal lors du rattrapage du 18. La date globale du 17 novembre ne date pas le début du problème. La page ne fournit pas de clôture générale. Le service Welyb et l’ouverture locale des documents sont concernés, sans impact PA documenté. La rubrique a disparu de la page relue le 24 novembre, sans annonce de clôture retrouvée ; son état reste inconnu.",
     "affectedService": "Welyb : ouverture de documents Office sous Windows"
   },
   {
@@ -3503,19 +3508,20 @@
     "kind": "availability",
     "scope": "ecosystem_service",
     "verification": "primary_notice",
-    "title": "Welyb : affectation des thèmes et accès aux répertoires perturbés",
-    "summary": "Welyb signale un défaut d’affectation automatique des thèmes aux utilisateurs Espace Pro lors de l’affectation de dossiers en masse. Les utilisateurs concernés ne voient alors que la corbeille dans les dossiers clients. Un correctif est en préparation et une affectation manuelle est proposée ; le support annonce qu’un rattrapage automatique ne sera pas possible.",
-    "status": "investigating",
+    "title": "Welyb : affectation automatique des thèmes corrigée le 23 novembre",
+    "summary": "Welyb signalait un défaut d’affectation automatique des thèmes aux utilisateurs Espace Pro lors de l’affectation de dossiers en masse. Le 23 novembre, le support annonce un correctif déployé. Les dossiers déjà affectés nécessitent une affectation manuelle des thèmes, faute de rattrapage automatique possible.",
+    "status": "resolved",
     "startedAt": null,
     "firstReportedAt": null,
     "firstObservedAt": "2026-11-16",
-    "resolutionReportedAt": null,
-    "updatedAt": null,
-    "checkedAt": "2026-11-18",
+    "resolutionReportedAt": "2026-11-23",
+    "updatedAt": "2026-11-23",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
-      "welyb-status-20261118"
+      "welyb-status-20261118",
+      "welyb-status-20261124"
     ],
-    "limitations": "Rubrique sans date propre, déjà visible dans la capture du 16 novembre et ajoutée au journal lors du rattrapage du 18. Première publication, début réel, nombre de dossiers et date de correction restent inconnus. Ce défaut de droits et d’affichage concerne Welyb, sans lien établi avec une indisponibilité de PA.",
+    "limitations": "Rubrique déjà observée le 16 novembre ; première publication et début réel inconnus conservés. Le correctif est annoncé au jour près le 23. Il rétablit les affectations futures ; les dossiers antérieurement touchés restent à corriger manuellement. Le service concerné est Welyb, sans impact PA documenté.",
     "affectedService": "Welyb Espace Pro : thèmes et accès aux dossiers"
   },
   {
@@ -3527,18 +3533,19 @@
     "scope": "publisher_service",
     "verification": "primary_notice",
     "affectedService": "Ciel Données Mobiles pour Sage 50 France",
-    "title": "Sage : connexions à Ciel Données Mobiles perturbées, service sous surveillance",
-    "summary": "Sage rapporte le 17 novembre des déconnexions de certains clients français de Sage 50 utilisant Ciel Données Mobiles. Un premier rétablissement est annoncé sous surveillance. Le 18, l’avis est rouvert pour des difficultés de connexion ; à 10 h 54 UTC, Sage annonce le service revenu au fonctionnement attendu et poursuit la surveillance.",
-    "status": "monitoring",
+    "title": "Sage : connexions à Ciel Données Mobiles rétablies",
+    "summary": "Sage rapporte des déconnexions de Ciel Données Mobiles Sage 50 France le 17 novembre, puis une réouverture de l’investigation le 18. Après un retour au fonctionnement attendu sous surveillance, l’éditeur annonce la résolution le 19 novembre à 11 h 58 UTC.",
+    "status": "resolved",
     "startedAt": null,
     "detectedAt": null,
     "firstReportedAt": "2026-11-17T17:26:47Z",
     "firstObservedAt": "2026-11-18",
-    "resolutionReportedAt": null,
-    "updatedAt": "2026-11-18T10:54:09Z",
-    "checkedAt": "2026-11-18",
+    "resolutionReportedAt": "2026-11-19T11:58:59Z",
+    "updatedAt": "2026-11-19T11:58:59Z",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
-      "sage-ciel-jfqdhfkzr7b7-20261118"
+      "sage-ciel-jfqdhfkzr7b7-20261118",
+      "sage-ciel-resolution-20261124"
     ],
     "limitations": "L’avis concerne l’accès à l’application Ciel Données Mobiles Sage 50 FR. Son impact sur les échanges réglementaires de la PA reste à préciser. Le début effectif et le nombre de clients touchés ne sont pas publiés ; les notifications du 17 et du 18 ne définissent pas une panne continue."
   },
@@ -3614,12 +3621,14 @@
     "firstObservedAt": "2026-11-18",
     "resolutionReportedAt": null,
     "updatedAt": "2026-11-18T14:50:00Z",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "divalto-erp-security-20261118",
-      "divalto-crm-security-20261118"
+      "divalto-crm-security-20261118",
+      "divalto-erp-status-20261124",
+      "divalto-crm-status-20261124"
     ],
-    "limitations": "La première communication du 12 novembre est retrouvée dans une copie indexée de la page primaire. Le message courant de reprise est daté du 18 par son horodatage public, distinct du début réel de l’attaque, non publié. Les anciennes annonces conservées dans le calendrier se recoupent ; elles ne décrivent pas une interruption continue. Le raccordement à Docoon est documenté séparément. Les avis ne précisent pas l’impact sur les flux PA français."
+    "limitations": "La première communication du 12 novembre est retrouvée dans une copie indexée de la page primaire. Le message de reprise observé le 18 novembre est daté du 18 par son horodatage public, distinct du début réel de l’attaque, non publié. Les anciennes annonces conservées dans le calendrier se recoupent ; elles ne décrivent pas une interruption continue. Le raccordement à Docoon est documenté séparément. Les avis ne précisent pas l’impact sur les flux PA français. Lors de la relecture du 24 novembre, le bandeau courant décrit des maintenances exceptionnelles annoncées le 19, jusqu’au 18 décembre. Ce planning reste séparé de l’incident de sécurité ; la fin de l’investigation n’est pas datée."
   },
   {
     "id": "consonanceweb-security-20261117",
@@ -3643,10 +3652,230 @@
     "firstObservedAt": "2026-11-18",
     "resolutionReportedAt": null,
     "updatedAt": "2026-11-18",
-    "checkedAt": "2026-11-18",
+    "checkedAt": "2026-11-24",
     "sourceIds": [
       "frenchbreaches-consonanceweb-20261117"
     ],
     "limitations": "La confirmation est relayée par FrenchBreaches ; aucun communiqué original distinct n’a été retrouvé sur le site de l’éditeur. L’application et le client touchés ne sont pas nommés. Le début précis, la clôture et le nombre de personnes restent à établir. Les volumes initiaux sont contestés. L’offre reliée à EsaLink est documentée, mais aucun impact sur les systèmes EsaLink ou les flux de sa PA n’est établi."
+  },
+  {
+    "id": "pennylane-rqvcqnkmj9bl",
+    "platformSlugs": [
+      "pennylane"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Application Pennylane, toutes fonctions citées par l’avis",
+    "title": "Pennylane : instabilité de l’application résolue le 23 novembre",
+    "summary": "Pennylane signale le 23 novembre une instabilité de son application et des erreurs possibles sur l’ensemble des fonctions. L’éditeur annonce la résolution à 16 h 25 CET.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-11-23T14:02:48Z",
+    "firstObservedAt": "2026-11-23T18:22:24.351Z",
+    "resolutionReportedAt": "2026-11-23T15:25:21Z",
+    "updatedAt": "2026-11-23T15:25:21Z",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "pennylane-rqvcqnkmj9bl-20261124"
+    ],
+    "limitations": "L’avis décrit l’application. La part des clients touchés, le début réel et les échanges réglementaires français affectés ne sont pas détaillés. Les horaires correspondent aux notifications."
+  },
+  {
+    "id": "pennylane-zkc84xkj1gjr",
+    "platformSlugs": [
+      "pennylane"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Assistance Pennylane depuis le portail du centre d’aide",
+    "title": "Pennylane : assistance depuis le centre d’aide rétablie",
+    "summary": "Le 20 novembre, Pennylane signale des difficultés pour joindre son assistance depuis le centre d’aide. Les investigations se poursuivent avec son prestataire, puis la résolution est annoncée à 14 h 17 CET.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-11-20T08:46:19Z",
+    "firstObservedAt": "2026-11-20T15:33:49.086Z",
+    "resolutionReportedAt": "2026-11-20T13:17:54Z",
+    "updatedAt": "2026-11-20T13:17:54Z",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "pennylane-zkc84xkj1gjr-20261124"
+    ],
+    "limitations": "Le service concerné est l’assistance. Le prestataire n’est pas nommé et la source ne décrit pas une interruption des flux de facturation. Le début réel reste inconnu."
+  },
+  {
+    "id": "spendesk-wpnb8hjn2hps",
+    "platformSlugs": [
+      "spendesk"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Réception des factures électroniques Spendesk, pays non précisés",
+    "title": "Spendesk : réception des factures électroniques rétablie",
+    "summary": "Spendesk signale le 23 novembre que certains clients ne reçoivent plus leurs factures électroniques. La réception reprend sous surveillance. Le message de clôture publié à 16 h 26 CET situe le rétablissement à 16 h 19 CET.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-11-23T09:10:04Z",
+    "firstObservedAt": "2026-11-23T18:22:24.351Z",
+    "resolutionReportedAt": "2026-11-23T15:26:23Z",
+    "updatedAt": "2026-11-23T15:26:23Z",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "spendesk-wpnb8hjn2hps-20261124"
+    ],
+    "limitations": "L’avis nomme la réception des factures électroniques sans préciser les pays ou le périmètre de la PA française. Les notifications et l’heure de reprise déclarée restent distinctes ; aucune durée de panne n’est calculée."
+  },
+  {
+    "id": "spendesk-hg4jqd2v02wh",
+    "platformSlugs": [
+      "spendesk"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Livraison des factures électroniques Spendesk pendant une maintenance, pays non précisés",
+    "title": "Spendesk : avis de retards lors d’une maintenance du service de factures",
+    "summary": "Spendesk publie le 19 novembre un avis de retards possibles de livraison pendant une maintenance planifiée de son service de factures électroniques. Le 20, l’éditeur indique le traitement revenu à la normale et le rapprochement horaire terminé, puis clôt l’avis à 15 h 02 CET.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-11-19T15:49:49Z",
+    "firstObservedAt": "2026-11-19T15:51:24.780Z",
+    "resolutionReportedAt": "2026-11-20T14:02:00Z",
+    "updatedAt": "2026-11-20T14:02:00Z",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "spendesk-hg4jqd2v02wh-20261124"
+    ],
+    "limitations": "L’annonce initiale décrit un impact possible ; la notification suivante annonce un fonctionnement normal après rapprochement. L’avis est publié comme incident par l’éditeur, au-delà d’un simple calendrier de maintenance. Volumes réellement retardés et périmètre français non précisés."
+  },
+  {
+    "id": "fulll-1129339",
+    "platformSlugs": [
+      "fulll"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Modules Achats, Image et Production Compta fulll",
+    "title": "fulll : ralentissements d’Achats, Image et Production Compta résolus",
+    "summary": "Le message initial du 16 novembre décrit des optimisations des temps de chargement d’Image, Achats et Production Compta. Les compléments du 20 annoncent une amélioration après correctif. Le 23, fulll déclare les derniers ralentissements éliminés après augmentation de puissance des serveurs et clôt l’incident, avec surveillance maintenue.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-11-16T13:11:00Z",
+    "firstObservedAt": "2026-11-19T15:51:24.780Z",
+    "resolutionReportedAt": "2026-11-23",
+    "updatedAt": "2026-11-23",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "fulll-1129339-20261124"
+    ],
+    "limitations": "Rattrapage historique ajouté le 24 novembre après un complément explicite de clôture. La page et le flux gardent le 16 novembre dans leur en-tête malgré les compléments du corps les 20 et 23 ; ceux-ci n’ont pas de fuseau explicite et restent au jour près. La PA n’est pas citée parmi les composants affectés. Les interventions sont annoncées sans interruption de service et ne datent pas une panne continue."
+  },
+  {
+    "id": "cecurity-j93gngmb5nc4",
+    "platformSlugs": [
+      "cecurity"
+    ],
+    "kind": "availability",
+    "scope": "pa",
+    "verification": "primary_notice",
+    "affectedService": "Factures reçues et émises, WebAdmin et API publiques Cecurity",
+    "title": "Cecurity : factures de vente débloquées, incident clôturé le 23 novembre",
+    "summary": "Cecurity rapporte le 18 novembre des factures de vente bloquées en préparation depuis le 17. Un correctif est annoncé le 18 à 15 h 51, heure de Paris, suivi d’une surveillance du traitement. Le 23 novembre à 12 h 44, l’éditeur annonce le problème complètement résolu. La page cite les factures reçues et émises, WebAdmin et les API publiques.",
+    "status": "resolved",
+    "startedAt": "2026-11-17",
+    "detectedAt": null,
+    "firstReportedAt": "2026-11-18T13:22:12Z",
+    "firstObservedAt": "2026-11-18",
+    "resolutionReportedAt": "2026-11-23T11:44:12Z",
+    "updatedAt": "2026-11-23T11:44:12Z",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "cecurity-sales-preparation-20261124"
+    ],
+    "limitations": "Le 17 novembre est le début rapporté par l’éditeur, au jour près. Les secondes proviennent des horodatages publics du HTML. Le correctif, la surveillance et la clôture sont des notifications distinctes ; leur intervalle ne mesure pas une indisponibilité continue. Avis déjà présent dans la capture du 18 novembre et ajouté au journal le 24 ; sa clôture du 23 constitue une évolution ultérieure."
+  },
+  {
+    "id": "welyb-cecurity-statuts-reception-20261124",
+    "platformSlugs": [
+      "cecurity"
+    ],
+    "kind": "availability",
+    "scope": "connected_service",
+    "verification": "primary_notice",
+    "affectedService": "Connecteur Welyb ↔ eFacture Cecurity : statuts et réception",
+    "title": "Welyb / eFacture : mise à jour des statuts et réception des nouvelles factures perturbées",
+    "summary": "Welyb signale une indisponibilité temporaire de la mise à jour des statuts et de la réception des nouvelles factures depuis eFacture Cecurity. Le support indique travailler avec les équipes eFacture et prévoit un rattrapage.",
+    "status": "investigating",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": null,
+    "firstObservedAt": "2026-11-24",
+    "resolutionReportedAt": null,
+    "updatedAt": null,
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "welyb-status-20261124"
+    ],
+    "limitations": "Nouvelle rubrique constatée le 24 novembre, absente de la capture du 18. Elle ne porte aucune date de publication propre : première publication et début réel restent inconnus. La date globale de mise à jour de la page ne date pas cet incident. Le rattrapage est annoncé, son achèvement reste à préciser. La récupération d’anciennes factures annoncée le 29 octobre conserve un avis distinct.",
+    "relationship": {
+      "note": "Welyb documente son connecteur vers eFacture by Cecurity. L’avis porte sur ce raccordement et reste attribué à Welyb. Une panne générale des services Cecurity n’est pas établie par cette notification.",
+      "sourceIds": [
+        "welyb-cecurity-integration"
+      ]
+    }
+  },
+  {
+    "id": "welyb-depot-notifications-20261124",
+    "platformSlugs": [],
+    "kind": "availability",
+    "scope": "ecosystem_service",
+    "verification": "primary_notice",
+    "affectedService": "Welyb : notifications de dépôt des clients vers leur cabinet",
+    "title": "Welyb : notifications de dépôt de documents perturbées",
+    "summary": "Welyb signale un dysfonctionnement de l’envoi des notifications par e-mail lorsqu’un client dépose des documents destinés à son cabinet comptable. Le support annonce travailler au rétablissement et prévoit un rattrapage des notifications non envoyées.",
+    "status": "investigating",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": null,
+    "firstObservedAt": "2026-11-24",
+    "resolutionReportedAt": null,
+    "updatedAt": null,
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "welyb-status-20261124"
+    ],
+    "limitations": "Rubrique constatée le 24 novembre et absente de la capture du 18, sans date de publication ou début réel propres. Elle concerne les notifications de dépôt, distinctes des notifications quotidiennes d’octobre déjà annoncées rétablies. Aucun impact sur les flux d’une PA n’est documenté."
+  },
+  {
+    "id": "medius-4j3trc7337yr",
+    "platformSlugs": [
+      "medius"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Medius Capture Europe et États-Unis : factures transmises par e-mail",
+    "title": "Medius Capture : réception des factures par e-mail rétablie le 13 novembre",
+    "summary": "Medius rapporte le 13 novembre des retards de traitement des e-mails dans Capture, affectant la mise à disposition de certaines factures. L’éditeur relie cette perturbation à une panne Microsoft Exchange, décrit une reprise progressive en Europe et aux États-Unis puis annonce la résolution à 20 h 12 UTC.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-11-13T08:33:08Z",
+    "firstObservedAt": "2026-11-24",
+    "resolutionReportedAt": "2026-11-13T20:12:57Z",
+    "updatedAt": "2026-11-13T20:12:57Z",
+    "checkedAt": "2026-11-24",
+    "sourceIds": [
+      "medius-capture-20261113-20261124"
+    ],
+    "limitations": "Avis historique ajouté le 24 novembre. Les dates conservées sont celles des notifications publiques. Le début réel, le nombre de factures et le périmètre des flux de la PA française restent inconnus. La panne du prestataire est rapportée par Medius ; elle n’est pas transformée en incident de toute la PA."
   }
 ]

@@ -1,0 +1,1098 @@
+{
+  "checkedAt": "2026-11-24",
+  "baselineRevision": "d02ad4a4214e3d299d95ff230a2739067ace912c",
+  "newIncidentCount": 9,
+  "newAvailabilityCount": 9,
+  "newSecurityCount": 0,
+  "updatedIncidentCount": 26,
+  "contentUpdatedIncidentCount": 8,
+  "newIncidents": [
+    {
+      "id": "pennylane-rqvcqnkmj9bl",
+      "platformSlugs": [
+        "pennylane"
+      ],
+      "kind": "availability",
+      "scope": "publisher_service",
+      "verification": "primary_notice",
+      "affectedService": "Application Pennylane, toutes fonctions citées par l’avis",
+      "title": "Pennylane : instabilité de l’application résolue le 23 novembre",
+      "summary": "Pennylane signale le 23 novembre une instabilité de son application et des erreurs possibles sur l’ensemble des fonctions. L’éditeur annonce la résolution à 16 h 25 CET.",
+      "status": "resolved",
+      "startedAt": null,
+      "detectedAt": null,
+      "firstReportedAt": "2026-11-23T14:02:48Z",
+      "firstObservedAt": "2026-11-23T18:22:24.351Z",
+      "resolutionReportedAt": "2026-11-23T15:25:21Z",
+      "updatedAt": "2026-11-23T15:25:21Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "pennylane-rqvcqnkmj9bl-20261124"
+      ],
+      "limitations": "L’avis décrit l’application. La part des clients touchés, le début réel et les échanges réglementaires français affectés ne sont pas détaillés. Les horaires correspondent aux notifications."
+    },
+    {
+      "id": "pennylane-zkc84xkj1gjr",
+      "platformSlugs": [
+        "pennylane"
+      ],
+      "kind": "availability",
+      "scope": "publisher_service",
+      "verification": "primary_notice",
+      "affectedService": "Assistance Pennylane depuis le portail du centre d’aide",
+      "title": "Pennylane : assistance depuis le centre d’aide rétablie",
+      "summary": "Le 20 novembre, Pennylane signale des difficultés pour joindre son assistance depuis le centre d’aide. Les investigations se poursuivent avec son prestataire, puis la résolution est annoncée à 14 h 17 CET.",
+      "status": "resolved",
+      "startedAt": null,
+      "detectedAt": null,
+      "firstReportedAt": "2026-11-20T08:46:19Z",
+      "firstObservedAt": "2026-11-20T15:33:49.086Z",
+      "resolutionReportedAt": "2026-11-20T13:17:54Z",
+      "updatedAt": "2026-11-20T13:17:54Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "pennylane-zkc84xkj1gjr-20261124"
+      ],
+      "limitations": "Le service concerné est l’assistance. Le prestataire n’est pas nommé et la source ne décrit pas une interruption des flux de facturation. Le début réel reste inconnu."
+    },
+    {
+      "id": "spendesk-wpnb8hjn2hps",
+      "platformSlugs": [
+        "spendesk"
+      ],
+      "kind": "availability",
+      "scope": "publisher_service",
+      "verification": "primary_notice",
+      "affectedService": "Réception des factures électroniques Spendesk, pays non précisés",
+      "title": "Spendesk : réception des factures électroniques rétablie",
+      "summary": "Spendesk signale le 23 novembre que certains clients ne reçoivent plus leurs factures électroniques. La réception reprend sous surveillance. Le message de clôture publié à 16 h 26 CET situe le rétablissement à 16 h 19 CET.",
+      "status": "resolved",
+      "startedAt": null,
+      "detectedAt": null,
+      "firstReportedAt": "2026-11-23T09:10:04Z",
+      "firstObservedAt": "2026-11-23T18:22:24.351Z",
+      "resolutionReportedAt": "2026-11-23T15:26:23Z",
+      "updatedAt": "2026-11-23T15:26:23Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "spendesk-wpnb8hjn2hps-20261124"
+      ],
+      "limitations": "L’avis nomme la réception des factures électroniques sans préciser les pays ou le périmètre de la PA française. Les notifications et l’heure de reprise déclarée restent distinctes ; aucune durée de panne n’est calculée."
+    },
+    {
+      "id": "spendesk-hg4jqd2v02wh",
+      "platformSlugs": [
+        "spendesk"
+      ],
+      "kind": "availability",
+      "scope": "publisher_service",
+      "verification": "primary_notice",
+      "affectedService": "Livraison des factures électroniques Spendesk pendant une maintenance, pays non précisés",
+      "title": "Spendesk : avis de retards lors d’une maintenance du service de factures",
+      "summary": "Spendesk publie le 19 novembre un avis de retards possibles de livraison pendant une maintenance planifiée de son service de factures électroniques. Le 20, l’éditeur indique le traitement revenu à la normale et le rapprochement horaire terminé, puis clôt l’avis à 15 h 02 CET.",
+      "status": "resolved",
+      "startedAt": null,
+      "detectedAt": null,
+      "firstReportedAt": "2026-11-19T15:49:49Z",
+      "firstObservedAt": "2026-11-19T15:51:24.780Z",
+      "resolutionReportedAt": "2026-11-20T14:02:00Z",
+      "updatedAt": "2026-11-20T14:02:00Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "spendesk-hg4jqd2v02wh-20261124"
+      ],
+      "limitations": "L’annonce initiale décrit un impact possible ; la notification suivante annonce un fonctionnement normal après rapprochement. L’avis est publié comme incident par l’éditeur, au-delà d’un simple calendrier de maintenance. Volumes réellement retardés et périmètre français non précisés."
+    },
+    {
+      "id": "fulll-1129339",
+      "platformSlugs": [
+        "fulll"
+      ],
+      "kind": "availability",
+      "scope": "publisher_service",
+      "verification": "primary_notice",
+      "affectedService": "Modules Achats, Image et Production Compta fulll",
+      "title": "fulll : ralentissements d’Achats, Image et Production Compta résolus",
+      "summary": "Le message initial du 16 novembre décrit des optimisations des temps de chargement d’Image, Achats et Production Compta. Les compléments du 20 annoncent une amélioration après correctif. Le 23, fulll déclare les derniers ralentissements éliminés après augmentation de puissance des serveurs et clôt l’incident, avec surveillance maintenue.",
+      "status": "resolved",
+      "startedAt": null,
+      "detectedAt": null,
+      "firstReportedAt": "2026-11-16T13:11:00Z",
+      "firstObservedAt": "2026-11-19T15:51:24.780Z",
+      "resolutionReportedAt": "2026-11-23",
+      "updatedAt": "2026-11-23",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "fulll-1129339-20261124"
+      ],
+      "limitations": "Rattrapage historique ajouté le 24 novembre après un complément explicite de clôture. La page et le flux gardent le 16 novembre dans leur en-tête malgré les compléments du corps les 20 et 23 ; ceux-ci n’ont pas de fuseau explicite et restent au jour près. La PA n’est pas citée parmi les composants affectés. Les interventions sont annoncées sans interruption de service et ne datent pas une panne continue."
+    },
+    {
+      "id": "cecurity-j93gngmb5nc4",
+      "platformSlugs": [
+        "cecurity"
+      ],
+      "kind": "availability",
+      "scope": "pa",
+      "verification": "primary_notice",
+      "affectedService": "Factures reçues et émises, WebAdmin et API publiques Cecurity",
+      "title": "Cecurity : factures de vente débloquées, incident clôturé le 23 novembre",
+      "summary": "Cecurity rapporte le 18 novembre des factures de vente bloquées en préparation depuis le 17. Un correctif est annoncé le 18 à 15 h 51, heure de Paris, suivi d’une surveillance du traitement. Le 23 novembre à 12 h 44, l’éditeur annonce le problème complètement résolu. La page cite les factures reçues et émises, WebAdmin et les API publiques.",
+      "status": "resolved",
+      "startedAt": "2026-11-17",
+      "detectedAt": null,
+      "firstReportedAt": "2026-11-18T13:22:12Z",
+      "firstObservedAt": "2026-11-18",
+      "resolutionReportedAt": "2026-11-23T11:44:12Z",
+      "updatedAt": "2026-11-23T11:44:12Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "cecurity-sales-preparation-20261124"
+      ],
+      "limitations": "Le 17 novembre est le début rapporté par l’éditeur, au jour près. Les secondes proviennent des horodatages publics du HTML. Le correctif, la surveillance et la clôture sont des notifications distinctes ; leur intervalle ne mesure pas une indisponibilité continue. Avis déjà présent dans la capture du 18 novembre et ajouté au journal le 24 ; sa clôture du 23 constitue une évolution ultérieure."
+    },
+    {
+      "id": "welyb-cecurity-statuts-reception-20261124",
+      "platformSlugs": [
+        "cecurity"
+      ],
+      "kind": "availability",
+      "scope": "connected_service",
+      "verification": "primary_notice",
+      "affectedService": "Connecteur Welyb ↔ eFacture Cecurity : statuts et réception",
+      "title": "Welyb / eFacture : mise à jour des statuts et réception des nouvelles factures perturbées",
+      "summary": "Welyb signale une indisponibilité temporaire de la mise à jour des statuts et de la réception des nouvelles factures depuis eFacture Cecurity. Le support indique travailler avec les équipes eFacture et prévoit un rattrapage.",
+      "status": "investigating",
+      "startedAt": null,
+      "detectedAt": null,
+      "firstReportedAt": null,
+      "firstObservedAt": "2026-11-24",
+      "resolutionReportedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "welyb-status-20261124"
+      ],
+      "limitations": "Nouvelle rubrique constatée le 24 novembre, absente de la capture du 18. Elle ne porte aucune date de publication propre : première publication et début réel restent inconnus. La date globale de mise à jour de la page ne date pas cet incident. Le rattrapage est annoncé, son achèvement reste à préciser. La récupération d’anciennes factures annoncée le 29 octobre conserve un avis distinct.",
+      "relationship": {
+        "note": "Welyb documente son connecteur vers eFacture by Cecurity. L’avis porte sur ce raccordement et reste attribué à Welyb. Une panne générale des services Cecurity n’est pas établie par cette notification.",
+        "sourceIds": [
+          "welyb-cecurity-integration"
+        ]
+      }
+    },
+    {
+      "id": "welyb-depot-notifications-20261124",
+      "platformSlugs": [],
+      "kind": "availability",
+      "scope": "ecosystem_service",
+      "verification": "primary_notice",
+      "affectedService": "Welyb : notifications de dépôt des clients vers leur cabinet",
+      "title": "Welyb : notifications de dépôt de documents perturbées",
+      "summary": "Welyb signale un dysfonctionnement de l’envoi des notifications par e-mail lorsqu’un client dépose des documents destinés à son cabinet comptable. Le support annonce travailler au rétablissement et prévoit un rattrapage des notifications non envoyées.",
+      "status": "investigating",
+      "startedAt": null,
+      "detectedAt": null,
+      "firstReportedAt": null,
+      "firstObservedAt": "2026-11-24",
+      "resolutionReportedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "welyb-status-20261124"
+      ],
+      "limitations": "Rubrique constatée le 24 novembre et absente de la capture du 18, sans date de publication ou début réel propres. Elle concerne les notifications de dépôt, distinctes des notifications quotidiennes d’octobre déjà annoncées rétablies. Aucun impact sur les flux d’une PA n’est documenté."
+    },
+    {
+      "id": "medius-4j3trc7337yr",
+      "platformSlugs": [
+        "medius"
+      ],
+      "kind": "availability",
+      "scope": "publisher_service",
+      "verification": "primary_notice",
+      "affectedService": "Medius Capture Europe et États-Unis : factures transmises par e-mail",
+      "title": "Medius Capture : réception des factures par e-mail rétablie le 13 novembre",
+      "summary": "Medius rapporte le 13 novembre des retards de traitement des e-mails dans Capture, affectant la mise à disposition de certaines factures. L’éditeur relie cette perturbation à une panne Microsoft Exchange, décrit une reprise progressive en Europe et aux États-Unis puis annonce la résolution à 20 h 12 UTC.",
+      "status": "resolved",
+      "startedAt": null,
+      "detectedAt": null,
+      "firstReportedAt": "2026-11-13T08:33:08Z",
+      "firstObservedAt": "2026-11-24",
+      "resolutionReportedAt": "2026-11-13T20:12:57Z",
+      "updatedAt": "2026-11-13T20:12:57Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "medius-capture-20261113-20261124"
+      ],
+      "limitations": "Avis historique ajouté le 24 novembre. Les dates conservées sont celles des notifications publiques. Le début réel, le nombre de factures et le périmètre des flux de la PA française restent inconnus. La panne du prestataire est rapportée par Medius ; elle n’est pas transformée en incident de toute la PA."
+    }
+  ],
+  "updatedIncidents": [
+    {
+      "id": "weproc-peppol-20260901",
+      "platformSlugs": [
+        "weproc"
+      ],
+      "kind": "availability",
+      "scope": "pa",
+      "title": "Échecs d’envoi sur le point d’accès Peppol",
+      "summary": "WeInvoice signale des erreurs réseau lors de l’envoi de documents vers plusieurs destinataires Peppol. La page d’état annonce ensuite le rétablissement.",
+      "status": "resolved",
+      "startedAt": null,
+      "firstReportedAt": "2026-09-01T09:51:27Z",
+      "resolutionReportedAt": "2026-09-01T11:31:26Z",
+      "updatedAt": "2026-09-01T11:31:26Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "weproc-peppol-20260901-source"
+      ],
+      "limitations": "L’alerte porte sur les envois observés par WeInvoice. Le nombre de clients touchés et le début réel restent à préciser."
+    },
+    {
+      "id": "weproc-piste-20260901",
+      "platformSlugs": [
+        "weproc"
+      ],
+      "kind": "availability",
+      "scope": "upstream",
+      "title": "Appels à l’annuaire PISTE en échec, selon WeInvoice",
+      "summary": "WeInvoice publie une alerte sur des appels à l’annuaire PISTE en échec, puis annonce leur rétablissement.",
+      "status": "resolved",
+      "startedAt": null,
+      "firstReportedAt": "2026-09-01T07:29:28Z",
+      "resolutionReportedAt": "2026-09-01T07:34:28Z",
+      "updatedAt": "2026-09-01T07:34:28Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "weproc-piste-20260901-source"
+      ],
+      "limitations": "Observation publiée par WeInvoice. Le périmètre global de l’annuaire et la cause exacte demandent une confirmation de son opérateur."
+    },
+    {
+      "id": "dokapi-emails-20260916",
+      "platformSlugs": [
+        "dokapi"
+      ],
+      "kind": "availability",
+      "scope": "publisher_service",
+      "title": "Envoi des e-mails interrompu",
+      "summary": "Dokapi signale l’arrêt de l’envoi des e-mails, puis leur reprise. L’éditeur indique examiner la réexpédition des messages en échec avant de clore l’avis.",
+      "status": "resolved",
+      "startedAt": null,
+      "firstReportedAt": "2026-09-16T06:58:00Z",
+      "resolutionReportedAt": "2026-09-16T09:14:18Z",
+      "updatedAt": "2026-09-16T09:14:18Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "dokapi-emails-20260916-source"
+      ],
+      "limitations": "Le périmètre décrit est celui de l’application citée. L’impact sur les flux PA français reste à préciser."
+    },
+    {
+      "platformSlugs": [
+        "cecurity"
+      ],
+      "scope": "connected_service",
+      "verification": "relayed_notice",
+      "affectedService": "Welyb / Portail AGIRIS CONNECT",
+      "relationship": {
+        "note": "Welyb propose un connecteur vers eFacture by Cecurity. La fiche Cecurity référence cet avis en raison de cette intégration. Le service concerné est précisé dans l’avis.",
+        "sourceIds": [
+          "welyb-cecurity-integration"
+        ]
+      },
+      "kind": "security",
+      "startedAt": null,
+      "detectedAt": "2026-09-01",
+      "firstReportedAt": "2026-09-15",
+      "resolutionReportedAt": null,
+      "updatedAt": "2026-09-15",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "frenchbreaches-welyb-20260915",
+        "frenchbreaches-welyb-20260915-relecture-20261112",
+        "frenchbreaches-welyb-20260915-relecture-20261116"
+      ],
+      "id": "welyb-agiris-securite-20260901",
+      "title": "Welyb / AGIRIS CONNECT : fuite de données signalée",
+      "summary": "FrenchBreaches relaie le 15 septembre une notification de fuite détectée le 1er septembre. Elle concerne un composant lié à Welyb / AGIRIS CONNECT : coordonnées, identifiants d’entreprise et mots de passe hachés sont cités.",
+      "status": "unknown",
+      "limitations": "Notification consultée par l’intermédiaire de FrenchBreaches ; confirmation directe de l’éditeur à obtenir. L’impact sur la PA Cecurity et sur les factures reste non établi."
+    },
+    {
+      "id": "zenfirst-claim-20260917",
+      "platformSlugs": [],
+      "kind": "security",
+      "scope": "ecosystem_service",
+      "verification": "reported_claim",
+      "affectedService": "Zenfirst",
+      "relationship": {
+        "note": "Zenfirst documente une connexion comptable à iSuite (ACD). Cette documentation ne nomme pas la PA partenaire : le rattachement reste à établir.",
+        "sourceIds": [
+          "zenfirst-integration-20260920"
+        ]
+      },
+      "title": "Zenfirst : revendication de fuite de données à confirmer",
+      "summary": "FrenchBreaches rapporte le 17 septembre une revendication visant des données d’utilisateurs, de prospects et de factures de Zenfirst. Zenfirst est un éditeur de logiciels de facturation et de trésorerie, absent de la liste des PA agréées consultée le 20 septembre.",
+      "status": "unknown",
+      "startedAt": null,
+      "detectedAt": null,
+      "firstReportedAt": "2026-09-17",
+      "resolutionReportedAt": null,
+      "updatedAt": "2026-09-17",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "frenchbreaches-zenfirst-20260917",
+        "frenchbreaches-zenfirst-20260917-relecture-20261112",
+        "frenchbreaches-zenfirst-20260917-relecture-20261116"
+      ],
+      "limitations": "La date d’accès, l’étendue et la cause technique restent à établir. L’impact sur une PA est non documenté ; cet avis est attribué uniquement à Zenfirst."
+    },
+    {
+      "id": "ecosio-france-20260921",
+      "platformSlugs": [
+        "ecosio-intercom"
+      ],
+      "kind": "availability",
+      "scope": "pa",
+      "title": "Traitement des factures françaises retardé chez ecosio",
+      "summary": "ecosio signale une perturbation de sa file de facturation française le 21 septembre. Les messages bloqués ont été retraités ; l’éditeur annonce que la reprise du stock était terminée à 14 h 06 CEST.",
+      "status": "resolved",
+      "startedAt": "2026-09-21T09:38:00Z",
+      "firstReportedAt": "2026-09-21T10:27:53Z",
+      "resolutionReportedAt": "2026-09-21T12:13:23Z",
+      "updatedAt": "2026-09-21T12:13:23Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "ecosio-france-20260921-source"
+      ],
+      "limitations": "L’éditeur situe le début de la perturbation à 11 h 38 CEST. Le nombre de clients concernés reste à préciser ; les horaires de publication ne constituent pas une mesure de disponibilité."
+    },
+    {
+      "id": "altagem-claim-20260921",
+      "platformSlugs": [
+        "iopole"
+      ],
+      "kind": "security",
+      "scope": "connected_service",
+      "title": "Altagem : revendication d’accès aux données à confirmer",
+      "summary": "FrenchBreaches et Cyberattaque.org rapportent le 21 septembre une revendication visant Altagem, logiciel de gestion et de facturation. Les données revendiquées concernent des clients, des comptes et des activités opérationnelles.",
+      "status": "unknown",
+      "startedAt": null,
+      "firstReportedAt": "2026-09-21",
+      "resolutionReportedAt": null,
+      "updatedAt": "2026-09-21",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "frenchbreaches-altagem-20260921",
+        "cyberattaque-altagem-20260921",
+        "frenchbreaches-altagem-20260921-relecture-20261112",
+        "cyberattaque-altagem-20260921-relecture-20261112",
+        "frenchbreaches-altagem-20260921-relecture-20261116",
+        "cyberattaque-altagem-20260921-relecture-20261116"
+      ],
+      "limitations": "La confirmation directe d’Altagem, l’étendue et la date réelle de l’accès restent à obtenir. L’impact sur la PA Iopole et sur les flux de facturation est non établi.",
+      "verification": "reported_claim",
+      "affectedService": "Altagem",
+      "relationship": {
+        "note": "Altagem documente un partenariat et une connexion de facturation électronique avec Iopole. Ce lien explique la présence de cet avis sur la fiche Iopole ; la revendication vise Altagem.",
+        "sourceIds": [
+          "altagem-iopole-integration-20260923"
+        ]
+      }
+    },
+    {
+      "id": "faktus-claim-20260919",
+      "platformSlugs": [],
+      "kind": "security",
+      "scope": "ecosystem_service",
+      "title": "Faktus : revendication de fuite de données à confirmer",
+      "summary": "FrenchBreaches rapporte une revendication visant des données clients, financières et des documents attribués à Faktus, service de financement de factures du BTP. L’article du 19 septembre est complété le 20 avec des éléments revendiqués sur ses outils de relation client.",
+      "status": "unknown",
+      "startedAt": null,
+      "firstReportedAt": "2026-09-19",
+      "resolutionReportedAt": null,
+      "updatedAt": "2026-09-20",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "frenchbreaches-faktus-20260919",
+        "frenchbreaches-faktus-20260919-relecture-20261112",
+        "frenchbreaches-faktus-20260919-relecture-20261116"
+      ],
+      "limitations": "La date d’accès et les volumes avancés reposent sur la revendication. Confirmation de l’entreprise et périmètre complet à établir. Aucun impact sur une PA n’est documenté.",
+      "verification": "reported_claim",
+      "affectedService": "Faktus",
+      "relationship": {
+        "note": "Faktus présente un service de financement de factures. L’entreprise est absente de la liste DGFiP consultée le 23 septembre ; cet avis reste hors des fiches PA.",
+        "sourceIds": [
+          "faktus-financement-20260923"
+        ]
+      }
+    },
+    {
+      "id": "weproc-piste-20260925",
+      "platformSlugs": [
+        "weproc"
+      ],
+      "kind": "availability",
+      "scope": "upstream",
+      "title": "WeInvoice : appels à l’annuaire PISTE perturbés",
+      "summary": "WeInvoice signale des échecs sur ses appels à l’annuaire PISTE, puis un retour à la normale le 25 septembre. Son alerte distingue ces erreurs des refus causés par son propre mécanisme de limitation des requêtes.",
+      "status": "resolved",
+      "startedAt": null,
+      "firstReportedAt": "2026-09-25T13:28:00Z",
+      "resolutionReportedAt": "2026-09-25T15:13:28Z",
+      "updatedAt": "2026-09-25T15:13:28Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "weproc-incident-1073900"
+      ],
+      "limitations": "L’attribution à PISTE ou au réseau provient de WeInvoice. Une confirmation directe de l’AIFE reste à obtenir. Les dates des notifications ne mesurent pas la durée de panne."
+    },
+    {
+      "id": "vosfactures-fakturownia-20260929",
+      "platformSlugs": [
+        "vosfactures"
+      ],
+      "kind": "security",
+      "scope": "upstream",
+      "verification": "relayed_notice",
+      "affectedService": "Données du logiciel VosFactures traitées par Fakturownia",
+      "title": "VosFactures : données exposées chez Fakturownia, extraction confirmée par le prestataire",
+      "summary": "Factuali confirme un accès non autorisé à des données VosFactures chez Fakturownia. Le complément officiel du prestataire, daté du 1er octobre, confirme la copie d’une grande partie de sa base sur les serveurs de l’attaquant et situe l’accès entre le 27 et le 28 septembre. Le périmètre des données françaises reste à préciser. Factuali déclare épargnés les services de facturation électronique directement opérés dans son propre environnement et les données de cartes de paiement. L’invalidation des codes API est annoncée pour le 1er octobre ; son exécution reste à vérifier. Le rétablissement des échanges avec l’AIFE est documenté dans un avis de disponibilité distinct ; l’investigation de sécurité reste en cours.",
+      "status": "investigating",
+      "startedAt": null,
+      "detectedAt": "2026-09-28",
+      "firstReportedAt": "2026-10-01",
+      "resolutionReportedAt": null,
+      "updatedAt": "2026-10-01",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "factuali-notification-relayed-20261001",
+        "fuitesinfos-vosfactures-20261001",
+        "fakturownia-security-20260929",
+        "factuali-notification-relayed-20261001-relecture-20261112",
+        "fuitesinfos-vosfactures-20261001-relecture-20261112",
+        "fakturownia-security-20260929-relecture-20261112",
+        "factuali-notification-relayed-20261001-relecture-20261116",
+        "fuitesinfos-vosfactures-20261001-relecture-20261116",
+        "fakturownia-security-20260929-relecture-20261116"
+      ],
+      "limitations": "La période du 27 au 28 septembre décrit l’accès aux systèmes du prestataire ; le début propre à l’exposition des comptes VosFactures reste inconnu. Le 28 correspond à la détection chez Fakturownia, le 29 à l’information de Factuali. Le volume, le détail des données françaises et leur extraction effective restent à préciser. Les bornes historiques des données polonaises ne sont pas transposées à VosFactures. Le prestataire poursuit son investigation avec CERT Polska."
+    },
+    {
+      "id": "weproc-piste-20261003",
+      "platformSlugs": [
+        "weproc"
+      ],
+      "kind": "availability",
+      "scope": "upstream",
+      "title": "WeInvoice : alertes répétées sur les appels à l’annuaire PISTE",
+      "summary": "Le 3 octobre, WeInvoice publie sept alertes sur les appels à l’annuaire PISTE. Son contrôle constate des échecs sur plus de la moitié des appels des quinze dernières minutes, avec un minimum de trois appels. Chaque avis annonce ensuite sa résolution ; la dernière notification est publiée à 13 h 24 UTC. Les sept avis sont regroupés dans cette entrée.",
+      "status": "resolved",
+      "startedAt": null,
+      "firstReportedAt": "2026-10-03T07:40:00Z",
+      "resolutionReportedAt": "2026-10-03T13:24:28Z",
+      "updatedAt": "2026-10-03T13:24:28Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "weproc-incident-1080572",
+        "weproc-incident-1080599",
+        "weproc-incident-1080609",
+        "weproc-incident-1080639",
+        "weproc-incident-1080650",
+        "weproc-incident-1080708",
+        "weproc-incident-1080719"
+      ],
+      "limitations": "Les avis sont des observations de WeInvoice, qui évoque le fournisseur ou le réseau jusqu’à lui. La cause et l’étendue d’une éventuelle perturbation générale de l’annuaire restent à confirmer auprès de l’AIFE. Sept alertes distinctes sont regroupées ; leurs notifications ne décrivent pas une panne continue. Le début réel des perturbations et leur durée restent inconnus.",
+      "affectedService": "WeInvoice, appels à l’annuaire PISTE"
+    },
+    {
+      "id": "fiducial-client-onpremise-20261001",
+      "platformSlugs": [],
+      "kind": "security",
+      "scope": "ecosystem_service",
+      "title": "Client d’un logiciel FIDUCIAL : intrusion dans son environnement local",
+      "summary": "Dans son communiqué du 1er octobre, FIDUCIAL rapporte une intrusion chez un client utilisant un logiciel FIDUCIAL Informatique installé dans son propre environnement. L’entreprise concernée a mis en place des mesures de remédiation et de sécurisation ; FIDUCIAL lui a recommandé de déclarer l’incident à la CNIL. Le groupe déclare son propre système d’information épargné.",
+      "status": "unknown",
+      "startedAt": null,
+      "firstReportedAt": "2026-10-01",
+      "resolutionReportedAt": null,
+      "updatedAt": "2026-10-01",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "fiducial-security-20261001",
+        "fiducial-security-20261001-relecture-20261112",
+        "fiducial-security-20261001-relecture-20261116"
+      ],
+      "limitations": "Le client et le logiciel ne sont pas nommés. La source est la déclaration de FIDUCIAL ; les dates de l’intrusion, son volume et sa résolution restent inconnus. Le communiqué ne rattache pas cet environnement à la PA FIDUCIAL Cloud / Facilia. Cet avis reste classé comme service hors annuaire PA et n’est attribué à aucune PA.",
+      "affectedService": "Client non nommé d’un logiciel FIDUCIAL Informatique installé localement"
+    },
+    {
+      "id": "weproc-piste-20261007",
+      "platformSlugs": [
+        "weproc"
+      ],
+      "kind": "availability",
+      "scope": "upstream",
+      "title": "WeInvoice : appels à l’annuaire PISTE perturbés le 7 octobre",
+      "summary": "WeInvoice publie une alerte le 7 octobre à 08 h 12 UTC : plus de la moitié des appels à l’annuaire PISTE échouent dans sa fenêtre de contrôle de quinze minutes, avec un minimum de trois appels. La résolution est annoncée à 08 h 17 UTC.",
+      "status": "resolved",
+      "startedAt": null,
+      "firstReportedAt": "2026-10-07T08:12:00Z",
+      "resolutionReportedAt": "2026-10-07T08:17:28Z",
+      "updatedAt": "2026-10-07T08:17:28Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "weproc-incident-1083848"
+      ],
+      "limitations": "L’observation appartient à WeInvoice, qui évoque le fournisseur ou le réseau. La cause et l’étendue d’une perturbation générale de l’annuaire restent à confirmer auprès de l’AIFE. Les dates de notification restent distinctes du début et de la durée de panne.",
+      "affectedService": "Appels WeInvoice à l’annuaire PISTE"
+    },
+    {
+      "id": "welyb-ami-compta-20261014",
+      "platformSlugs": [],
+      "kind": "availability",
+      "scope": "ecosystem_service",
+      "title": "Welyb / Ami Compta : connexions et envois de documents perturbés",
+      "summary": "Welyb décrit des erreurs inhabituelles d’Ami Compta et des difficultés pour connecter de nouveaux dossiers ou envoyer des documents. Ses équipes ont contacté celles d’Ami Compta et orientent les utilisateurs vers leur support. La rubrique reste dans les perturbations lors de la lecture du 20 octobre.",
+      "status": "investigating",
+      "startedAt": null,
+      "firstReportedAt": null,
+      "resolutionReportedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "welyb-status-20261101",
+        "welyb-status-20261112",
+        "welyb-status-20261118",
+        "welyb-status-20261124"
+      ],
+      "limitations": "La rubrique reste sans date propre. La première copie conservée le 14 octobre portait une date générale de mise à jour du 13. La relecture du 20 confirme la présence de l’avis, sans nouvel horaire de début ni notification de résolution. L’attribution vient de Welyb et aucun opérateur PA particulier n’est désigné.",
+      "affectedService": "Connecteur Welyb vers Ami Compta",
+      "firstObservedAt": "2026-10-14"
+    },
+    {
+      "id": "weproc-1107374",
+      "platformSlugs": [
+        "weproc"
+      ],
+      "kind": "availability",
+      "scope": "upstream",
+      "verification": "primary_notice",
+      "title": "WeInvoice : appels à l’annuaire PISTE rétablis le 29 octobre",
+      "summary": "WeInvoice publie une alerte sur les appels à l’annuaire PISTE le 29 octobre à 04 h 25 UTC, puis la clôture à 04 h 30 UTC après le retour de trafic réussi. Le seuil observé porte sur ses propres appels au cours des quinze dernières minutes.",
+      "status": "resolved",
+      "startedAt": null,
+      "firstReportedAt": "2026-10-29T04:25:28Z",
+      "firstObservedAt": "2026-11-01",
+      "resolutionReportedAt": "2026-10-29T04:30:28Z",
+      "updatedAt": "2026-10-29T04:30:28Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "weproc-1107374"
+      ],
+      "limitations": "Le constat et l’attribution au fournisseur ou au réseau proviennent de WeInvoice. La confirmation directe de l’AIFE, les autres PA et la cause générale ne sont pas documentées. Le seuil d’alerte ne représente pas un taux de disponibilité global."
+    },
+    {
+      "id": "ecosio-intercom-01m6b6e5mvdhptvw16rghsvbsv",
+      "platformSlugs": [
+        "ecosio-intercom"
+      ],
+      "kind": "availability",
+      "scope": "pa",
+      "verification": "primary_notice",
+      "title": "ecosio : transmission Flow1 française rétablie",
+      "summary": "Après le signalement du 1er novembre concernant le composant E-invoice - France, ecosio annonce le 2 novembre la résolution du blocage Flow1 et le renvoi de tous les messages.",
+      "status": "resolved",
+      "startedAt": null,
+      "firstReportedAt": "2026-11-01T09:18:20Z",
+      "firstObservedAt": "2026-11-01",
+      "resolutionReportedAt": "2026-11-02T09:40:36Z",
+      "updatedAt": "2026-11-02T09:40:36Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "ecosio-intercom-01m6b6e5mvdhptvw16rghsvbsv"
+      ],
+      "limitations": "Le signalement nomme explicitement la France. Le début effectif et le volume de documents restent inconnus. La résolution et le renvoi des messages sont annoncés par ecosio ; les horaires des notifications ne mesurent pas une durée de panne."
+    },
+    {
+      "id": "welyb-mobile-download-20261101",
+      "platformSlugs": [],
+      "kind": "availability",
+      "scope": "ecosystem_service",
+      "verification": "primary_notice",
+      "affectedService": "Téléchargement de documents dans Welyb mobile",
+      "title": "Welyb mobile : téléchargement direct de documents perturbé",
+      "summary": "Welyb indique que le téléchargement direct est temporairement indisponible sur les versions mobiles 8.14.6 à 8.16 incluses. Une mise à jour corrective est annoncée en cours de déploiement ; le téléchargement depuis le navigateur est proposé.",
+      "status": "investigating",
+      "startedAt": null,
+      "firstReportedAt": null,
+      "firstObservedAt": "2026-11-01",
+      "resolutionReportedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "welyb-status-20261101",
+        "welyb-status-20261112",
+        "welyb-status-20261118",
+        "welyb-status-20261124"
+      ],
+      "limitations": "La page d’ensemble est datée du 30 octobre, sans date propre de début ou de première publication pour cette rubrique. Le service Welyb est concerné ; aucun impact sur les infrastructures d’une PA n’est établi."
+    },
+    {
+      "id": "welyb-mobile-viewer-20261101",
+      "platformSlugs": [],
+      "kind": "availability",
+      "scope": "ecosystem_service",
+      "verification": "primary_notice",
+      "affectedService": "Visualisation des documents dans Welyb mobile",
+      "title": "Welyb mobile : consultation de documents perturbée sur certains appareils Apple",
+      "summary": "Welyb signale une visualisation des documents indisponible pour certains utilisateurs sur iPhone ou iPad. L’investigation se poursuit ; le support propose la consultation depuis le navigateur du téléphone.",
+      "status": "investigating",
+      "startedAt": null,
+      "firstReportedAt": null,
+      "firstObservedAt": "2026-11-01",
+      "resolutionReportedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "welyb-status-20261101",
+        "welyb-status-20261112",
+        "welyb-status-20261118",
+        "welyb-status-20261124"
+      ],
+      "limitations": "La page d’ensemble est datée du 30 octobre, sans date propre de début ou de première publication pour cette rubrique. Le service Welyb est concerné ; aucun impact sur les infrastructures d’une PA n’est établi."
+    },
+    {
+      "id": "veryswing-vsdb-20261028",
+      "platformSlugs": [
+        "veryswing"
+      ],
+      "kind": "availability",
+      "scope": "publisher_service",
+      "verification": "primary_notice",
+      "title": "Veryswing : réplication VSDB rétablie après un incident réseau",
+      "summary": "Après le redémarrage du 29 octobre, Veryswing signale encore des coupures de réplication le 2 novembre. Le 5 novembre à 11 h 30 heure de Paris, l’éditeur annonce l’incident réseau résolu et le service rétabli. Il attribue les interruptions à des pertes de paquets sur une liaison privée entre deux zones techniques, provoquant des redémarrages d’interface réseau.",
+      "status": "resolved",
+      "startedAt": "2026-10-28T16:48:00Z",
+      "detectedAt": null,
+      "firstReportedAt": "2026-10-29T10:09:28Z",
+      "firstObservedAt": "2026-11-01",
+      "resolutionReportedAt": "2026-11-05T10:30:09Z",
+      "updatedAt": "2026-11-05T10:30:09Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "veryswing-vsdb-20261029",
+        "veryswing-201-resolution-20261112"
+      ],
+      "limitations": "L’incident vise la réplication VSDB du groupe 1. Le composant Facturation électronique est affiché opérationnel ; un impact sur les flux PA n’est pas établi. Les dates exactes des commentaires proviennent de leur attribut HTML Posted at, et non des libellés relatifs. La résolution publiée le 5 novembre ne permet pas de transformer toute la période depuis le 28 octobre en panne continue."
+    },
+    {
+      "id": "blg-security-followup-20260910",
+      "platformSlugs": [
+        "blg"
+      ],
+      "kind": "security",
+      "scope": "publisher_service",
+      "verification": "primary_notice",
+      "affectedService": "Instances du logiciel ERP blgCloud et extranets clients",
+      "title": "blgCloud : suivi de l’exfiltration de l’été publié en septembre",
+      "summary": "blgCloud confirme le 10 août une exfiltration sur certaines instances de son logiciel à la fin juillet. Dans son point du 10 septembre, l’éditeur précise que 2,7 % des instances clientes sont touchées et décrit le suivi des publications de données ainsi que les mesures de protection encore en déploiement. Il déclare avoir informé les clients concernés et la CNIL, avec une disponibilité ERP préservée.",
+      "status": "monitoring",
+      "startedAt": null,
+      "firstReportedAt": "2026-08-10",
+      "firstObservedAt": "2026-11-12",
+      "resolutionReportedAt": null,
+      "updatedAt": "2026-09-10",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "blg-security-20260810-review-20261112",
+        "blg-security-20260910",
+        "blg-security-20260810",
+        "blg-security-followup-review-20261116",
+        "blg-security-20260810-relecture-20261116",
+        "blg-security-20260910-relecture-20261116"
+      ],
+      "limitations": "Le communiqué initial situe l’attaque à la fin juillet ; son début exact reste inconnu. Le point de septembre actualise un incident antérieur et ne signale pas une nouvelle attaque de septembre. Le suivi en cours est celui décrit le 10 septembre, sans clôture plus récente identifiée. La portée sur la PA et les flux réglementaires français reste non établie. Volumes et déclarations de protection sont attribués à l’éditeur."
+    },
+    {
+      "id": "maileva-security-confirmation-20261115",
+      "platformSlugs": [],
+      "kind": "security",
+      "scope": "ecosystem_service",
+      "verification": "primary_notice",
+      "affectedService": "Envoi de documents et de courriers par Maileva",
+      "title": "Maileva : La Poste précise la plainte et l’information des clients",
+      "summary": "La Poste confirme une cyberattaque de Maileva survenue à la mi-septembre. Dans la version de son communiqué modifiée le 19 novembre, le groupe précise qu’une plainte a été déposée le 18 septembre et que la BL2C / Direction de la Police Judiciaire est chargée de l’enquête. Il déclare avoir informé ses 20 000 clients entreprises dans les jours suivant la détection. Il indique également avoir informé la CNIL et l’ANSSI, sans date individuelle publiée. La version précédente, consultée par PA Check le 18 novembre, mentionnait une fuite des noms, prénoms et adresses postales de 22 millions de destinataires. Flandre Opale Habitat signalait aussi une exposition possible du contenu de courriers, dont des montants de factures.",
+      "status": "unknown",
+      "startedAt": null,
+      "detectedAt": null,
+      "firstReportedAt": null,
+      "firstObservedAt": "2026-11-16",
+      "resolutionReportedAt": null,
+      "updatedAt": "2026-11-19T20:01:24Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "laposte-maileva-20261115",
+        "foh-maileva-20261103",
+        "laposte-maileva-update-20261124"
+      ],
+      "limitations": "Les 20 000 entreprises clientes et les 22 millions de destinataires désignent deux populations différentes. Le second chiffre figurait dans la version précédente du communiqué ; il n’est plus repris dans le texte relu le 24 novembre. La date de modification provient des métadonnées éditoriales de La Poste. Les métadonnées datent ce communiqué du 15 novembre à 18 h 17 UTC. Le premier signalement public de l’incident, le début précis de l’attaque et la clôture de l’investigation restent à dater. Le dossier concerne le service de courrier Maileva, hors annuaire PA."
+    },
+    {
+      "id": "welyb-office-password-20261118",
+      "platformSlugs": [],
+      "kind": "availability",
+      "scope": "ecosystem_service",
+      "verification": "primary_notice",
+      "title": "Welyb : ouverture de documents Office perturbée après changement de mot de passe",
+      "summary": "Le support Welyb signale que l’ouverture de documents Office sur le poste Windows peut échouer après un changement de mot de passe Welyb. Il propose une procédure locale de réinitialisation des identifiants enregistrés puis de redémarrage.",
+      "status": "unknown",
+      "startedAt": null,
+      "firstReportedAt": null,
+      "firstObservedAt": "2026-11-16",
+      "resolutionReportedAt": null,
+      "updatedAt": null,
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "welyb-status-20261118",
+        "welyb-status-20261124"
+      ],
+      "limitations": "Rubrique sans date propre, déjà présente dans la capture du 16 novembre et ajoutée au journal lors du rattrapage du 18. La date globale du 17 novembre ne date pas le début du problème. La page ne fournit pas de clôture générale. Le service Welyb et l’ouverture locale des documents sont concernés, sans impact PA documenté. La rubrique a disparu de la page relue le 24 novembre, sans annonce de clôture retrouvée ; son état reste inconnu.",
+      "affectedService": "Welyb : ouverture de documents Office sous Windows"
+    },
+    {
+      "id": "welyb-themes-access-20261118",
+      "platformSlugs": [],
+      "kind": "availability",
+      "scope": "ecosystem_service",
+      "verification": "primary_notice",
+      "title": "Welyb : affectation automatique des thèmes corrigée le 23 novembre",
+      "summary": "Welyb signalait un défaut d’affectation automatique des thèmes aux utilisateurs Espace Pro lors de l’affectation de dossiers en masse. Le 23 novembre, le support annonce un correctif déployé. Les dossiers déjà affectés nécessitent une affectation manuelle des thèmes, faute de rattrapage automatique possible.",
+      "status": "resolved",
+      "startedAt": null,
+      "firstReportedAt": null,
+      "firstObservedAt": "2026-11-16",
+      "resolutionReportedAt": "2026-11-23",
+      "updatedAt": "2026-11-23",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "welyb-status-20261118",
+        "welyb-status-20261124"
+      ],
+      "limitations": "Rubrique déjà observée le 16 novembre ; première publication et début réel inconnus conservés. Le correctif est annoncé au jour près le 23. Il rétablit les affectations futures ; les dossiers antérieurement touchés restent à corriger manuellement. Le service concerné est Welyb, sans impact PA documenté.",
+      "affectedService": "Welyb Espace Pro : thèmes et accès aux dossiers"
+    },
+    {
+      "id": "sage-jfqdhfkzr7b7",
+      "platformSlugs": [
+        "sage"
+      ],
+      "kind": "availability",
+      "scope": "publisher_service",
+      "verification": "primary_notice",
+      "affectedService": "Ciel Données Mobiles pour Sage 50 France",
+      "title": "Sage : connexions à Ciel Données Mobiles rétablies",
+      "summary": "Sage rapporte des déconnexions de Ciel Données Mobiles Sage 50 France le 17 novembre, puis une réouverture de l’investigation le 18. Après un retour au fonctionnement attendu sous surveillance, l’éditeur annonce la résolution le 19 novembre à 11 h 58 UTC.",
+      "status": "resolved",
+      "startedAt": null,
+      "detectedAt": null,
+      "firstReportedAt": "2026-11-17T17:26:47Z",
+      "firstObservedAt": "2026-11-18",
+      "resolutionReportedAt": "2026-11-19T11:58:59Z",
+      "updatedAt": "2026-11-19T11:58:59Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "sage-ciel-jfqdhfkzr7b7-20261118",
+        "sage-ciel-resolution-20261124"
+      ],
+      "limitations": "L’avis concerne l’accès à l’application Ciel Données Mobiles Sage 50 FR. Son impact sur les échanges réglementaires de la PA reste à préciser. Le début effectif et le nombre de clients touchés ne sont pas publiés ; les notifications du 17 et du 18 ne définissent pas une panne continue."
+    },
+    {
+      "id": "divalto-security-20261112",
+      "platformSlugs": [
+        "docoon"
+      ],
+      "kind": "security",
+      "scope": "connected_service",
+      "verification": "primary_notice",
+      "affectedService": "Plateforme SaaS Divalto et environnements ERP / CRM hébergés",
+      "relationship": {
+        "note": "Divalto documente son connecteur de facturation électronique avec Docoon. L’incident est annoncé par Divalto et concerne ses services SaaS ; une atteinte aux systèmes de Docoon reste non documentée.",
+        "sourceIds": [
+          "divalto-docoon-integration-20261118"
+        ]
+      },
+      "title": "Divalto : cyberattaque ciblée, services rétablis sous surveillance",
+      "summary": "Après un premier avis de sécurité le 12 novembre, Divalto annonce le 15 de nouvelles tentatives d’attaques contrées et un nouvel isolement préventif de sa plateforme. Le 18 novembre, l’éditeur déclare les modalités habituelles d’accès rétablies depuis 15 h 50, avec des services fonctionnant normalement sous surveillance accrue. Il indique qu’à ce stade ses investigations ne montrent pas de compromission des données métier des clients.",
+      "status": "monitoring",
+      "startedAt": null,
+      "detectedAt": null,
+      "firstReportedAt": "2026-11-12",
+      "firstObservedAt": "2026-11-18",
+      "resolutionReportedAt": null,
+      "updatedAt": "2026-11-18T14:50:00Z",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "divalto-erp-security-20261118",
+        "divalto-crm-security-20261118",
+        "divalto-erp-status-20261124",
+        "divalto-crm-status-20261124"
+      ],
+      "limitations": "La première communication du 12 novembre est retrouvée dans une copie indexée de la page primaire. Le message de reprise observé le 18 novembre est daté du 18 par son horodatage public, distinct du début réel de l’attaque, non publié. Les anciennes annonces conservées dans le calendrier se recoupent ; elles ne décrivent pas une interruption continue. Le raccordement à Docoon est documenté séparément. Les avis ne précisent pas l’impact sur les flux PA français. Lors de la relecture du 24 novembre, le bandeau courant décrit des maintenances exceptionnelles annoncées le 19, jusqu’au 18 décembre. Ce planning reste séparé de l’incident de sécurité ; la fin de l’investigation n’est pas datée."
+    },
+    {
+      "id": "consonanceweb-security-20261117",
+      "platformSlugs": [],
+      "kind": "security",
+      "scope": "ecosystem_service",
+      "verification": "relayed_notice",
+      "affectedService": "Application ConsonanceWeb non nommée",
+      "relationship": {
+        "note": "ConsonanceWeb commercialise une offre de gestion commerciale raccordée à EsaLink. L’application affectée par cet incident n’est pas identifiée : aucun rattachement de cet accès au connecteur de facturation n’est établi.",
+        "sourceIds": [
+          "consonanceweb-esalink-integration-20261118"
+        ]
+      },
+      "title": "ConsonanceWeb : accès à une application confirmé dans une réponse relayée, ampleur contestée",
+      "summary": "Après la revendication publiée le 17 novembre, FrenchBreaches relaie le 18 une réponse de ConsonanceWeb confirmant un accès non autorisé à une application entre le 13 et le 15 novembre. L’éditeur évoque quelques milliers de tiers potentiellement concernés et conteste le chiffre initial d’un million de personnes. Des données personnelles, notamment bancaires, ont pu être consultées. Il annonce une notification à la CNIL, l’information du client concerné et le dépôt d’une plainte.",
+      "status": "unknown",
+      "startedAt": null,
+      "detectedAt": null,
+      "firstReportedAt": "2026-11-17",
+      "firstObservedAt": "2026-11-18",
+      "resolutionReportedAt": null,
+      "updatedAt": "2026-11-18",
+      "checkedAt": "2026-11-24",
+      "sourceIds": [
+        "frenchbreaches-consonanceweb-20261117"
+      ],
+      "limitations": "La confirmation est relayée par FrenchBreaches ; aucun communiqué original distinct n’a été retrouvé sur le site de l’éditeur. L’application et le client touchés ne sont pas nommés. Le début précis, la clôture et le nombre de personnes restent à établir. Les volumes initiaux sont contestés. L’offre reliée à EsaLink est documentée, mais aucun impact sur les systèmes EsaLink ou les flux de sa PA n’est établi."
+    }
+  ],
+  "contentUpdatedIds": [
+    "welyb-ami-compta-20261014",
+    "welyb-mobile-download-20261101",
+    "welyb-mobile-viewer-20261101",
+    "maileva-security-confirmation-20261115",
+    "welyb-office-password-20261118",
+    "welyb-themes-access-20261118",
+    "sage-jfqdhfkzr7b7",
+    "divalto-security-20261112"
+  ],
+  "exclusions": [
+    {
+      "platformSlug": "sage",
+      "title": "Banking Service Absa ZA et Barclays UK",
+      "decision": "foreign_banking",
+      "note": "Les avis nomment l’Afrique du Sud et le Royaume-Uni ; aucun périmètre de facturation PA française décrit.",
+      "urls": [
+        "https://status.sage.com/incidents/5lkbzz6492bl",
+        "https://status.sage.com/incidents/1skthgz6whp6"
+      ]
+    },
+    {
+      "platformSlug": "sage",
+      "title": "Paie France et Payroll Afrique du Sud",
+      "decision": "payroll_outside_invoice_scope",
+      "note": "Les nouvelles notifications concernent la paie, séparée du périmètre étudié.",
+      "urls": [
+        "https://status.sage.com/incidents/89lthk8xcz62",
+        "https://status.sage.com/incidents/p59wkfz2ksqr"
+      ]
+    },
+    {
+      "platformSlug": "agena3000",
+      "title": "Certificats SSL et correctifs préventifs",
+      "decision": "preventive_maintenance",
+      "note": "Calendrier planifié et correctifs sans compromission annoncée, hors compteur."
+    },
+    {
+      "platformSlug": "axway",
+      "title": "Services Amplify américains et maintenance",
+      "decision": "foreign_control_plane_or_maintenance",
+      "note": "L’état courant concerne des services américains Amplify ou des maintenances, sans impact documenté sur la PA France."
+    },
+    {
+      "platformSlug": "basware",
+      "title": "November Product Release Notes",
+      "decision": "misleading_undated_month_old_article",
+      "note": "La métadonnée primaire datePublished indique le 26 novembre 2024 et dateModified le 27 novembre 2024. Le mois dans le titre ne désigne pas 2026.",
+      "url": "https://customer.basware.com/en/november-product-release-notes"
+    },
+    {
+      "platformSlug": "shine",
+      "title": "CGU du connecteur MCP",
+      "decision": "already_documented_unchanged",
+      "note": "Le texte extrait est identique à la capture du 12 novembre ; conditions en vigueur depuis le 28 septembre. Pas de nouveauté ajoutée.",
+      "url": "https://www.shine.fr/lp/cgu-mcp-facturation/"
+    },
+    {
+      "platformSlug": "odoo",
+      "title": "Avis Odoo du 23 novembre relayé par Odotify",
+      "decision": "vulnerability_not_incident_primary_details_restricted",
+      "note": "Le relais évoque SQLi et XSS ; l’accès aux avis à venir sur le site Odoo exige un code Enterprise. La liste publique redirige vers les issues Security GitHub. Aucun incident PA ni détail d’exploitation ne sont inférés ; lecture limitée à la partie publique.",
+      "urls": [
+        "https://odotify.com/fr/blog/odoo-security-advisory-november-2026/",
+        "https://www.odoo.com/security-advisories",
+        "https://www.odoo.com/r/security-issues"
+      ]
+    },
+    {
+      "platformSlug": "opentext",
+      "title": "Core Archive NA / Core US du 24 novembre",
+      "decision": "foreign_regions",
+      "note": "Le signal découvert concerne des régions nord-américaines, sans rattachement documenté aux flux PA France."
+    },
+    {
+      "platformSlug": "generix",
+      "title": "Accès outils cloud en juin",
+      "decision": "outside_event_period_unqualified_pa_scope",
+      "note": "Le récit de presse publié en septembre porte sur un événement de juin et les outils de développement, sans incidence PA qualifiée."
+    },
+    {
+      "platformSlug": "cegedim",
+      "title": "Nouveau datacenter EB6 du 19 novembre",
+      "decision": "corporate_infrastructure_not_pa_deployment",
+      "note": "Une ouverture de datacenter ne documente pas le déploiement des données de SY business dans ce bâtiment."
+    },
+    {
+      "platformSlug": "medius",
+      "url": "https://status.medius.com/",
+      "decision": "deferred_primary_conflict",
+      "note": "Index web et relais rapportent des pannes Cloud17/30/34 le23nov. La page HTTPS fraîche ne les présente pas et trois permaliens indexés retournent l’accueil en HTTP200 avec titreMediusStatus, sans articleincident. Aucun regroupement ni durée n’est publié à partir de ces traces contradictoires.",
+      "candidateUrls": [
+        "https://status.medius.com/incidents/k8mkwwd14hqv",
+        "https://status.medius.com/incidents/3x87qzc71zsh",
+        "https://status.medius.com/incidents/2mb3hk3nl5x1"
+      ]
+    },
+    {
+      "platformSlug": "medius",
+      "url": "https://status.medius.com/incidents/xdcspbn86w65",
+      "decision": "outside_invoice_scope",
+      "note": "Expense13nov : retards de reçus de frais transmis par e-mail, sans facture ou flux PA précisé. La notification Capture sur les factures est qualifiée séparément."
+    },
+    {
+      "platformSlug": "medius",
+      "url": "https://status.medius.com/history.rss",
+      "decision": "feed_unavailable",
+      "note": "Flux lié dans le HTML mais HTTP404 le24nov ; hors registre automatique."
+    },
+    {
+      "platformSlug": "cecurity",
+      "url": "https://status.cecurity.com/history.rss",
+      "decision": "feed_unavailable",
+      "note": "Flux lié dans le HTML mais HTTP404 le24nov ; hors registre automatique."
+    },
+    {
+      "platformSlug": "cecurity",
+      "url": "https://status.cecurity.com/incidents/p03l7bfxzmr8",
+      "decision": "scheduled_maintenance",
+      "note": "Maintenance ChorusPro14nov déjà achevée, hors compteur incidents."
+    },
+    {
+      "platformSlug": "iopole",
+      "url": "https://release.iopole.com/releases/index.json",
+      "decision": "already_documented",
+      "note": "Index frais inchangé : dernière version0.300.1 du3nov déjà reliée à la fiche."
+    },
+    {
+      "platformSlug": "legalinvoice",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "decision": "directory_review_by_root",
+      "note": "Pistes tiers de sortie de liste transmises à la revue officielle, sans motif déduit et sans classement en incident."
+    },
+    {
+      "platformSlug": "docoon",
+      "url": "https://divalto.atlassian.net/wiki/spaces/VP/pages/13418987524/Docoon%2BInvoice%2B2.20",
+      "decision": "historical_context_not_integrated",
+      "note": "Notes Docoon2.20du12oct ; pas de nouveau lancement daté24nov. Les recherches ont retrouvé cette piste sans nouvelle information de disponibilité qualifiée."
+    },
+    {
+      "platformSlug": "pitney-bowes",
+      "url": "https://status.pitneybowes.com/incidents/2528jgxmp8jw",
+      "decision": "outside_invoice_scope",
+      "note": "Avis UPS RateShipment : API de tarification des expéditions, sans lien documenté avec PB Invoice Services France. Hors journal facturation."
+    },
+    {
+      "platformSlug": "pitney-bowes",
+      "url": "https://status.pitneybowes.com/incidents/dplc0lq6bj45",
+      "decision": "outside_invoice_scope",
+      "note": "Avis UPS RateShipment : API de tarification des expéditions, sans lien documenté avec PB Invoice Services France. Hors journal facturation."
+    },
+    {
+      "platformSlug": "pitney-bowes",
+      "url": "https://status.pitneybowes.com/incidents/fs88g43cvw39",
+      "decision": "outside_invoice_scope",
+      "note": "Avis UPS RateShipment : API de tarification des expéditions, sans lien documenté avec PB Invoice Services France. Hors journal facturation."
+    },
+    {
+      "platformSlug": "tungsten",
+      "url": "https://status.tungstencloud.com/europe/incidents/01M844ZQ0KXB5R5GFS8FZDPTHZ",
+      "decision": "outside_invoice_scope",
+      "note": "Avis TotalAgility Designer/Workspace : outil de workflow distinct d’eInvoice Connect, sans flux de facturation nommé. Hors journal facturation."
+    },
+    {
+      "platformSlug": "open-bee",
+      "url": "https://www.openbee.com/articles/secnumcloud-ged-securite-documentaire/",
+      "decision": "already_documented",
+      "note": "Ressources dédiées et deux sites Orange Business déjà documentés dans la fiche au16novembre avec les sources historiques conservées. La relecture ne justifie pas une nouvelle date de déploiement."
+    },
+    {
+      "platformSlug": "xelya",
+      "url": "https://status.xelya.info/",
+      "decision": "dynamic_history_not_qualified",
+      "note": "Page publique accessible en HTTP 200, mais historique non exploitable dans le HTML courant. La copie indexée citait surtout des maintenances planifiées de novembre. Aucun nouvel incident ou flux ajouté depuis ces seuls éléments."
+    },
+    {
+      "platformSlug": "officein",
+      "url": "https://officein.fr/",
+      "decision": "commercial_prices_outside_exact_pa_scope",
+      "note": "Les prix 49/99/199 € concernent des modules de contrôle des remises. Ils ne sont pas transposés à une PA seule. Le prix de la PA et la portée en production de toutes les fonctions de l’application restent à confirmer."
+    },
+    {
+      "platformSlug": "mysupply",
+      "url": "https://support.inexchange.com/hc/en-us/articles/360000605525-Who-should-I-contact-for-help-with-my-issue",
+      "decision": "existing_corporate_announcement",
+      "note": "Le groupe commun sous la marque Inexchange depuis le 1er octobre est déjà sourcé dans la fiche. Les canaux de support restent différents selon service et pays. L’ancien statut MySupply redirigé ne devient pas un incident."
+    },
+    {
+      "platformSlug": "edieyes",
+      "url": "https://www.edieyes.fr/actualites/",
+      "decision": "historical_marketing_only",
+      "note": "Les annonces ISO/HDS et l’API AFNOR sont historiques ; aucun certificat public nouveau ou incident daté n’est retenu depuis une seule annonce."
+    },
+    {
+      "platformSlug": "docnova",
+      "url": "https://www.melasoft.com/post/compliant-is-not-secure",
+      "decision": "generic_fraud_risk_not_incident",
+      "note": "Article de prévention du 13 novembre sur les factures frauduleuses. Il ne confirme pas une compromission de Docnova."
+    },
+    {
+      "platformSlug": "srci",
+      "url": "https://fr.linkedin.com/posts/srci-operateur-services-confiance_srci-microsoft365-outlook-activity-7526967944573145089-6pgH",
+      "title": "Microsoft 365 : SRCI avertit d’effets possibles sur les notifications et connexions",
+      "decision": "conditional_dependency_warning_not_confirmed_incident",
+      "note": "La publication du 13 novembre décrit des effets indirects possibles et déclare l’infrastructure SRCI disponible. Aucun échec effectivement constaté des notifications ou du SSO n’est affirmé. La source rejoint la couverture manuelle, sans ajout au compteur.",
+      "firstPublishedAt": "2026-11-13T11:23:22.287Z",
+      "firstObservedAt": "2026-11-24"
+    },
+    {
+      "subject": "Divalto : maintenance exceptionnelle jusqu’au 18 décembre",
+      "decision": "Planning préventif distinct de l’incident, sans nouvel avis d’incident ajouté."
+    },
+    {
+      "subject": "Bulletins CERT-FR de la période",
+      "decision": "Vulnérabilités examinées séparément des incidents des PA."
+    },
+    {
+      "subject": "Altagem / Altagen dans les relais",
+      "decision": "FrenchBreaches nomme Altagem dans sa fiche et Altagen dans son texte. Cyberattaque.org nomme Altagem. Le statut de revendication et l’attribution prudente existants sont conservés ; confirmation directe toujours attendue."
+    }
+  ],
+  "feedValidation": [],
+  "snapshotPolicy": "Les avis proviennent du corpus intégré final. Une relecture seule modifie checkedAt ; les changements de contenu et les nouveaux avis sont décomptés séparément."
+}

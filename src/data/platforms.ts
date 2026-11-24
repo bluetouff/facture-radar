@@ -1,5 +1,5 @@
 import { octoberPlatforms } from "./platforms-october.ts";
-import { novemberPlatforms, november12Platforms } from "./platforms-november.ts";
+import { novemberPlatforms, november12Platforms, november24Platforms } from "./platforms-november.ts";
 import { septemberPlatforms } from "./platforms-september.ts";
 import type { Evidence, Platform } from "./types.ts";
 import { expandedPlatforms } from "./platforms-expanded.ts";
@@ -7,6 +7,23 @@ import { secondWavePlatforms } from "./platforms-expanded-second-wave.ts";
 import { thirdWavePlatforms } from "./platforms-expanded-third-wave.ts";
 
 const checkedAt = "2026-08-25";
+
+// Only entries whose official name or date changed in the 24 November snapshot.
+const november24OfficialUpdates: Record<string, { officialName?: string; registeredAt?: string; displayName?: string }> = {
+  "a-cube": { officialName: "A-CUBE" },
+  chaintrust: { officialName: "CHAINTRUST BY VISMA" },
+  eezi: { officialName: "Eezi-powered by VAT IT" },
+  mysupply: { officialName: "Inexchange ApS", displayName: "Inexchange (ex-mySupply)" },
+  transalis: { officialName: "TRANSALIS LIMITED" },
+  wisetech: { officialName: "WISETECH" },
+  befresh: { registeredAt: "2026-10-12" },
+  factureapp: { registeredAt: "2026-10-09" },
+  kalanda: { registeredAt: "2026-10-09" },
+  "my-eddy": { registeredAt: "2026-10-12" },
+  "open-bee": { registeredAt: "2026-01-12" },
+  "ponsot-conseil-gestion": { officialName: "PONSOT CONSEIL GESTION", registeredAt: "2026-11-02" },
+  zefyr: { registeredAt: "2026-11-02" },
+};
 
 function official<T>(value: T, note?: string): Evidence<T> {
   return { value, status: "official", sourceIds: ["dgfip-list-2026-09-10"], checkedAt: "2026-09-14", note };
@@ -24,7 +41,7 @@ function unknown<T>(note: string): Evidence<T> {
   return { value: null, status: "non_documented", sourceIds: [], checkedAt, note };
 }
 
-export const platforms: Platform[] = [
+const basePlatforms: Platform[] = [
   {
     slug: "cegid",
     displayName: "Cegid",
@@ -110,14 +127,14 @@ export const platforms: Platform[] = [
     officialStatus: official("registered"),
     registeredAt: official("2025-12-18"),
     pricing: documented({ kind: "free", monthlyFrom: 0, unit: "company", freeFor: ["micro", "tpe", "pme"], promotionalPriceExcluded: true, label: "PA, émission et réception incluses dans l'offre gratuite" }, ["tiime-pricing-2026", "tiime-pa-2026"]),
-    allowance: documented({ monthlyInvoices: null, annualInvoices: null, unlimited: true, label: "Factures et devis illimités dans l'offre gratuite" }, ["tiime-pricing-2026", "tiime-pa-2026"]),
+    allowance: {"value":{"monthlyInvoices":1000,"annualInvoices":null,"unlimited":false,"label":"Seuil contractuel de 1 000 factures électroniques reçues et émises par mois"},"status":"documented","sourceIds":["tiime-pricing-2026","tiime-pa-2026","tiime-cps-20261120","tiime-pricing-20261124"],"checkedAt":"2026-11-24","note":"Les CPS du 20 novembre permettent une suspension de nouvelles émissions dès la 1 001e facture électronique du mois, après information du client, jusqu’au mois suivant. La page commerciale continue d’annoncer des devis et factures illimités ; le seuil concerne les flux électroniques et cite réception et émission ensemble."},
     sendsInvoices: documented(true, ["tiime-pa-2026"]),
     receivesInvoices: documented(true, ["tiime-pa-2026"]),
     eReporting: documented(true, ["tiime-pa-2026"]),
     bankAccountRequired: documented(false, ["tiime-pricing-2026"]),
     accountantAccess: documented(true, ["tiime-reception-20261008"], "Après activation de la PA, invitation du cabinet depuis Paramètres > Plateforme agréée. Accès Tiime Expert réservé aux professionnels inscrits à l’Ordre, pour les factures électroniques reçues et émises.", "2026-10-08"),
     publicApi: {"value":{"available":true,"includedInFree":null},"status":"documented","sourceIds":["tiime-api-help-20261112","tiime-api-v2-20261112","tiime-api-invoices-20261112"],"checkedAt":"2026-11-12","note":"L’aide réserve l’accès sur demande aux éditeurs de logiciels, dans un partenariat. La documentation publique v2 décrit la lecture des clients, factures de vente, ventes externes et achats, avec pagination. Conditions commerciales et accès à une offre gratuite à confirmer ; la documentation publique ne vaut pas ouverture générale du service."},
-    exportDocumented: documented(true, ["tiime-accountant-2026"], "L'export FEC est disponible. La récupération complète des données après résiliation reste à confirmer."),
+    exportDocumented: {"value":true,"status":"documented","sourceIds":["tiime-accountant-2026","tiime-cps-20261120","tiime-portability-20261124"],"checkedAt":"2026-11-24","note":"L’export FEC reste documenté. Les CPS ajoutent l’export standard des factures Factur-X et de l’historique des statuts, avec accès conservé douze mois après changement de PA ou désactivation, sous les réserves contractuelles de fraude."},
     integrations: documented(["Tiime Expert", "FEC", "Stripe", "GoCardless", "Make"], ["tiime-pricing-2026", "tiime-accountant-2026"]),
     formats: documented(["Factur-X", "UBL", "CII"], ["tiime-pa-2026"]),
     hostingCountries: declared(["France", "Union européenne"], ["tiime-subprocessors-2026"], "La liste des sous-traitants distingue plusieurs localisations, dont certaines avec transferts vers les États-Unis."),
@@ -241,7 +258,7 @@ export const platforms: Platform[] = [
     eReporting: documented(false, ["sellsy-rollout-2026-09"], "L’aide opérationnelle indique que l’e-reporting n’est pas encore disponible et vise la fin de l’année. Cette précision prévaut sur les annonces générales de l’offre.", "2026-09-16"),
     bankAccountRequired: unknown("Les conditions d'utilisation de la plateforme sans autre module Sellsy restent à confirmer dans le contrat."),
     accountantAccess: documented(true, ["sellsy-accountants-2026"], "L'accès expert-comptable est annoncé gratuit, sans surcoût ni limite."),
-    publicApi: {"value":{"available":true,"includedInFree":false},"status":"documented","sourceIds":["sellsy-pricing-2026","sellsy-api-20261112","sellsy-api-20261113-20261116","sellsy-api-20261118"],"checkedAt":"2026-11-18","note":"Le 13 novembre, l’API publique 2.319.0 ajoute des notes sur les modèles de documents, un parent sur les commandes et des filtres comptables sur les tiers. Elle rejette aussi les remises de plus de 100 %. Les ajouts des 4 et 10 novembre restent documentés. Ces évolutions ne datent pas l’ouverture de l’e-reporting. Les versions 2.320.0 du 16 novembre et 2.321.0 du 18 annoncent seulement des optimisations techniques, sans nouvelle fonction détaillée."},
+    publicApi: {"value":{"available":true,"includedInFree":false},"status":"documented","sourceIds":["sellsy-pricing-2026","sellsy-api-20261112","sellsy-api-20261113-20261116","sellsy-api-20261118","sellsy-api-20261123-20261124"],"checkedAt":"2026-11-24","note":"Le 13 novembre, l’API publique 2.319.0 ajoute des notes sur les modèles de documents, un parent sur les commandes et des filtres comptables sur les tiers. Elle rejette aussi les remises de plus de 100 %. Les ajouts des 4 et 10 novembre restent documentés. Ces évolutions ne datent pas l’ouverture de l’e-reporting. Les versions 2.320.0 du 16 novembre et 2.321.0 du 18 annoncent seulement des optimisations techniques, sans nouvelle fonction détaillée. Les versions publiques du 23 novembre ajoutent company_name aux créations et modifications de devis, factures, commandes et avoirs, conservent le nom s’il est omis lors d’une modification, retirent le champ Viadeo obsolète et précisent l’enrichissement automatique par SIRET. Le correctif du 20 est décrit comme une optimisation technique."},
     exportDocumented: documented(true, ["sellsy-accountants-2026"], "Les exports de journaux CSV et FEC sont disponibles. La récupération complète après résiliation reste à confirmer."),
     integrations: documented(["Cegid Loop", "MyUnisoft", "Pennylane", "Tiime", "Sage 100", "ACD", "Inqom", "Chorus Pro"], ["sellsy-accountants-2026", "sellsy-invoicing-2026"]),
     formats: documented(["Factur-X", "UBL", "CII"], ["sellsy-invoicing-2026"]),
@@ -518,8 +535,8 @@ export const platforms: Platform[] = [
     accountantAccess: documented(true, ["jefacture-cabinet-2026"], "Un espace Cabinet distinct permet de gérer les dossiers clients et leurs intégrations."),
     publicApi: documented({ available: true, includedInFree: false }, ["jefacture-pricing-2026", "jefacture-api-2026"], "La clé API est annoncée dans les offres Premium et Optimum, pas dans le Freemium."),
     exportDocumented: unknown("Les formats de restitution complète et la procédure après résiliation restent à confirmer."),
-    integrations: documented(["Peppol", "Chorus Pro", "logiciels de production comptable", "API", "SharePoint (application optionnelle)", "Lexis Poly (module Finances)"], ["jefacture-pricing-2026", "jefacture-cabinet-2026", "jefacture-nouveautes-202609", "lexis-jefacture-20261007"], "Les notes de septembre ajoutent SharePoint dans la bibliothèque d’applications et documentent la reprise d’un envoi après correction de l’identifiant du destinataire. Les avoirs reprennent la date et le type de la facture d’origine. La note Lexis Poly du 7 octobre documente un connecteur jefacture.com pour les cabinets disposant du module Finances.", "2026-10-14"),
-    formats: documented(["Factur-X"], ["jefacture-cabinet-2026"]),
+    integrations: {"value":["Peppol","Chorus Pro","logiciels de production comptable","API","SharePoint (application optionnelle)","Lexis Poly (module Finances)"],"status":"documented","sourceIds":["jefacture-pricing-2026","jefacture-cabinet-2026","jefacture-nouveautes-202609","lexis-jefacture-20261007","jefacture-oct-release-20261124"],"checkedAt":"2026-11-24","note":"Les notes de septembre ajoutent SharePoint dans la bibliothèque d’applications et documentent la reprise d’un envoi après correction de l’identifiant du destinataire. Les avoirs reprennent la date et le type de la facture d’origine. La note Lexis Poly du 7 octobre documente un connecteur jefacture.com pour les cabinets disposant du module Finances. Le complément déployé le 4 novembre ajoute le contrôle du destinataire Peppol avant envoi, les motifs français de rejet traduits et une page Partenaires où l’administrateur peut retirer un cabinet connecté."},
+    formats: {"value":["Factur-X","CII"],"status":"documented","sourceIds":["jefacture-cabinet-2026","jefacture-oct-release-20261124"],"checkedAt":"2026-11-24","note":"La note d’octobre, avec déploiement annoncé le 4 novembre, décrit l’extraction du prix brut et des remises des factures CII et Factur-X reçues. Un profil Factur-X non pris en charge produit une erreur explicite ; la couverture n’est pas généralisée à tous les profils."},
     hostingCountries: unknown("Le lieu d'hébergement et les sous-traitants restent à confirmer."),
     iso27001: unknown("Le certificat applicable à la plateforme et son périmètre restent à confirmer."),
     commitmentMonths: documented(0, ["jefacture-pricing-2026"], "Une souscription mensuelle est publiée. L'abonnement annuel donne droit à une remise."),
@@ -657,4 +674,17 @@ export const platforms: Platform[] = [
   ...octoberPlatforms,
   ...novemberPlatforms,
   ...november12Platforms,
+  ...november24Platforms,
 ];
+
+export const platforms: Platform[] = basePlatforms.map(platform => {
+  const update = november24OfficialUpdates[platform.slug];
+  if (!update) return platform;
+  return {
+    ...platform,
+    ...(update.officialName ? { officialName: update.officialName } : {}),
+    ...(update.displayName ? { displayName: update.displayName } : {}),
+    officialStatus: { ...platform.officialStatus, sourceIds: ["dgfip-list-20261124"], checkedAt: "2026-11-24" },
+    registeredAt: update.registeredAt ? { value: update.registeredAt, status: "official" as const, sourceIds: ["dgfip-list-20261124"], checkedAt: "2026-11-24", note: "Date précisée ou corrigée dans le relevé DGFiP du 24 novembre. Les relevés précédents sont conservés en archives." } : platform.registeredAt,
+  };
+});

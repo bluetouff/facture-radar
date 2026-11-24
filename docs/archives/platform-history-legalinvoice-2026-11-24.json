@@ -1,0 +1,283 @@
+{
+  "archivedAt": "2026-11-24",
+  "lastCurrentDirectorySnapshot": "2026-11-18",
+  "reason": "Absente des listes DGFiP agréées et en attente consultées le 24 novembre ; motif non publié dans ces listes.",
+  "scope": "Historique de la fiche et du parcours précédemment publiés. Les champs conservés ne décrivent pas une PA présente dans l’annuaire courant.",
+  "platform": {
+    "slug": "legalinvoice",
+    "displayName": "LegalInvoice",
+    "officialName": "Legalinvoice by Tinexta Infocert",
+    "summary": "Plateforme internationale avec intégration ERP, signature, archivage et services de confiance.",
+    "targets": [
+      "pme",
+      "eti",
+      "ge"
+    ],
+    "ecosystem": [
+      "ERP",
+      "signature",
+      "archivage",
+      "API"
+    ],
+    "officialStatus": {
+      "value": "registered",
+      "status": "official",
+      "sourceIds": [
+        "dgfip-list-2026-09-10"
+      ],
+      "checkedAt": "2026-09-14"
+    },
+    "registeredAt": {
+      "value": "2026-04-13",
+      "status": "official",
+      "sourceIds": [
+        "dgfip-list-2026-09-10"
+      ],
+      "checkedAt": "2026-09-14"
+    },
+    "pricing": {
+      "value": null,
+      "status": "non_documented",
+      "sourceIds": [],
+      "checkedAt": "2026-08-26",
+      "note": "Aucune grille tarifaire publique exploitable n'a été identifiée."
+    },
+    "allowance": {
+      "value": null,
+      "status": "non_documented",
+      "sourceIds": [],
+      "checkedAt": "2026-08-26",
+      "note": "Les volumes inclus et les coûts de dépassement ne sont pas publiés."
+    },
+    "sendsInvoices": {
+      "value": true,
+      "status": "documented",
+      "sourceIds": [
+        "legalinvoice-api-2026",
+        "legalinvoice-france-pa-2026"
+      ],
+      "checkedAt": "2026-08-26"
+    },
+    "receivesInvoices": {
+      "value": true,
+      "status": "documented",
+      "sourceIds": [
+        "legalinvoice-api-2026",
+        "legalinvoice-france-pa-2026"
+      ],
+      "checkedAt": "2026-08-26"
+    },
+    "eReporting": {
+      "value": true,
+      "status": "documented",
+      "sourceIds": [
+        "legalinvoice-france-pa-2026"
+      ],
+      "checkedAt": "2026-08-26"
+    },
+    "bankAccountRequired": {
+      "value": null,
+      "status": "non_documented",
+      "sourceIds": [],
+      "checkedAt": "2026-08-26",
+      "note": "Aucun prérequis bancaire explicite n'est publié."
+    },
+    "accountantAccess": {
+      "value": null,
+      "status": "non_documented",
+      "sourceIds": [],
+      "checkedAt": "2026-08-26",
+      "note": "L'accès destiné à un comptable externe n'est pas détaillé."
+    },
+    "publicApi": {
+      "value": {
+        "available": true,
+        "includedInFree": null
+      },
+      "status": "documented",
+      "sourceIds": [
+        "legalinvoice-api-2026"
+      ],
+      "checkedAt": "2026-08-26"
+    },
+    "exportDocumented": {
+      "value": null,
+      "status": "non_documented",
+      "sourceIds": [],
+      "checkedAt": "2026-08-26",
+      "note": "La restitution complète des données après résiliation n'est pas documentée."
+    },
+    "integrations": {
+      "value": [
+        "ERP",
+        "signature électronique",
+        "archivage",
+        "API"
+      ],
+      "status": "documented",
+      "sourceIds": [
+        "legalinvoice-api-2026",
+        "legalinvoice-france-pa-2026"
+      ],
+      "checkedAt": "2026-08-26"
+    },
+    "formats": {
+      "value": [
+        "Factur-X",
+        "XML"
+      ],
+      "status": "documented",
+      "sourceIds": [
+        "legalinvoice-api-2026",
+        "legalinvoice-france-pa-2026"
+      ],
+      "checkedAt": "2026-08-26"
+    },
+    "hostingCountries": {
+      "value": null,
+      "status": "non_documented",
+      "sourceIds": [],
+      "checkedAt": "2026-08-26",
+      "note": "Le lieu d'hébergement et les sous-traitants applicables à la PA ne sont pas publiés."
+    },
+    "iso27001": {
+      "value": null,
+      "status": "non_documented",
+      "sourceIds": [],
+      "checkedAt": "2026-08-26",
+      "note": "Aucun certificat ISO 27001 applicable à la PA n'a été rattaché à la fiche."
+    },
+    "commitmentMonths": {
+      "value": null,
+      "status": "non_documented",
+      "sourceIds": [],
+      "checkedAt": "2026-08-26",
+      "note": "La durée d'engagement dépend du contrat ou du devis."
+    },
+    "importantUnknowns": [
+      "Prix et volumes",
+      "UBL et CII en France",
+      "Hébergement",
+      "Conditions de sortie"
+    ]
+  },
+  "journey": {
+    "id": "legalinvoice",
+    "aliases": [
+      "Legalinvoice",
+      "Tinexta Infocert"
+    ],
+    "platformSlug": "legalinvoice",
+    "toolLabel": "Legalinvoice",
+    "toolDetail": "API, signature et archivage de Tinexta Infocert.",
+    "checkedAt": "2026-08-26",
+    "toolSourceIds": [
+      "legalinvoice-api-2026",
+      "legalinvoice-france-pa-2026"
+    ],
+    "contextSourceIds": [
+      "legalinvoice-api-2026",
+      "legalinvoice-france-pa-2026"
+    ],
+    "activation": {
+      "label": "Rattachement",
+      "question": "Votre entreprise est-elle déjà rattachée à Legalinvoice comme plateforme agréée ?",
+      "yesValue": "Actif d'après votre réponse",
+      "noValue": "À activer",
+      "unknownValue": "À vérifier avec Legalinvoice",
+      "yesDetail": "Votre réponse indique que Legalinvoice est déjà désignée. Contrôlez tout de même le SIREN et l'adresse de réception affichés.",
+      "todoDetail": "Le parcours public de rattachement n'est pas détaillé. Vérifiez le SIREN concerné et demandez à Legalinvoice la confirmation écrite de l'inscription dans l'annuaire.",
+      "sourceIds": [
+        "legalinvoice-api-2026",
+        "legalinvoice-france-pa-2026"
+      ],
+      "openAction": {
+        "title": "Ouvrez Legalinvoice",
+        "detail": "Ouvrez l'espace d'administration de Legalinvoice ou contactez son support avec le SIREN de l'entreprise.",
+        "sourceIds": [
+          "legalinvoice-api-2026",
+          "legalinvoice-france-pa-2026"
+        ]
+      },
+      "activateAction": {
+        "title": "Rattachez la bonne entreprise",
+        "detail": "Demandez le rattachement de la bonne entité et les éventuelles pièces nécessaires avant de valider.",
+        "sourceIds": [
+          "legalinvoice-api-2026",
+          "legalinvoice-france-pa-2026"
+        ]
+      },
+      "checkAction": {
+        "title": "Contrôlez le résultat",
+        "detail": "Contrôlez que le statut est actif pour le bon SIREN et demandez l'adresse de réception enregistrée.",
+        "sourceIds": [
+          "legalinvoice-api-2026",
+          "legalinvoice-france-pa-2026"
+        ]
+      }
+    },
+    "costByAudience": {
+      "micro": {
+        "baseMonthlyFrom": null,
+        "paMonthlySurcharge": null,
+        "label": "Prix public non trouvé : devis nécessaire.",
+        "caveat": "Demandez un chiffrage écrit avec les volumes, l'intégration, l'engagement et la restitution des données.",
+        "sourceIds": [
+          "legalinvoice-france-pa-2026"
+        ]
+      },
+      "tpe-pme": {
+        "baseMonthlyFrom": null,
+        "paMonthlySurcharge": null,
+        "label": "Prix public non trouvé : devis nécessaire.",
+        "caveat": "Demandez un chiffrage écrit avec les volumes, l'intégration, l'engagement et la restitution des données.",
+        "sourceIds": [
+          "legalinvoice-france-pa-2026"
+        ]
+      },
+      "eti-ge": {
+        "baseMonthlyFrom": null,
+        "paMonthlySurcharge": null,
+        "label": "Prix public non trouvé : devis nécessaire.",
+        "caveat": "Demandez un chiffrage écrit avec les volumes, l'intégration, l'engagement et la restitution des données.",
+        "sourceIds": [
+          "legalinvoice-france-pa-2026"
+        ]
+      }
+    },
+    "afterActivationActions": [
+      {
+        "title": "Testez une vraie réception",
+        "detail": "Faites envoyer une facture de test vers Legalinvoice, puis vérifiez le document et son statut sans attendre votre échéance.",
+        "sourceIds": []
+      }
+    ]
+  },
+  "previousOfficialEntry": {
+    "name": "Legalinvoice by Tinexta Infocert",
+    "street": "Piazzale Flaminio 1B, Rome",
+    "postalCode": "00196",
+    "city": "Italie",
+    "website": "https://www.infocert.it/",
+    "contact": "pdp@infocert.it",
+    "registeredAt": "2026-04-13"
+  },
+  "sources": [
+    {
+      "id": "legalinvoice-api-2026",
+      "title": "LegalInvoice Developers Portal",
+      "publisher": "Tinexta InfoCert",
+      "url": "https://developers.infocert.digital/legalinvoice/",
+      "type": "documentation",
+      "accessedAt": "2026-08-26"
+    },
+    {
+      "id": "legalinvoice-france-pa-2026",
+      "title": "LegalInvoice accredited as a platform in France",
+      "publisher": "Tinexta InfoCert",
+      "url": "https://infocert.digital/news-event/legalinvoice-accredited-as-plateforme-agreee-in-france-strengthening-its-international-e-invoicing-leadership/",
+      "type": "documentation",
+      "accessedAt": "2026-08-26"
+    }
+  ]
+}

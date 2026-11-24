@@ -33,6 +33,7 @@ const entries: SitemapEntry[] = [
   { path: "/securite/" },
   { path: "/plateformes/ecosio/", lastmod: "2026-09-14" },
   { path: "/plateformes/docprocess/", lastmod: "2026-11-01" },
+  { path: "/plateformes/legalinvoice/", lastmod: "2026-11-24" },
   ...platforms.map((platform) => ({
     path: `/plateformes/${platform.slug}/`,
     // The breadcrumb now links to the complete directory. Later evidence updates

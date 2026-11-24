@@ -61,7 +61,7 @@ async function inspectClient(versionNegotiation) {
     const incidentsResource = await client.readResource({ uri: "pacheck://corpus/incidents" });
     const incidentData = JSON.parse(incidentsResource.contents[0].text);
     assert.equal(incidentData.coverage.length, 159);
-    assert.equal(incidentData.incidents.length, 161);
+    assert.equal(incidentData.incidents.length, 170);
     assert.equal(incidentData.schemaVersion, "2.2");
     const zenfirst = incidentData.incidents.find(incident => incident.id === "zenfirst-claim-20260917");
     assert.equal(zenfirst.verification, "reported_claim");
@@ -87,9 +87,9 @@ async function inspectClient(versionNegotiation) {
     assert.equal(status.structuredContent?.counts?.enrichedPlatforms, 159);
     assert.equal(status.structuredContent?.counts?.approvedPlatforms, 159);
     const newcomer = await client.callTool({ name: "search_official_directory", arguments: { query: "KALANDA", status: "approved" } });
-    assert.equal(newcomer.structuredContent?.matches?.[0]?.registeredAt, "En attente");
+    assert.equal(newcomer.structuredContent?.matches?.[0]?.registeredAt, "2026-10-09");
     const newcomerText = newcomer.content.find(item => item.type === "text")?.text ?? "";
-    assert.match(newcomerText, /date d’immatriculation en attente selon la DGFiP/);
+    assert.match(newcomerText, /depuis le 2026-10-09/);
     assert.ok(!newcomerText.includes("depuis le En attente"));
   } finally {
     await client.close();
@@ -162,7 +162,7 @@ try {
 
   const health = await fetch(new URL("/healthz", endpoint));
   assert.equal(health.status, 200);
-  assert.equal((await health.json()).counts.sources, 717);
+  assert.equal((await health.json()).counts.sources, 743);
 
   const missing = await fetch(new URL("/not-found", endpoint));
   assert.equal(missing.status, 404);

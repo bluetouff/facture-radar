@@ -192,15 +192,15 @@ export const practicalQuestions: readonly PracticalQuestion[] = [
     title: "Quelle plateforme regarder quand on est micro-entrepreneur ?",
     description: "À faible volume, la gratuité est fréquente. Les différences se trouvent dans les plafonds, l'accompagnement et les outils annexes.",
     shortAnswer: "Tiime, Pennylane, Abby et SuperPDP constituent quatre points de départ bien renseignés.",
-    answerDetail: "Tiime et Abby annoncent des factures sans limite. Pennylane limite son plan micro à 1 200 factures par an. SuperPDP publie un compte gratuit jusqu'à 1 000 factures par mois.",
+    answerDetail: "Tiime prévoit un seuil contractuel de 1 000 factures électroniques reçues et émises par mois, tandis qu’Abby annonce des factures sans limite. Pennylane limite son plan micro à 1 200 factures par an. SuperPDP publie un compte gratuit jusqu'à 1 000 factures par mois.",
     recommendations: [
       {
         label: "Tiime",
-        detail: "Offre gratuite, factures annoncées sans limite, collaboration avec le comptable documentée.",
+        detail: "Offre gratuite avec un seuil contractuel de 1 000 factures électroniques reçues et émises par mois. La collaboration avec le comptable est documentée.",
         state: "start",
         platformSlug: "tiime",
         href: "/plateformes/tiime/",
-        sourceIds: ["tiime-pricing-2026", "tiime-accountant-2026"],
+        sourceIds: ["tiime-pricing-2026", "tiime-accountant-2026", "tiime-cps-20261120"],
       },
       {
         label: "Pennylane",
@@ -237,7 +237,7 @@ export const practicalQuestions: readonly PracticalQuestion[] = [
     sourceIds: [],
     tone: "amber",
     icon: "question",
-    checkedAt: QUESTIONS_CHECKED_AT,
+    checkedAt: "2026-11-24",
   },
   {
     slug: "plateforme-pour-travailler-avec-comptable",

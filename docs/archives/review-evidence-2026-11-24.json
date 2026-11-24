@@ -1,0 +1,1213 @@
+{
+  "checkedAt": "2026-11-24",
+  "baselineRevision": "d02ad4a4214e3d299d95ff230a2739067ace912c",
+  "integrationSummary": {
+    "actors": 159,
+    "historicalActors": 1,
+    "sources": 743,
+    "incidents": 170,
+    "availability": 160,
+    "security": 10,
+    "pa": 30,
+    "feeds": 32,
+    "feedPlatforms": 30,
+    "platformPatches": [
+      "tiime",
+      "sellsy",
+      "jefacture",
+      "treso2",
+      "officein"
+    ],
+    "researchPatches": [
+      "tiime",
+      "neotimo",
+      "entropics",
+      "treso2"
+    ],
+    "newIds": [
+      "pennylane-rqvcqnkmj9bl",
+      "pennylane-zkc84xkj1gjr",
+      "spendesk-wpnb8hjn2hps",
+      "spendesk-hg4jqd2v02wh",
+      "fulll-1129339",
+      "cecurity-j93gngmb5nc4",
+      "welyb-cecurity-statuts-reception-20261124",
+      "welyb-depot-notifications-20261124",
+      "medius-4j3trc7337yr"
+    ],
+    "updatedIds": [
+      "sage-jfqdhfkzr7b7",
+      "welyb-themes-access-20261118",
+      "welyb-mobile-download-20261101",
+      "welyb-mobile-viewer-20261101",
+      "welyb-ami-compta-20261014",
+      "welyb-office-password-20261118",
+      "weproc-peppol-20260901",
+      "weproc-piste-20260901",
+      "dokapi-emails-20260916",
+      "ecosio-france-20260921",
+      "weproc-piste-20260925",
+      "weproc-piste-20261003",
+      "weproc-piste-20261007",
+      "weproc-1107374",
+      "ecosio-intercom-01m6b6e5mvdhptvw16rghsvbsv",
+      "veryswing-vsdb-20261028",
+      "welyb-agiris-securite-20260901",
+      "zenfirst-claim-20260917",
+      "altagem-claim-20260921",
+      "faktus-claim-20260919",
+      "vosfactures-fakturownia-20260929",
+      "fiducial-client-onpremise-20261001",
+      "blg-security-followup-20260910",
+      "maileva-security-confirmation-20261115",
+      "divalto-security-20261112",
+      "consonanceweb-security-20261117"
+    ]
+  },
+  "collection": {
+    "checkedAt": "2026-11-24T09:48:56.807Z",
+    "sources": [
+      {
+        "sourceId": "sage",
+        "url": "https://status.sage.com/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "81acf12ddf69a04a5ac9922e5233dbbea7f15b2d5b6023c6f6041ea9b129bf5c",
+        "candidateCount": 7
+      },
+      {
+        "sourceId": "pennylane",
+        "url": "https://status.pennylane.com/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "b53ab80cd845efac582437df4f083dc9b7ec7549bc2ac7453d92cb55034e835b",
+        "candidateCount": 6
+      },
+      {
+        "sourceId": "esker",
+        "url": "https://www.trustesker.com/?env=G",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "9086d389baca7eb338511a86772ebf58244c5a58e913727edbbe99038432c6b0",
+        "candidateCount": 15
+      },
+      {
+        "sourceId": "avalara",
+        "url": "https://status.avalara.com/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "a26e40654b62e1440ef3e76e2f8a2e57e4bfbab24c88311a55649fb178181a87",
+        "candidateCount": 4
+      },
+      {
+        "sourceId": "axway",
+        "url": "https://status.axway.com/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "6ca8d3ad9951689be7d29f42d6f9cfb0930af34e3f94e07569e42c7ae6000b25",
+        "candidateCount": 2
+      },
+      {
+        "sourceId": "blg",
+        "url": "https://status.blgcloud.com/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "c509566af980a06ded51d7aa4d708ef71122fa8b85154fbb173f59231890aaf8",
+        "candidateCount": 0
+      },
+      {
+        "sourceId": "docoon",
+        "url": "https://docooninvoice.statuspage.io/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "fa80a20de28faa99e3fd874efbe61754a1ef61a356b71113679f9ce1cdb334fc",
+        "candidateCount": 1
+      },
+      {
+        "sourceId": "dokapi",
+        "url": "https://dokapi.statuspage.io/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "8b5249f9e01bc28d483345778fe62ea88b963b1102473c1f73ecf7fc53c09164",
+        "candidateCount": 1
+      },
+      {
+        "sourceId": "ecosio-intercom",
+        "url": "https://www.ecosio-status.com/feed.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "0076c087ea78126682e570ea66f02d7cc1b84ff1117a574130bfeee1cd3f9054",
+        "candidateCount": 2
+      },
+      {
+        "sourceId": "fiskaltrust",
+        "url": "https://status.fiskaltrust.eu/feed",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "4ce4eed53dddf86745dd19e2f63acfac190da197acfb1eaa69a65554d6f9eb8c",
+        "candidateCount": 0
+      },
+      {
+        "sourceId": "flowie",
+        "url": "https://flowie.betteruptime.com/feed",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "dadeacf3710d73e30dd81ca0b5292389d46e98581002f4b199a989ac3e901cbc",
+        "candidateCount": 0
+      },
+      {
+        "sourceId": "invopop",
+        "url": "https://status.invopop.com/feed.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "ad6ee545385450fff52461d8de136c6b561dbbfe0e4d6209d8372164f6ae0453",
+        "candidateCount": 3
+      },
+      {
+        "sourceId": "lucca",
+        "url": "https://status.lucca.fr/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "7c64fe2fb27c320aff727c543cc0aef0a77b9ed6ba92ed8b1856cb614e78c684",
+        "candidateCount": 5
+      },
+      {
+        "sourceId": "n2f",
+        "url": "https://status.n2f.com/fr/feed",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "e8febae3b07f98c6add2eba9c65fd81ccba9ac378ec1580ddb9a6ea0955afaac",
+        "candidateCount": 0
+      },
+      {
+        "sourceId": "pitney-bowes",
+        "url": "https://status.pitneybowes.com/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "09e245904a5fbd332dfef0a66627b837cfcdd99c1246559bd1738b89a717a85f",
+        "candidateCount": 12
+      },
+      {
+        "sourceId": "spendesk",
+        "url": "https://status.spendesk.com/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "dfd6fdbad399714c027c2c89095a35757058cff24788ecf50075cd17177708c7",
+        "candidateCount": 14
+      },
+      {
+        "sourceId": "storecove",
+        "url": "https://storecove.statuspage.io/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "fb8ed4d7c7590370fd32b7e8a21c9be89c0c3db1fcc27e11cdcc33214e7bc3ca",
+        "candidateCount": 0
+      },
+      {
+        "sourceId": "superpdp",
+        "url": "https://status.superpdp.tech/rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "aa2c201340b144608209aec9e513be0c1b905adf47935bae39b06d5243f3ef3b",
+        "candidateCount": 0
+      },
+      {
+        "sourceId": "weproc",
+        "url": "https://status.weinvoice.fr/feed",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "2dd418762da66eb165f173cd8ad8c35d33f33685f574df05726a981a333f1e86",
+        "candidateCount": 12
+      },
+      {
+        "sourceId": "veryswing",
+        "url": "https://status.veryswing.com/",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "7bfb8aeb5e8bc44801a6e86a4ee5595a79aa99d65c6a5afe92ea479cec6f82d9",
+        "candidateCount": 1
+      },
+      {
+        "sourceId": "eezi",
+        "url": "https://eezi.instatus.com/af-na/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "e8b46b18f2868711a3b4371173296f936f17d00cc3e1076236104dd422695760",
+        "candidateCount": 2
+      },
+      {
+        "sourceId": "tungsten",
+        "url": "https://status.tungstencloud.com/europe/feed.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "c3dbccf770df9c791a9b87f10e2e4052efeee1a86c2de8196520d6373f897e73",
+        "candidateCount": 14
+      },
+      {
+        "sourceId": "myunisoft",
+        "url": "https://meteo.myunisoft.fr/api/incidents.json",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "c2bc43c6cebd138e0a275fc2e17d4fb0ac0c621a83a8b77d0af93f75711307c8",
+        "candidateCount": 7
+      },
+      {
+        "sourceId": "tiime",
+        "url": "https://status.tiime.fr/api/getEventFeed/KoA7Nf881q",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "2a06306e1a3ec387c607cdd7f99b4d37de3ecb28402e2f67c73950ff3edcd8da",
+        "candidateCount": 0
+      },
+      {
+        "sourceId": "ademico",
+        "url": "https://status.ademico-software.com/api/getEventFeed/kME5WtnQZ0",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "9ff78f4accf33f2b1c4656a21242f6a04438b303688b4a7c4bb8eef23630eae6",
+        "candidateCount": 0
+      },
+      {
+        "sourceId": "cert-fr",
+        "url": "https://cert.cyber.gouv.fr/feed/",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "bad8fd80b455cf697889e0278d9c6e209e5a61fb0214cd882f8932cda7d2110e",
+        "candidateCount": 40
+      },
+      {
+        "sourceId": "sps-commerce",
+        "url": "https://status.spscommerce.com/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "d3a87f492be393e7d8153d79b1b81854d8bdf716de016c828949bc1cc95662c9",
+        "candidateCount": 2
+      },
+      {
+        "sourceId": "swile",
+        "url": "https://status.swile.co/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "29f3c72acc09bfb73f75a79eb926ca961d3fb9660175f5c24339ae676a0e9078",
+        "candidateCount": 0
+      },
+      {
+        "sourceId": "abby",
+        "url": "https://abby-france.instatus.com/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "eec3cb50afe5d2f540059e297a9078001e7c7a778e8ac2384eca4f5f2ab07941",
+        "candidateCount": 0
+      },
+      {
+        "sourceId": "fulll",
+        "url": "https://status.fulll.io/en/feed.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "225e59942ef98f6174f7b733b1554a07a6662d164374a7077fcbf1cb1dc2790c",
+        "candidateCount": 19
+      },
+      {
+        "sourceId": "agena3000-edi1",
+        "url": "https://a3edi1-status.agena3000.com/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "3b675ef837a8a87e02764285989ab3572cc619d95505b257a0e5228616ead445",
+        "candidateCount": 4
+      },
+      {
+        "sourceId": "agena3000-edi2",
+        "url": "https://a3edi2-status.agena3000.com/history.rss",
+        "status": "collected",
+        "checkedAt": "2026-11-24T09:48:56.807Z",
+        "sha256": "ef67c2c7b44ac94b188087893098f667d90b354379bddd918334e40c5f967bba",
+        "candidateCount": 1
+      }
+    ],
+    "changesToReview": 71,
+    "pendingCount": 677,
+    "status": "32 sources collectées sur 32. Chaque candidat reste qualifié avant publication."
+  },
+  "sourceReadings": [
+    {
+      "url": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_rapport_audit.xlsx",
+      "status": 200,
+      "sha256": "2d81b61301f117295b125a3c81cf9b626526108ed796d14bff40a35e2a6c5356",
+      "bytes": 29366
+    },
+    {
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "status": 200,
+      "sha256": "c7b9ac692543e06c4564af74779016fb5a7039940271fa3700068b862dcbecc4",
+      "bytes": 51231
+    },
+    {
+      "url": "https://pa.l0g.fr/DEPLOYED_SHA",
+      "status": 200,
+      "sha256": "b95d42b343023649efa77fad7df1dc499545c53dbab16dfe27670b0fab145b60",
+      "bytes": 41
+    },
+    {
+      "url": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_test_interop.xlsx",
+      "checkedAt": "2026-11-24",
+      "status": 404
+    },
+    {
+      "url": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_test_interop.ods",
+      "checkedAt": "2026-11-24T09:50:10.287002+00:00",
+      "status": 200,
+      "sha256": "0df7fb47a64d9db34e08f8c72e17462c2f940749a8b5c9f8bd1448036b623062",
+      "bytes": 20435
+    },
+    {
+      "url": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_test_interop.pdf",
+      "checkedAt": "2026-11-24T09:50:10.294780+00:00",
+      "status": 200,
+      "sha256": "f53eea7125b45afb10de91ba27cef0c7614e0838c36aab17e06b00bbaf1e9bbd",
+      "bytes": 68481
+    },
+    {
+      "url": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_rapport_audit.pdf",
+      "checkedAt": "2026-11-24T09:50:10.391618+00:00",
+      "status": 200,
+      "sha256": "c82772408ab2ff7a472f6aa7ee93d241c29edcb0f6bde99fed28149ee42ef176",
+      "bytes": 480866
+    },
+    {
+      "sourceId": "frenchbreaches-welyb-20260915-relecture-20261116",
+      "url": "https://frenchbreaches.com/alertes/welyb-agiris-mu2m3x9bh33cfsst2bl",
+      "finalUrl": "https://frenchbreaches.com/alertes/welyb-agiris-mu2m3x9bh33cfsst2bl",
+      "checkedAt": "2026-11-24T09:53:43.236787+00:00",
+      "status": 200,
+      "sha256": "18b89c9067f716b2ba5d71a7f5bff8a782c69fb2e831862a6ed7738bdb5d1f22",
+      "bytes": 90215
+    },
+    {
+      "sourceId": "frenchbreaches-zenfirst-20260917-relecture-20261116",
+      "url": "https://frenchbreaches.com/alertes/zenfirst-mu5htqiwd1qoi6ixtx5",
+      "finalUrl": "https://frenchbreaches.com/alertes/zenfirst-mu5htqiwd1qoi6ixtx5",
+      "checkedAt": "2026-11-24T09:53:43.238363+00:00",
+      "status": 200,
+      "sha256": "41a68ba3c4014303eb1eb53c9400ef99e5df822beb4b79b5601d1501d52766a8",
+      "bytes": 88305
+    },
+    {
+      "sourceId": "frenchbreaches-altagem-20260921-relecture-20261116",
+      "url": "https://frenchbreaches.com/alertes/altagem-mubgua4y1pn9jonb1uu",
+      "finalUrl": "https://frenchbreaches.com/alertes/altagem-mubgua4y1pn9jonb1uu",
+      "checkedAt": "2026-11-24T09:53:43.239025+00:00",
+      "status": 200,
+      "sha256": "412507538fdb4cae351a6a76d4b1467e7e28fa7dd71b00187466fec7bbfa9935",
+      "bytes": 97308
+    },
+    {
+      "sourceId": "cyberattaque-altagem-20260921-relecture-20261116",
+      "url": "https://www.cyberattaque.org/altagem-clients-equipes-et-donnees-operationnelles-exposes-apres-une-cyberattaque/",
+      "finalUrl": "https://www.cyberattaque.org/altagem-clients-equipes-et-donnees-operationnelles-exposes-apres-une-cyberattaque/",
+      "checkedAt": "2026-11-24T09:53:43.239291+00:00",
+      "status": 200,
+      "sha256": "a34f0543ed7e90fada859ad2724dc6903583ebe7033c1f50a6c8d0c3013a02a5",
+      "bytes": 77194
+    },
+    {
+      "sourceId": "frenchbreaches-faktus-20260919-relecture-20261116",
+      "url": "https://frenchbreaches.com/alertes/faktus-mu8r9zho1hh7afgp9w8i",
+      "finalUrl": "https://frenchbreaches.com/alertes/faktus-mu8r9zho1hh7afgp9w8i",
+      "checkedAt": "2026-11-24T09:53:43.480900+00:00",
+      "status": 200,
+      "sha256": "23b2676ecad8e51135a10501f8a68d4cb1a9acc5d5c08744ed319430fcdfd24b",
+      "bytes": 100671
+    },
+    {
+      "sourceId": "factuali-notification-relayed-20261001-relecture-20261116",
+      "url": "https://fuitesinfos.fr/uploads/2026/10/vosfactures-notification.webp",
+      "finalUrl": "https://fuitesinfos.fr/uploads/2026/10/vosfactures-notification.webp",
+      "checkedAt": "2026-11-24T09:53:43.514722+00:00",
+      "status": 200,
+      "sha256": "b929d7f120a94cb7d1fe06eba5f6012ac98a33781dd0b58b44ee31007a5ccd11",
+      "bytes": 127712
+    },
+    {
+      "sourceId": "fuitesinfos-vosfactures-20261001-relecture-20261116",
+      "url": "https://fuitesinfos.fr/article/2026-10-01-vosfactures",
+      "finalUrl": "https://fuitesinfos.fr/article/2026-10-01-vosfactures",
+      "checkedAt": "2026-11-24T09:53:43.540742+00:00",
+      "status": 200,
+      "sha256": "4bf659b7df5f360bc506616c4c842ebc3760e71723dcc73960bd6830529eb684",
+      "bytes": 51655
+    },
+    {
+      "sourceId": "fakturownia-security-20260929-relecture-20261116",
+      "url": "https://fakturownia.pl/incydent",
+      "finalUrl": "https://fakturownia.pl/incydent",
+      "checkedAt": "2026-11-24T09:53:43.641744+00:00",
+      "status": 200,
+      "sha256": "37b2cea53f7aac32a31b9445eb302bfea2232be2cc4fdd89c03100101447c912",
+      "bytes": 168325
+    },
+    {
+      "sourceId": "fiducial-security-20261001-relecture-20261116",
+      "url": "https://www.fiducial.fr/fr/Actualites-FIDUCIAL/Information-quant-a-une-fuite-de-donnees-evoquee-dans-la-presse",
+      "finalUrl": "https://www.fiducial.fr/fr/Actualites-FIDUCIAL/Information-quant-a-une-fuite-de-donnees-evoquee-dans-la-presse",
+      "checkedAt": "2026-11-24T09:53:43.652631+00:00",
+      "status": 200,
+      "sha256": "76c87b1c52df7929ff92b584020cb2b926dafe7e48ffc3110570d2f876eaa1e1",
+      "bytes": 49592
+    },
+    {
+      "sourceId": "blg-security-20260810-relecture-20261116",
+      "url": "https://www.blgcloud.fr/press-release-blg/communique-de-presse-18/10-08-26-notification-d-incident-de-securite-et-mesures-de-protection-545",
+      "finalUrl": "https://www.blgcloud.fr/press-release-blg/communique-de-presse-18/10-08-26-notification-d-incident-de-securite-et-mesures-de-protection-545",
+      "checkedAt": "2026-11-24T09:53:43.652885+00:00",
+      "status": 200,
+      "sha256": "8329097e00a435b35e8300414e67fea74c3a9c240cc793b643cd5e6f08af84ad",
+      "bytes": 84957
+    },
+    {
+      "sourceId": "blg-security-20260910-relecture-20261116",
+      "url": "https://www.blgcloud.fr/press-release-blg/communique-de-presse-18/10-09-26-notification-d-incident-de-securite-et-mesures-de-protection-547",
+      "finalUrl": "https://www.blgcloud.fr/press-release-blg/communique-de-presse-18/10-09-26-notification-d-incident-de-securite-et-mesures-de-protection-547",
+      "checkedAt": "2026-11-24T09:53:43.701785+00:00",
+      "status": 200,
+      "sha256": "104d464fa20900463c86c50c9e1127ec2537d7c5541f10fc4f792643c5637646",
+      "bytes": 86193
+    },
+    {
+      "sourceId": "blg-security-20260810",
+      "url": "https://www.blgcloud.fr/press-release-blg/communique-de-presse-18/notification-d-incident-de-securite-et-mesures-de-protection-blgcloud-545",
+      "finalUrl": "https://www.blgcloud.fr/press-release-blg/communique-de-presse-18/10-08-26-notification-d-incident-de-securite-et-mesures-de-protection-545",
+      "checkedAt": "2026-11-24T09:53:43.819184+00:00",
+      "status": 200,
+      "sha256": "1e862e84fb9866f101198ff4c4efffe6587196e9bdc08f74f29f0e898ef12a16",
+      "bytes": 84957
+    },
+    {
+      "sourceId": "laposte-maileva-20261115",
+      "url": "https://www.lapostegroupe.com/fr/actualite/cyberattaque-de-maileva-ce-quil-faut-savoir",
+      "finalUrl": "https://www.lapostegroupe.com/fr/actualite/cyberattaque-de-maileva-ce-quil-faut-savoir",
+      "checkedAt": "2026-11-24T09:53:43.820561+00:00",
+      "status": 200,
+      "sha256": "692f9f0838fb959beec9bc78a81eabf6243545c82dc2099a954fe3aa090744f4",
+      "bytes": 160137
+    },
+    {
+      "sourceId": "foh-maileva-20261103",
+      "url": "https://flandreopalehabitat.fr/actualites/information-incident-de-securite-chez-notre-prestataire-maileva",
+      "finalUrl": "https://flandreopalehabitat.fr/actualites/information-incident-de-securite-chez-notre-prestataire-maileva",
+      "checkedAt": "2026-11-24T09:53:43.836216+00:00",
+      "status": 200,
+      "sha256": "0775cbf3f84dd5d3dfd5d27f0dd26bacef87b649eb2dbc204a13a01273f718c0",
+      "bytes": 45002
+    },
+    {
+      "sourceId": "divalto-erp-security-20261118",
+      "url": "https://status.divaltocloud.com/ERP",
+      "finalUrl": "https://status.divaltocloud.com/ERP",
+      "checkedAt": "2026-11-24T09:53:44.047994+00:00",
+      "status": 200,
+      "sha256": "41cac2246315ef1afc5e280c7f67f12a19efb1ed10b3903799aed68df37378d2",
+      "bytes": 24817
+    },
+    {
+      "sourceId": "divalto-crm-security-20261118",
+      "url": "https://status.divaltocloud.com/CRM",
+      "finalUrl": "https://status.divaltocloud.com/CRM",
+      "checkedAt": "2026-11-24T09:53:44.090940+00:00",
+      "status": 200,
+      "sha256": "e364279442870e9780d017b20eabd048fd19b7b65172dc749947e623e2656834",
+      "bytes": 24817
+    },
+    {
+      "sourceId": "frenchbreaches-consonanceweb-20261117",
+      "url": "https://frenchbreaches.com/alertes/consonanceweb-piratage-lunarissec-fuite-donnees-million-personnes-mwkqj0w5acgs50xvng",
+      "finalUrl": "https://frenchbreaches.com/alertes/consonanceweb-piratage-lunarissec-fuite-donnees-million-personnes-mwkqj0w5acgs50xvng",
+      "checkedAt": "2026-11-24T09:53:44.173190+00:00",
+      "status": 200,
+      "sha256": "a56953600ff0b6b0e989c03ddd3501a5b92c0dad76bd90ec15dcef59b57420b0",
+      "bytes": 82723
+    },
+    {
+      "id": "tiime-cps",
+      "url": "https://www.tiime.fr/hubfs/Tiime%202026/Juridique/CPS/tiime-cps-2026-11-20.pdf",
+      "finalUrl": "https://www.tiime.fr/hubfs/Tiime%202026/Juridique/CPS/tiime-cps-2026-11-20.pdf",
+      "checkedAt": "2026-11-24T09:58:38.549216+00:00",
+      "status": 200,
+      "sha256": "5713e9b0f655fbff6bb21d2c109939e14c2e1750acd0888bc017c41dcc04326f",
+      "bytes": 283120
+    },
+    {
+      "id": "tiime-cgs",
+      "url": "https://www.tiime.fr/conditions-generales-de-service",
+      "finalUrl": "https://www.tiime.fr/conditions-generales-de-service",
+      "checkedAt": "2026-11-24T09:58:38.549861+00:00",
+      "status": 200,
+      "sha256": "714d3957db37ad7f908e12e79f6f26984af0c5e6796bfde60c7a02a26f3049ce",
+      "bytes": 13018
+    },
+    {
+      "id": "sellsy-changelog",
+      "url": "https://docs.sellsy.com/api/v2/changelog.html",
+      "finalUrl": "https://docs.sellsy.com/api/v2/changelog.html",
+      "checkedAt": "2026-11-24T09:58:38.550012+00:00",
+      "status": 200,
+      "sha256": "df9921c4d06ec49f659e581f8cf8ded6124d5562f187f2b3272fb27ae8e56624",
+      "bytes": 95804
+    },
+    {
+      "id": "sage-ciel",
+      "url": "https://status.sage.com/incidents/jfqdhfkzr7b7",
+      "finalUrl": "https://status.sage.com/incidents/jfqdhfkzr7b7",
+      "checkedAt": "2026-11-24T09:58:38.550084+00:00",
+      "status": 200,
+      "sha256": "9e566c88b66727e11770d0525851371c47f95de7b0bcc5a5574259e1845f8a52",
+      "bytes": 86266
+    },
+    {
+      "id": "pennylane-app",
+      "url": "https://status.pennylane.com/incidents/rqvcqnkmj9bl",
+      "finalUrl": "https://status.pennylane.com/incidents/rqvcqnkmj9bl",
+      "checkedAt": "2026-11-24T09:58:38.691239+00:00",
+      "status": 200,
+      "sha256": "24953e02d32ec01279993115f147ad06adac2824ce90a889138358c3efde18a6",
+      "bytes": 72255
+    },
+    {
+      "id": "pennylane-help",
+      "url": "https://status.pennylane.com/incidents/zkc84xkj1gjr",
+      "finalUrl": "https://status.pennylane.com/incidents/zkc84xkj1gjr",
+      "checkedAt": "2026-11-24T09:58:38.725027+00:00",
+      "status": 200,
+      "sha256": "1555c1974bb34f7d1ba80af7576248e8035ffbd2c7fea42dd9071f4c7e4e992d",
+      "bytes": 73102
+    },
+    {
+      "id": "spendesk-invoices",
+      "url": "https://status.spendesk.com/incidents/wpnb8hjn2hps",
+      "finalUrl": "https://status.spendesk.com/incidents/wpnb8hjn2hps",
+      "checkedAt": "2026-11-24T09:58:38.761555+00:00",
+      "status": 200,
+      "sha256": "faba77b0adce3a3b6ecab9fe19811df0bf4bd49e56a15b130b58a96c99cca68f",
+      "bytes": 73063
+    },
+    {
+      "id": "spendesk-maintenance",
+      "url": "https://status.spendesk.com/incidents/hg4jqd2v02wh",
+      "finalUrl": "https://status.spendesk.com/incidents/hg4jqd2v02wh",
+      "checkedAt": "2026-11-24T09:58:39.254918+00:00",
+      "status": 200,
+      "sha256": "5e68814669843c00785e9e99e831993bcf43ce57015edfd307f19998e5b84866",
+      "bytes": 73112
+    },
+    {
+      "id": "fulll-performance",
+      "url": "https://status.fulll.io/en/incident/1129339",
+      "finalUrl": "https://status.fulll.io/en/incident/1129339",
+      "checkedAt": "2026-11-24T09:58:39.276614+00:00",
+      "status": 200,
+      "sha256": "ae15ff5e38b6445deb62cae3d8d86475ea1ba57cfe647ed04edf809911f46002",
+      "bytes": 134044
+    },
+    {
+      "id": "odoo-advisories",
+      "url": "https://www.odoo.com/security-advisories",
+      "finalUrl": "https://www.odoo.com/security-advisories",
+      "checkedAt": "2026-11-24T09:58:39.280955+00:00",
+      "status": 200,
+      "sha256": "b931e832853103d0dec774a5ccf47fa569488dc335f8db0a1a7f68b78f14132c",
+      "bytes": 68754
+    },
+    {
+      "id": "qonto-status",
+      "url": "https://support-fr.qonto.com/hc/fr/articles/23947641763217-Comment-suivre-le-statut-de-vos-factures-clients",
+      "finalUrl": "https://support-fr.qonto.com/hc/fr/articles/23947641763217-Comment-suivre-le-statut-de-vos-factures-clients",
+      "checkedAt": "2026-11-24T09:58:39.467024+00:00",
+      "status": 200,
+      "sha256": "b3cadcd3b157fff095c85810dd558ed80a2f580ad43a54120e1f6fa3bb77f71b",
+      "bytes": 45712
+    },
+    {
+      "id": "shine-mcp",
+      "url": "https://www.shine.fr/lp/cgu-mcp-facturation/",
+      "finalUrl": "https://www.shine.fr/lp/cgu-mcp-facturation/",
+      "checkedAt": "2026-11-24T09:58:39.521674+00:00",
+      "status": 200,
+      "sha256": "4e10a71aa8f50081637714ecd50b9764d48667dfebf90e7943749bbfa72784a4",
+      "bytes": 125645
+    },
+    {
+      "id": "jefacture-oct",
+      "url": "https://support.jefacture.com/fr/articles/888578-nouveautes-octobre-2026-espace-entreprise",
+      "finalUrl": "https://support.jefacture.com/fr/articles/888578-nouveautes-octobre-2026-espace-entreprise",
+      "checkedAt": "2026-11-24T09:58:39.589257+00:00",
+      "status": 200,
+      "sha256": "a77e7616a2f5a38b148ecbab8753504d2a58c3bf2e3d2eaf83b1167dac9a1ed6",
+      "bytes": 169245
+    },
+    {
+      "id": "basware-nov",
+      "url": "https://customer.basware.com/en/november-product-release-notes",
+      "finalUrl": "https://customer.basware.com/en/november-product-release-notes",
+      "checkedAt": "2026-11-24T09:58:39.698878+00:00",
+      "status": 200,
+      "sha256": "37cb7422211cfa31f85c14c165cc837f6c4e0d2eb62bc2773ab6435c811b395f",
+      "bytes": 83103
+    },
+    {
+      "id": "axelor-intro",
+      "url": "https://docs.axelor.com/aos/enterprise/facturation_electronique/introduction-et-concepts/",
+      "finalUrl": "https://docs.axelor.com/aos/enterprise/facturation_electronique/introduction-et-concepts/",
+      "checkedAt": "2026-11-24T09:58:39.710036+00:00",
+      "status": 200,
+      "sha256": "3c689e0574516102d6262507347fe0639161c4344dbe417a8cd64f21c9da7f8c",
+      "bytes": 45568
+    },
+    {
+      "id": "cegedim-nov",
+      "url": "https://help.sybycegedim.com/fr_FR/nouveautes-portail-sy/nouveautes-2026",
+      "finalUrl": "https://help.sybycegedim.com/fr_FR/nouveautes-portail-sy/nouveautes-2026",
+      "checkedAt": "2026-11-24T09:58:39.898893+00:00",
+      "status": 200,
+      "sha256": "c22ab96c10db4f5c0aaf0fdde5fe5966c3b711bfc78d5871893a6f57548c044a",
+      "bytes": 137530
+    },
+    {
+      "id": "sap-security",
+      "url": "https://www.sap.com/france/about/trust-center/security/incident-management.html",
+      "checkedAt": "2026-11-24T09:58:39.929651+00:00"
+    },
+    {
+      "id": "axway-trust",
+      "url": "https://trust.axway.com/",
+      "finalUrl": "https://trust.axway.com/",
+      "checkedAt": "2026-11-24T09:58:39.965661+00:00",
+      "status": 200,
+      "sha256": "5d4590392e9118ce31ee21c535c2b5f7da6b21c2f34283811a4b0249cb708950",
+      "bytes": 215679
+    },
+    {
+      "id": "agena-current",
+      "url": "https://a3edi1-status.agena3000.com/",
+      "finalUrl": "https://a3edi1-status.agena3000.com/",
+      "checkedAt": "2026-11-24T09:58:40.001781+00:00",
+      "status": 200,
+      "sha256": "239979f06600c8e013db5154fce85dc7e6e68f04a678aab85ffeb720d39fcc82",
+      "bytes": 111302
+    },
+    {
+      "id": "tradeshift-java",
+      "url": "https://pagero.support.tradeshift.com/knowledgebase/article/40873024909330",
+      "finalUrl": "https://pagero.support.tradeshift.com/knowledgebase/article/40873024909330",
+      "checkedAt": "2026-11-24T09:58:40.038849+00:00",
+      "status": 200,
+      "sha256": "6ba5fd2e1996c917bd678f7845498af83868a7c3979cd9a5b0c805ce50d6430c",
+      "bytes": 100027
+    },
+    {
+      "id": "tiime-pricing",
+      "url": "https://www.tiime.fr/tarifs",
+      "finalUrl": "https://www.tiime.fr/tarifs",
+      "checkedAt": "2026-11-24T10:02:14.490856+00:00",
+      "status": 200,
+      "sha256": "f5d58be9b42e55c111c3b60ee54a7eae22a7115ff44d43da0a6c1245b4365ff2",
+      "bytes": 648951
+    },
+    {
+      "id": "tiime-portability",
+      "url": "https://support.tiime.fr/fr/articles/762066-comment-changer-de-plateforme-agreee",
+      "finalUrl": "https://support.tiime.fr/fr/articles/762066-comment-changer-de-plateforme-agreee",
+      "checkedAt": "2026-11-24T10:02:14.688549+00:00",
+      "status": 200,
+      "sha256": "66df86fd9a44490093d7ecac780b8477565d7c151f7495971a8dc8ba369e8cfc",
+      "bytes": 96856
+    },
+    {
+      "id": "odoo-disclosed",
+      "url": "https://www.odoo.com/r/security-issues",
+      "finalUrl": "https://github.com/odoo/odoo/issues?q=is%3Aissue+label%3ASecurity",
+      "checkedAt": "2026-11-24T10:02:15.069014+00:00",
+      "status": 200,
+      "sha256": "2451a733b43c70f6914d62bc3266a97ecd0bd4caa7cc04f5e9aab9d2e04cc265",
+      "bytes": 291042
+    },
+    {
+      "id": "cert-sap-nov",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1497/",
+      "checkedAt": "2026-11-24",
+      "status": 200,
+      "sha256": "89ea21e5903d51b49150832190c549a2b87e59d3298057cdc5d6d4c059360c1d",
+      "bytes": 44495
+    },
+    {
+      "url": "https://support.welyb.fr/statut-plateforme",
+      "finalUrl": "https://support.welyb.fr/statut-plateforme",
+      "checkedAt": "2026-11-24T09:52:21.948258+00:00",
+      "status": 200,
+      "sha256": "12d76257b5c17703a583dd76dfbc8d15583ff9d54853b90bb4fd720c8bd65278",
+      "bytes": 179865
+    },
+    {
+      "url": "https://status.cecurity.com/",
+      "finalUrl": "https://status.cecurity.com/",
+      "checkedAt": "2026-11-24T09:52:22.450502+00:00",
+      "status": 200,
+      "sha256": "94139d2a834670986a07f7adf41b8c0bc50334f3c6d8756a6c5ae793c5f07651",
+      "bytes": 86169
+    },
+    {
+      "url": "https://status.medius.com/",
+      "finalUrl": "https://status.medius.com/",
+      "checkedAt": "2026-11-24T09:52:22.049922+00:00",
+      "status": 200,
+      "sha256": "6ef4cfb9aa9d7d9964d27fe41812a9aa9fcfa0f47198fd0c466281175653bfe0",
+      "bytes": 90533
+    },
+    {
+      "url": "https://www.medius.com/trust-center/",
+      "finalUrl": "https://www.medius.com/trust-center/",
+      "checkedAt": "2026-11-24T09:52:22.492723+00:00",
+      "status": 200,
+      "sha256": "4f4354a0872e597dcc10268f48000654ef75b8ec288524dc237e009c9a9df537",
+      "bytes": 156513
+    },
+    {
+      "url": "https://release.iopole.com/releases/index.json",
+      "finalUrl": "https://release.iopole.com/releases/index.json",
+      "checkedAt": "2026-11-24T09:52:22.441904+00:00",
+      "status": 200,
+      "sha256": "3c1dcd99c25b0e4b0158d1360b76f92f2f8e53675844dbd735aa3e27d20a3ddc",
+      "bytes": 28682
+    },
+    {
+      "url": "https://uptime.iopole.com/",
+      "finalUrl": "https://uptime.iopole.com/",
+      "checkedAt": "2026-11-24T09:52:23.026062+00:00",
+      "status": 200,
+      "sha256": "2d9fbb3b7f2d264d4de3f8c5d2a1c8e91fecd3d18c75410a83e8bac24a67075b",
+      "bytes": 11719
+    },
+    {
+      "url": "https://docooninvoice.statuspage.io/",
+      "finalUrl": "https://docooninvoice.statuspage.io/",
+      "checkedAt": "2026-11-24T09:52:23.040484+00:00",
+      "status": 200,
+      "sha256": "76c5f617d9b2d1660230ec8b8fddc49ff1a6f5f62dc7222150bcdabdbb4f216a",
+      "bytes": 104435
+    },
+    {
+      "url": "https://support.tradeshift.com/knowledgebase/article/40873024909330",
+      "finalUrl": "https://support.tradeshift.com/knowledgebase/article/40873024909330",
+      "checkedAt": "2026-11-24T09:52:22.856653+00:00",
+      "status": 200,
+      "sha256": "a98dcd06b7c4a0d0065b01b252130ca2eb5ebcfce0a4a2014de9f57366f60a21",
+      "bytes": 100023
+    },
+    {
+      "url": "https://www.openbee.com/notre-actualite/",
+      "finalUrl": "https://www.openbee.com/notre-actualite/",
+      "checkedAt": "2026-11-24T09:52:22.697967+00:00",
+      "status": 200,
+      "sha256": "9e9af3d236c65f905c9e7f23d6a8adf5be4889214d55b458d158f050c4e83e4e",
+      "bytes": 72696
+    },
+    {
+      "url": "https://www.openbee.com/notre-actualite/page/7/",
+      "finalUrl": "https://www.openbee.com/notre-actualite/page/7/",
+      "checkedAt": "2026-11-24T09:52:23.517620+00:00",
+      "status": 200,
+      "sha256": "1c607994694015c62b05f052ea3bd2959d482858b8114c4f42e7281e664e7515",
+      "bytes": 73296
+    },
+    {
+      "url": "https://cerfrance-terre-allier.fr/guide-effinum/",
+      "finalUrl": "https://cerfrance-terre-allier.fr/guide-effinum/",
+      "checkedAt": "2026-11-24T09:52:23.132394+00:00",
+      "status": 200,
+      "sha256": "b9ec65007a616348f415be859e8e8df083a5e8a2db4aa4daaa18de425775b12f",
+      "bytes": 545127
+    },
+    {
+      "url": "https://www.aceblue.fr/aceblue-acquires-qweeby-to-accelerate-e-invoicing-growth-in-france-and-africa/",
+      "finalUrl": "https://www.aceblue.fr/aceblue-acquires-qweeby-to-accelerate-e-invoicing-growth-in-france-and-africa/",
+      "checkedAt": "2026-11-24T09:52:23.343962+00:00",
+      "status": 200,
+      "sha256": "3fa38c8467518e7f3b3237054a17316a0f81236ee27131e76e96b03801cf292c",
+      "bytes": 45881
+    },
+    {
+      "url": "https://status.pitneybowes.com/",
+      "finalUrl": "https://status.pitneybowes.com/",
+      "checkedAt": "2026-11-24T09:52:23.317641+00:00",
+      "status": 200,
+      "sha256": "bc3f0102181b131ca4eee04cee408fc4514e8308f49659879a02e83801e80981",
+      "bytes": 263373
+    },
+    {
+      "url": "https://status.sovos.com/history",
+      "finalUrl": "https://status.sovos.com/history",
+      "checkedAt": "2026-11-24T09:52:23.853380+00:00",
+      "status": 200,
+      "sha256": "76782d2d176a0b278d1bad12c785a9ea476e444785d87730570397c79d771a07",
+      "bytes": 303346
+    },
+    {
+      "url": "https://status.aruba.it/"
+    },
+    {
+      "url": "https://status.medius.com/history.rss"
+    },
+    {
+      "url": "https://status.medius.com/history",
+      "finalUrl": "https://status.medius.com/history",
+      "checkedAt": "2026-11-24T10:05:47.263201+00:00",
+      "status": 200,
+      "sha256": "99813da11d25eadfec61b9c1fbd54c6e4ac30d8005ce2fdae3147f20a350f867",
+      "bytes": 83431
+    },
+    {
+      "url": "https://status.medius.com/incidents/k8mkwwd14hqv",
+      "finalUrl": "https://status.medius.com/",
+      "checkedAt": "2026-11-24T10:05:47.265002+00:00",
+      "status": 200,
+      "sha256": "003ee4a4025eb1bff624b235d696a69d11e6419aa45c3ba84e62a52ea6f1ceb9",
+      "bytes": 90533
+    },
+    {
+      "url": "https://status.medius.com/incidents/3x87qzc71zsh",
+      "finalUrl": "https://status.medius.com/",
+      "checkedAt": "2026-11-24T10:05:47.261900+00:00",
+      "status": 200,
+      "sha256": "34210ea52c61987bf737db2e75e3e8814734f0e380ac0c78fd7d487ad55c38e3",
+      "bytes": 90533
+    },
+    {
+      "url": "https://status.medius.com/incidents/2mb3hk3nl5x1",
+      "finalUrl": "https://status.medius.com/",
+      "checkedAt": "2026-11-24T10:05:47.641530+00:00",
+      "status": 200,
+      "sha256": "003ee4a4025eb1bff624b235d696a69d11e6419aa45c3ba84e62a52ea6f1ceb9",
+      "bytes": 90533
+    },
+    {
+      "url": "https://status.cecurity.com/history.rss"
+    },
+    {
+      "url": "https://status.cecurity.com/incidents/j93gngmb5nc4",
+      "finalUrl": "https://status.cecurity.com/incidents/j93gngmb5nc4",
+      "checkedAt": "2026-11-24T10:05:48.154763+00:00",
+      "status": 200,
+      "sha256": "a5c35082dea93c3d1ebeb5b5553f57f0223a038a61c2ef55b90374d671c4e20d",
+      "bytes": 55506
+    },
+    {
+      "url": "https://status.cecurity.com/incidents/p03l7bfxzmr8",
+      "finalUrl": "https://status.cecurity.com/incidents/p03l7bfxzmr8",
+      "checkedAt": "2026-11-24T10:05:47.808303+00:00",
+      "status": 200,
+      "sha256": "c9dcca21a385dd39ccd71e7a1e137086980237205c175bf74799c994155c1b94",
+      "bytes": 53883
+    },
+    {
+      "url": "https://www.openbee.com/articles/secnumcloud-ged-securite-documentaire/",
+      "finalUrl": "https://www.openbee.com/articles/secnumcloud-ged-securite-documentaire/",
+      "checkedAt": "2026-11-24T10:05:47.852340+00:00",
+      "status": 200,
+      "sha256": "b61e94a133509dd40995862ec56eb6e92d668399d51ac83932c8e8d38a637494",
+      "bytes": 76439
+    },
+    {
+      "url": "https://babelway.zendesk.com/hc/en-us/articles/31916831214492-Security-notice-Java-vulnerability-Java4Shell-CVE-2026-114938",
+      "finalUrl": "https://babelway.zendesk.com/hc/en-us/articles/31916831214492-Security-notice-Java-vulnerability-Java4Shell-CVE-2026-114938",
+      "checkedAt": "2026-11-24T10:05:48.048525+00:00",
+      "status": 200,
+      "sha256": "1cd80e1fcd42a5259d46b2086554401d526abe95df7230a20e30e176eba2736f",
+      "bytes": 15008
+    },
+    {
+      "url": "https://status.medius.com/incidents/4j3trc7337yr",
+      "finalUrl": "https://status.medius.com/incidents/4j3trc7337yr",
+      "checkedAt": "2026-11-24T10:13:12.525641+00:00",
+      "status": 200,
+      "sha256": "8c516bc4dd233ec7ac2ec50e8cbdbb44ea674dca3640a870d1b26932095a0f94",
+      "bytes": 78589
+    },
+    {
+      "url": "https://status.medius.com/incidents/xdcspbn86w65",
+      "finalUrl": "https://status.medius.com/incidents/xdcspbn86w65",
+      "checkedAt": "2026-11-24T10:13:12.538913+00:00",
+      "status": 200,
+      "sha256": "a28232e749a3a63692b3e9cd3d21ee08fb6de58005370ac0b36d103cd9b5636b",
+      "bytes": 74436
+    },
+    {
+      "id": "neotimo-home",
+      "url": "https://neotimo.com/",
+      "finalUrl": "https://neotimo.com/",
+      "checkedAt": "2026-11-24",
+      "http": 200,
+      "sha256": "a07693f94984920d89a743373bbf14f5ce12ac4b72c9829b6fa2ef0e6d67c281",
+      "bytes": 113259
+    },
+    {
+      "id": "neotimo-faq",
+      "url": "https://neotimo.com/faq",
+      "finalUrl": "https://neotimo.com/faq",
+      "checkedAt": "2026-11-24",
+      "http": 200,
+      "sha256": "11f45a3a80dabdc4c33a9ee0a93cfc7c655c5c2cdd37aebfff07b08c81d0f272",
+      "bytes": 139599
+    },
+    {
+      "id": "entropics-home",
+      "url": "https://entropics.fr/",
+      "finalUrl": "https://entropics.fr/",
+      "checkedAt": "2026-11-24",
+      "http": 200,
+      "sha256": "1142e370b33194be42989d7a3af1a10fbf136cb6c42a64767d10a65859e992d7",
+      "bytes": 152510
+    },
+    {
+      "id": "officein-home",
+      "url": "https://officein.fr/",
+      "finalUrl": "https://officein.fr/",
+      "checkedAt": "2026-11-24",
+      "http": 200,
+      "sha256": "b1670b38ed59cfcaae9df38b7a473bebbe9a26895dd816238a56e5636d3cf54d",
+      "bytes": 87999
+    },
+    {
+      "id": "officein-ios",
+      "url": "https://apps.apple.com/fr/app/officein/id6776623342",
+      "finalUrl": "https://apps.apple.com/fr/app/officein/id6776623342",
+      "checkedAt": "2026-11-24",
+      "http": 200,
+      "sha256": "e9d207836a48713fb48e93a90cadd7eae547412a6e5b70fbad29616b76641d48",
+      "bytes": 608935
+    },
+    {
+      "id": "treso2-faq",
+      "url": "https://www.treso2.com/ressources/faq",
+      "finalUrl": "https://www.treso2.com/ressources/faq",
+      "checkedAt": "2026-11-24",
+      "http": 200,
+      "sha256": "5439ed2fc49eda5706466653c33e18b51574974c4c0452f95fb5bcecdd47b33d",
+      "bytes": 197726
+    },
+    {
+      "id": "srci-microsoft-post",
+      "url": "https://fr.linkedin.com/posts/srci-operateur-services-confiance_srci-microsoft365-outlook-activity-7526967944573145089-6pgH",
+      "finalUrl": "https://fr.linkedin.com/posts/srci-operateur-services-confiance_srci-microsoft365-outlook-activity-7526967944573145089-6pgH",
+      "checkedAt": "2026-11-24",
+      "http": 200,
+      "sha256": "d0eec3c416342316bc51ead3d9af4b226946b72889641b3da8c02d59d15baf74",
+      "bytes": 307266
+    },
+    {
+      "id": "xelya-status",
+      "url": "https://status.xelya.info/",
+      "finalUrl": "https://status.xelya.info/",
+      "checkedAt": "2026-11-24",
+      "http": 200,
+      "sha256": "5744dffc8202b0b8b7730e83c8e6fb88d274c264cb36abab350afa26d9eeaf2d",
+      "bytes": 22165
+    },
+    {
+      "id": "mysupply-routing",
+      "url": "https://support.inexchange.com/hc/en-us/articles/360000605525-Who-should-I-contact-for-help-with-my-issue",
+      "finalUrl": "https://support.inexchange.com/hc/en-us/articles/360000605525-Who-should-I-contact-for-help-with-my-issue",
+      "checkedAt": "2026-11-24",
+      "http": 200,
+      "sha256": "77c8e00f8ff98f2c1d545acdb6f1e4bcb0fed4a4087c5164b55395fb781cf51f",
+      "bytes": 147452
+    }
+  ],
+  "securityTextComparison": [
+    {
+      "oldTextLines": 324,
+      "currentTextLines": 330,
+      "changedLines": 53,
+      "sourceId": "frenchbreaches-welyb-20260915-relecture-20261116"
+    },
+    {
+      "oldTextLines": 63,
+      "currentTextLines": 63,
+      "changedLines": 0,
+      "sourceId": "blg-security-20260810"
+    },
+    {
+      "oldTextLines": 88,
+      "currentTextLines": 88,
+      "changedLines": 0,
+      "sourceId": "foh-maileva-20261103"
+    },
+    {
+      "oldTextLines": 57,
+      "currentTextLines": 57,
+      "changedLines": 0,
+      "sourceId": "blg-security-20260910-relecture-20261116"
+    },
+    {
+      "oldTextLines": 300,
+      "currentTextLines": 300,
+      "changedLines": 0,
+      "sourceId": "fakturownia-security-20260929-relecture-20261116"
+    },
+    {
+      "oldTextLines": 9,
+      "currentTextLines": 11,
+      "changedLines": 14,
+      "sourceId": "laposte-maileva-20261115"
+    },
+    {
+      "oldTextLines": 34,
+      "currentTextLines": 34,
+      "changedLines": 0,
+      "sourceId": "fiducial-security-20261001-relecture-20261116"
+    },
+    {
+      "oldTextLines": 266,
+      "currentTextLines": 272,
+      "changedLines": 53,
+      "sourceId": "frenchbreaches-zenfirst-20260917-relecture-20261116"
+    },
+    {
+      "oldTextLines": 63,
+      "currentTextLines": 63,
+      "changedLines": 0,
+      "sourceId": "blg-security-20260810-relecture-20261116"
+    },
+    {
+      "oldTextLines": 62,
+      "currentTextLines": 62,
+      "changedLines": 0,
+      "sourceId": "fuitesinfos-vosfactures-20261001-relecture-20261116"
+    },
+    {
+      "oldTextLines": 114,
+      "currentTextLines": 114,
+      "changedLines": 0,
+      "sourceId": "cyberattaque-altagem-20260921-relecture-20261116"
+    },
+    {
+      "oldTextLines": 476,
+      "currentTextLines": 482,
+      "changedLines": 53,
+      "sourceId": "frenchbreaches-faktus-20260919-relecture-20261116"
+    },
+    {
+      "oldTextLines": 388,
+      "currentTextLines": 394,
+      "changedLines": 53,
+      "sourceId": "frenchbreaches-altagem-20260921-relecture-20261116"
+    }
+  ],
+  "mailevaArticleMetadata": [
+    {
+      "captureDate": "2026-11-18",
+      "metadata": {
+        "createdAt": "2026-11-15T18:17:00+00:00",
+        "updatedAt": "2026-11-16T14:04:08+00:00",
+        "lastMod": "2026-11-16T14:04:08+0000",
+        "publicationDate": "2026-11-15T18:17:00+00:00"
+      }
+    },
+    {
+      "captureDate": "2026-11-24",
+      "metadata": {
+        "createdAt": "2026-11-15T18:17:00+00:00",
+        "updatedAt": "2026-11-19T20:01:24+00:00",
+        "lastMod": "2026-11-19T20:01:24+0000",
+        "publicationDate": "2026-11-15T18:17:00+00:00"
+      }
+    }
+  ],
+  "mailevaDecision": "La modification éditoriale du 19 novembre à 20:01:24 UTC est distincte de la publication du 15 novembre. Les 20 000 entreprises clientes du texte courant et les 22 millions de destinataires de la version précédente restent attribués à leurs versions respectives.",
+  "divalto": {
+    "publicStatusReadings": [
+      {
+        "pageUrl": "https://status.divaltocloud.com/ERP",
+        "status": 200,
+        "checkedAt": "2026-11-24T09:57:06.045713+00:00",
+        "sha256": "e407bbc5122ba2cdc46d08c745ec8418a44a8d683794b6680cb46a996ac41d10",
+        "messageMetadata": [
+          {
+            "id": 266,
+            "beginDate": 1795071600,
+            "modifyDate": 1795071601
+          }
+        ]
+      },
+      {
+        "pageUrl": "https://status.divaltocloud.com/CRM",
+        "status": 200,
+        "checkedAt": "2026-11-24T09:57:06.044747+00:00",
+        "sha256": "e407bbc5122ba2cdc46d08c745ec8418a44a8d683794b6680cb46a996ac41d10",
+        "messageMetadata": [
+          {
+            "id": 266,
+            "beginDate": 1795071600,
+            "modifyDate": 1795071601
+          }
+        ]
+      }
+    ],
+    "decision": "Le message 266 annonce des maintenances exceptionnelles le 19 novembre jusqu’au 18 décembre. Ce planning est séparé du suivi de sécurité ; il ne date pas la clôture de l’investigation."
+  },
+  "srciPublication": {
+    "source": "JSON-LD SocialMediaPosting de la page publique",
+    "datePublished": "2026-11-13T11:23:22.287Z",
+    "dateModified": null
+  },
+  "srciDecision": "Avertissement conditionnel sur une dépendance Microsoft 365 ; couverture manuelle sourcée, sans nouvel avis d’incident.",
+  "officialImport": {
+    "formats": [
+      "XLSX",
+      "ODS"
+    ],
+    "odsAndXlsxTestsPassed": 8,
+    "pendingXlsxStatus": 404,
+    "pendingOdsStatus": 200
+  },
+  "dependencies": {
+    "command": "npm run audit:check",
+    "result": "Aucun avis actif de niveau moderate ou supérieur.",
+    "publicationState": "Revue locale ; cette archive ne prouve pas une activation en production."
+  },
+  "publicArchivePolicy": "Métadonnées sélectionnées seulement. Les contenus HTML, URL à paramètres d’accès, chemins locaux et endpoints techniques Divalto sont exclus.",
+  "validation": {
+    "node": "22.23.4",
+    "tests": {
+      "total": 248,
+      "passed": 248,
+      "failed": 0
+    },
+    "build": {
+      "pages": 205,
+      "seo": "passed",
+      "orphanPages": 0,
+      "internalLinks": "valid"
+    },
+    "mcpSmoke": {
+      "result": "passed",
+      "tools": 5,
+      "resources": 8,
+      "protocols": [
+        "legacy",
+        "2026"
+      ],
+      "isolation": "passed",
+      "inputBudget": 32
+    },
+    "deploymentScriptsSyntax": "passed",
+    "diffCheck": "passed",
+    "independentReview": "No blocking finding; 159 approved and 5 pending reconciled with the primary XLSX and ODS files.",
+    "browserChecks": [
+      "Incident counters 160 availability and 10 security; security pagination",
+      "Maileva update displayed on 19 November",
+      "EY profile and directory entry",
+      "LegalInvoice historical page and absence from current directory",
+      "MySupply search returns Inexchange",
+      "Tiime 1000 monthly electronic invoices in profile and micro-entrepreneur answer"
+    ],
+    "publicationState": "Validation locale ; CI, transfert et activation a verifier separement."
+  }
+}

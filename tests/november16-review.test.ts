@@ -8,7 +8,7 @@ test("Maileva : confirmation de novembre, date d’attaque inconnue et aucune at
   assert.equal(event.scope, "ecosystem_service");
   assert.deepEqual(event.platformSlugs, []);
   assert.equal(event.verification, "primary_notice");
-  assert.equal(event.updatedAt, "2026-11-15");
+  assert.equal(event.updatedAt, "2026-11-19T20:01:24Z");
   assert.equal(event.firstObservedAt, "2026-11-16");
   assert.equal(event.firstReportedAt, null);
   assert.equal(event.startedAt, null);
@@ -18,7 +18,7 @@ test("Maileva : confirmation de novembre, date d’attaque inconnue et aucune at
 });
 
 test("Cecurity : les six rattrapages gardent leur période historique", () => {
-  const historical = platformIncidents.filter(item => item.id.startsWith("cecurity-") && item.scope === "pa");
+  const historical = platformIncidents.filter(item => item.id.startsWith("cecurity-") && item.scope === "pa" && item.firstObservedAt === "2026-11-16");
   assert.equal(historical.length, 6);
   assert.ok(historical.every(item => item.updatedAt! < "2026-11-01"));
   assert.ok(historical.every(item => item.firstObservedAt === "2026-11-16"));

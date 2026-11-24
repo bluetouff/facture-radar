@@ -1,5 +1,5 @@
 {
-  "selectedAt": "2026-11-12",
+  "selectedAt": "2026-11-24",
   "audience": "Indépendants, entrepreneurs, entreprises, équipes administratives et cabinets comptables en France",
   "method": [
     "Présence dans la liste des plateformes approuvées publiée par la DGFiP",
@@ -534,11 +534,13 @@
       "reason": "Infrastructure française pensée pour les éditeurs, avec une contradiction tarifaire conservée comme point à vérifier."
     },
     {
-      "slug": "legalinvoice",
-      "segment": "eti-et-grands-comptes",
-      "reach": "API, signature et archivage du groupe Tinexta",
-      "reachSourceIds": ["legalinvoice-api-2026", "legalinvoice-france-pa-2026"],
-      "reason": "Chaîne de confiance numérique européenne et intégration ERP."
+      "slug": "ey",
+      "segment": "non-documente",
+      "reach": "Présence dans la liste DGFiP, offre PA française et audience à documenter.",
+      "reachSourceIds": [
+        "dgfip-list-20261124"
+      ],
+      "reason": "Immatriculation datée du 19 novembre. Les conditions de l’offre restent inconnues en attendant des sources propres au service français."
     },
     {
       "slug": "logilec",
@@ -1142,6 +1144,10 @@
     {
       "slug": "docprocess",
       "reason": "DOCPROCESS est absente du fichier approuvé consulté le 1er novembre, sans motif indiqué. La page historique est conservée."
+    },
+    {
+      "slug": "legalinvoice",
+      "reason": "Entrée absente des deux listes DGFiP consultées le 24 novembre, sur une page modifiée le 23. Motif non publié ; fiche et documents historiques conservés."
     }
   ]
 }

@@ -12,9 +12,9 @@ import { buildInvoiceJourney, findJourneyProfile } from "../src/lib/journey.ts";
 import { passportRoutes } from "../src/data/passport-routes.ts";
 
 test("le relevé courant conserve les admissions et corrections documentées en septembre", async () => {
-  assert.equal(directory.snapshotDate, "2026-11-18");
+  assert.equal(directory.snapshotDate, "2026-11-24");
   assert.equal(directory.approved.length, 159);
-  assert.equal(directory.pending.length, 6);
+  assert.equal(directory.pending.length, 5);
   const expected = new Map([
     ["BLG", "2026-08-26"], ["FISKALTRUST", "2026-08-28"],
     ["CYCLOPE", "2026-08-25"], ["LUNDI MATIN", "2026-08-24"], ["VENTYA", "2025-12-18"],
@@ -34,19 +34,23 @@ test("le relevé courant conserve les admissions et corrections documentées en 
 test("les entrées maintenues conservent leurs dates après renommage et passage en historique", () => {
   assert.equal(previousDirectory.snapshotDate, "2026-10-10");
   assert.equal(previousDirectory.approved.length, 149);
-  for (const previous of previousDirectory.approved.filter(entry => entry.name !== "DOCPROCESS")) {
-    const currentName = previous.name === "ATGP" ? "@GP" : previous.name === "Shine" ? "Shine Solutions ApS" : previous.name;
+  const renamed: Record<string, string> = { ATGP: "@GP", Shine: "Shine Solutions ApS", "A-Cube": "A-CUBE", "CHAINTRUST by Visma": "CHAINTRUST BY VISMA", "EEZI powered by VAT IT": "Eezi-powered by VAT IT", "MySupply Aps": "Inexchange ApS", "Transalis Limited": "TRANSALIS LIMITED", "WiseTech GLOBAL": "WISETECH" };
+  const updatedNames = new Set(["A-CUBE", "CHAINTRUST BY VISMA", "Eezi-powered by VAT IT", "Inexchange ApS", "TRANSALIS LIMITED", "WISETECH"]);
+  for (const previous of previousDirectory.approved.filter(entry => !["DOCPROCESS", "Legalinvoice by Tinexta Infocert"].includes(entry.name))) {
+    const currentName = renamed[previous.name] ?? previous.name;
     const entry = directory.approved.find((candidate) => candidate.name === currentName);
     const platform = platforms.find((candidate) => candidate.officialName === currentName);
     assert.ok(entry, `${previous.name} doit rester dans la liste approuvée`);
     assert.ok(platform, `${previous.name} doit conserver sa fiche`);
-    assert.equal(entry.registeredAt, previous.registeredAt, previous.name);
-    assert.equal(platform.registeredAt.value, previous.registeredAt, previous.name);
+    const correctedDate = previous.name === "OPEN BEE" ? "2026-01-12" : previous.registeredAt;
+    assert.equal(entry.registeredAt, correctedDate, previous.name);
+    assert.equal(platform.registeredAt.value, correctedDate, previous.name);
     for (const evidence of [platform.officialStatus, platform.registeredAt]) {
       assert.equal(evidence.status, "official", previous.name);
-      assert.ok(evidence.sourceIds.includes("dgfip-list-2026-09-10"), previous.name);
-      assert.ok(!evidence.sourceIds.includes("dgfip-list-20261014"), previous.name);
-      assert.ok(evidence.checkedAt < "2026-10-14", previous.name);
+      const updated = previous.name === "OPEN BEE" || (evidence === platform.officialStatus && updatedNames.has(currentName));
+      assert.ok(evidence.sourceIds.includes(updated ? "dgfip-list-20261124" : "dgfip-list-2026-09-10"), previous.name);
+      if (updated) assert.equal(evidence.checkedAt, "2026-11-24", previous.name);
+      else assert.ok(evidence.checkedAt < "2026-10-14", previous.name);
     }
   }
 });
@@ -65,13 +69,14 @@ test("les six nouvelles PA reproduisent la date En attente sans date fictive", (
     const platform = platforms.find((candidate) => candidate.officialName === entry.name);
     assert.ok(platform, entry.name);
     assert.equal(entry.registeredAt, "En attente", entry.name);
-    const clarifiedDates: Record<string, string> = { RATIOO: "2026-10-09", "Insiders Technologies GmbH": "2026-11-02" };
+    const clarifiedDates: Record<string, string> = { RATIOO: "2026-10-09", "Insiders Technologies GmbH": "2026-11-02", "BE FRESH S.à r.l.": "2026-10-12", FACTUREAPP: "2026-10-09", KALANDA: "2026-10-09", "MY-EDDY": "2026-10-12" };
     assert.equal(platform.registeredAt.value, clarifiedDates[entry.name] ?? "En attente", entry.name);
     for (const evidence of [platform.officialStatus, platform.registeredAt]) {
       assert.equal(evidence.status, "official", entry.name);
+      const updated24 = ["BE FRESH S.à r.l.", "FACTUREAPP", "KALANDA", "MY-EDDY"].includes(entry.name);
       const clarified: boolean = evidence === platform.registeredAt && Boolean(clarifiedDates[entry.name]);
-      assert.deepEqual(evidence.sourceIds, [clarified ? "dgfip-list-20261112" : "dgfip-list-20261014"], entry.name);
-      assert.equal(evidence.checkedAt, clarified ? "2026-11-12" : "2026-10-14", entry.name);
+      assert.deepEqual(evidence.sourceIds, [updated24 ? "dgfip-list-20261124" : clarified ? "dgfip-list-20261112" : "dgfip-list-20261014"], entry.name);
+      assert.equal(evidence.checkedAt, updated24 ? "2026-11-24" : clarified ? "2026-11-12" : "2026-10-14", entry.name);
     }
     for (const evidence of [platform.sendsInvoices, platform.receivesInvoices, platform.eReporting]) {
       assert.ok(!evidence.sourceIds.includes("dgfip-list-20261014"), `${entry.name} : l'admission ne démontre pas une fonction en production`);

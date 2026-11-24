@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 import { normalizePublicHttpUrl } from "../src/lib/urls.ts";
 
 const approvedUrl = "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_rapport_audit.xlsx";
-const pendingUrl = "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_test_interop.xlsx";
+// The official page still links an unavailable pending XLSX; its ODS is published.
+const pendingUrl = "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_test_interop.ods";
 
 async function loadBuffer(localPath, url) {
   if (localPath) return readFile(localPath);

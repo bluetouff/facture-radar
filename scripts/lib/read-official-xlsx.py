@@ -1,4 +1,4 @@
-"""Read the first DGFiP worksheet without extracting or executing workbook content."""
+"""Read the first DGFiP XLSX/ODS sheet without extracting or executing content."""
 import datetime
 import io
 import json
@@ -12,11 +12,49 @@ MAIN = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 MAX_INPUT = 6 * 1024 * 1024
 MAX_PART = 4 * 1024 * 1024
+TABLE = "{urn:oasis:names:tc:opendocument:xmlns:table:1.0}"
+OFFICE = "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}"
+TEXT = "{urn:oasis:names:tc:opendocument:xmlns:text:1.0}"
 
 
 class NoDoctype(ET.TreeBuilder):
     def doctype(self, *_):
         raise ValueError("Declaration XML externe refusee")
+
+
+def read_ods(root):
+    sheet = root.find(OFFICE + "body/" + OFFICE + "spreadsheet/" + TABLE + "table")
+    if sheet is None:
+        raise ValueError("Classeur ODS sans feuille")
+    rows = sheet.findall(TABLE + "table-row")
+    if len(rows) > 1000:
+        raise ValueError("Trop de lignes ODS")
+    result, row_index = [], 0
+    for row in rows:
+        repeat = int(row.get(TABLE + "number-rows-repeated", "1"))
+        if repeat < 1 or row_index + repeat > 1048576:
+            raise ValueError("Repetition de ligne ODS invalide")
+        values, column = [""] * 7, 0
+        for cell in row:
+            if cell.tag not in (TABLE + "table-cell", TABLE + "covered-table-cell"):
+                continue
+            width = int(cell.get(TABLE + "number-columns-repeated", "1"))
+            if width < 1 or column + width > 16384 or cell.get(TABLE + "formula") is not None:
+                raise ValueError("Cellule ODS invalide ou formule inattendue")
+            value = " ".join("".join(p.itertext()) for p in cell.findall(TEXT + "p")).strip()
+            if cell.get(OFFICE + "value-type") == "date":
+                value = datetime.date.fromisoformat(cell.get(OFFICE + "date-value", "")).isoformat()
+            for offset in range(min(width, max(0, 7 - column))):
+                values[column + offset] = value
+            column += width
+        if any(values) and repeat != 1:
+            raise ValueError("Ligne ODS renseignée répétée")
+        if row_index >= 2 and values[0]:
+            result.append(values)
+        row_index += repeat
+    if not result:
+        raise ValueError("Annuaire ODS sans operateur")
+    return result
 
 
 def read_rows(data):
@@ -36,6 +74,12 @@ def read_rows(data):
                 raise ValueError("Partie XLSX trop volumineuse")
             body = archive.read(info)
             return ET.fromstring(body, parser=ET.XMLParser(target=NoDoctype()))
+
+        if "mimetype" in names:
+            info = archive.getinfo("mimetype")
+            if info.file_size > 100 or archive.read(info) != b"application/vnd.oasis.opendocument.spreadsheet":
+                raise ValueError("Type ODS invalide")
+            return read_ods(xml("content.xml"))
 
         workbook = xml("xl/workbook.xml")
         sheets = workbook.find(MAIN + "sheets")

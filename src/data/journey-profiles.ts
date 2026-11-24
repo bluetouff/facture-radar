@@ -86,6 +86,7 @@ export type JourneyProfileId =
   | "intesa"
   | "iopole"
   | "legalinvoice"
+  | "ey"
   | "logilec"
   | "marosa"
   | "medius"
@@ -242,7 +243,7 @@ export const journeyProfiles: readonly JourneyProfileDefinition[] = [
     platformSlug: "tiime",
     toolLabel: "Tiime",
     toolDetail: "Logiciel de facturation utilisé au quotidien.",
-    checkedAt: "2026-08-25",
+    checkedAt: "2026-11-24",
     toolSourceIds: ["tiime-pa-2026"],
     contextSourceIds: [],
     activation: {
@@ -259,9 +260,9 @@ export const journeyProfiles: readonly JourneyProfileDefinition[] = [
       checkAction: { title: "Contrôlez le statut affiché", detail: "Vérifiez que votre entreprise est bien indiquée comme rattachée à Tiime PA.", sourceIds: ["tiime-pa-2026"] },
     },
     costByAudience: allAudiences(freeCost(
-      "Offre gratuite, factures annoncées sans limite et sans engagement.",
-      "Les modules optionnels, le compte professionnel et les services payants ne sont pas inclus dans ce calcul.",
-      ["tiime-pricing-2026", "tiime-pa-2026"],
+      "Offre gratuite avec un seuil contractuel de 1 000 factures électroniques reçues et émises par mois.",
+      "Les CPS permettent de suspendre les nouvelles émissions au-delà du seuil après information du client. Le prix des dépassements reste à confirmer. Les modules optionnels et services payants ont leurs propres conditions.",
+      ["tiime-pricing-2026", "tiime-pa-2026", "tiime-cps-20261120"],
     )),
     afterActivationActions: [testReceipt("Tiime")],
   },
