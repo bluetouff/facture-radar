@@ -3,6 +3,9 @@ import { platforms } from "../data/platforms";
 import { practicalQuestions } from "../data/practical-questions";
 import { researchForPlatform } from "../data/platform-research";
 import { publicSiteObservationForPlatform } from "../data/public-site-observations";
+import directory from "../data/official-directory.json";
+import { INCIDENT_WATCH_CHECKED_AT } from "../data/incident-watch";
+import { platformUpdates } from "../data/platform-updates";
 
 interface SitemapEntry { path: string; lastmod?: string }
 
@@ -21,13 +24,13 @@ const entries: SitemapEntry[] = [
   { path: "/diagnostic/" },
   { path: "/plateformes/", lastmod: "2026-09-15" },
   { path: "/comparer/", lastmod: "2026-09-15" },
-  { path: "/annuaire/", lastmod: "2026-11-01" },
-  { path: "/incidents/", lastmod: "2026-11-01" },
+  { path: "/annuaire/", lastmod: directory.snapshotDate },
+  { path: "/incidents/", lastmod: INCIDENT_WATCH_CHECKED_AT },
   { path: "/a-propos/" },
   { path: "/contribuer/" },
   { path: "/agents/" },
   { path: "/methodologie/", lastmod: "2026-09-14" },
-  { path: "/changements/", lastmod: "2026-11-01" },
+  { path: "/changements/", lastmod: platformUpdates[0].date },
   { path: "/conditions-utilisation/" },
   { path: "/confidentialite/", lastmod: "2026-09-15" },
   { path: "/securite/" },

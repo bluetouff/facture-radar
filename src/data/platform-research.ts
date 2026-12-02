@@ -250,7 +250,7 @@ const researchOverrides: Readonly<Record<string, ResearchOverride>> = {
       validity: "valid",
     }, ["pennylane-iso27001-20261002", "pennylane-iso27001-2026-09", "pennylane-security-20260920"], "Le PDF renouvelé, émis le 23 juillet 2026, remplace le document précédemment arrivé à échéance. Le certificat couvre le SMSI des activités SaaS ; sa portée reste distincte d’une certification de produit PA.", "2026-10-02"),
     availability: {
-      sendsInvoices: available("Offre gratuite micro-entreprise et offres Pennylane", ["pennylane-free-2026"]),
+      sendsInvoices: documented({ stage: "available", scope: "Offre gratuite micro-entreprise et offres Pennylane" }, ["pennylane-free-2026", "pennylane-einvoice-20261202"], "L’aide du 2 décembre précise les droits du dirigeant et du cabinet. L’envoi s’active après signature du consentement de réception ou vérification de l’identité de la personne qui l’active.", "2026-12-02"),
       receivesInvoices: available("Offre gratuite micro-entreprise et offres Pennylane", ["pennylane-free-2026"]),
       eReporting: available("Selon le parcours et l'offre Pennylane", ["pennylane-formats-2026"]),
     },

@@ -5942,5 +5942,165 @@
     "url": "https://status.divaltocloud.com/CRM",
     "type": "security",
     "accessedAt": "2026-11-24"
+  },
+  {
+    "id": "dgfip-list-20261202",
+    "title": "DGFiP : listes des plateformes agréées et dossiers en attente relues le 2 décembre",
+    "publisher": "DGFiP",
+    "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+    "type": "official-list",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "macompta-security-20261202",
+    "title": "macompta.fr : communiqué du 2 décembre sur la cyberattaque et la suspension de l’accès",
+    "publisher": "macompta.fr, communiqué diffusé par Actusnews Wire",
+    "url": "https://www.actusnews.com/en/macomptafr/pr/2026/12/02/macompta_fr-informe-le-marche-d_une-cyberattaque-ayant-entraine-une-interruption-temporaire-de-ses-services",
+    "type": "security",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "macompta-security-pdf-20261202",
+    "title": "macompta.fr : communiqué original du 2 décembre au format PDF",
+    "publisher": "macompta.fr",
+    "url": "https://www.actusnews.com/news/101627-cp-cyberattaque_vf.pdf",
+    "type": "security",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "fulll-1136563-20261202",
+    "title": "fulll : indisponibilité puis rétablissement du composant Plateforme agréée le 26 novembre",
+    "publisher": "fulll",
+    "url": "https://status.fulll.io/en/incident/1136563",
+    "type": "documentation",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "spendesk-09y3xq0gmxmw-20261202",
+    "title": "Spendesk : retards de livraison des factures électroniques le 2 décembre",
+    "publisher": "Spendesk",
+    "url": "https://status.spendesk.com/incidents/09y3xq0gmxmw",
+    "type": "documentation",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "storecove-kzwhxgxb9zsf-20261202",
+    "title": "Storecove : envoi de factures via l’API et Peppol rétabli le 1er décembre",
+    "publisher": "Storecove",
+    "url": "https://storecove.statuspage.io/incidents/kzwhxgxb9zsf",
+    "type": "documentation",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "myunisoft-46923de4-6a70-4d72-a7df-ba80f392f5b7-20261202",
+    "title": "MyUnisoft : instabilité de la production comptable et fiscale du 24 au 25 novembre",
+    "publisher": "MyUnisoft",
+    "url": "https://meteo.myunisoft.fr/incident/46923de4-6a70-4d72-a7df-ba80f392f5b7/",
+    "type": "documentation",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "myunisoft-6e4e7b8c-01bf-43eb-987a-abc43ebae4ba-20261202",
+    "title": "MyUnisoft : dépôt OCR ralenti puis rétabli le 2 décembre",
+    "publisher": "MyUnisoft",
+    "url": "https://meteo.myunisoft.fr/incident/6e4e7b8c-01bf-43eb-987a-abc43ebae4ba/",
+    "type": "documentation",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "sps-commerce-6vnw675ykxkt-20261202",
+    "title": "SPS Commerce : retards de traitement de documents résolus le 30 novembre",
+    "publisher": "SPS Commerce",
+    "url": "https://status.spscommerce.com/incidents/6vnw675ykxkt",
+    "type": "documentation",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "esker-k-processing-20261202",
+    "title": "Esker on Demand : ralentissements et atténuation en cours dans l’environnement K",
+    "publisher": "Esker",
+    "url": "https://www.trustesker.com/?env=K",
+    "type": "documentation",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "welyb-status-20261202",
+    "title": "Welyb : état du connecteur eFacture et retour des notifications de dépôt",
+    "publisher": "Welyb",
+    "url": "https://support.welyb.fr/statut-plateforme",
+    "type": "documentation",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "sia-habitat-maileva-20261127",
+    "title": "Sia Habitat : information du 27 novembre après l’incident chez Maileva",
+    "publisher": "Sia Habitat",
+    "url": "https://www.sia-habitat.com/actualites/on-accompagne/protection-des-donnees-personnelles-information-relative-a-un-incident-de-securite-chez-notre-prestataire-maileva/",
+    "type": "security",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "divalto-erp-status-20261202",
+    "title": "Divalto : planning ERP des maintenances exceptionnelles amendé le 2 décembre",
+    "publisher": "Divalto",
+    "url": "https://status.divaltocloud.com/ERP",
+    "type": "security",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "divalto-rfe-guide-20261120",
+    "title": "Divalto : reprise des échanges de facturation avec Docoon après une coupure",
+    "publisher": "Divalto",
+    "url": "https://divalto.atlassian.net/wiki/spaces/VP/pages/13537148943/Reprise%2Bapr%2Bs%2Bune%2Bcoupure%2Bdes%2Bservices%2BRFE",
+    "type": "documentation",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "axway-marketplace-vulnerability-20261130",
+    "title": "Axway : retrait temporaire et correction de Marketplace US, EU et APAC",
+    "publisher": "Axway",
+    "url": "https://status.axway.com/incidents/04vry4587tmw",
+    "type": "security",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "flowie-api-20261202",
+    "title": "Flowie Exchange : versions AFNOR Flow 3.56 à 3.59",
+    "publisher": "Flowie",
+    "url": "https://back.flowie.ink/exchange/docs-public/changelog.html",
+    "type": "documentation",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "iopole-release-0302-20261126",
+    "title": "Iopole : version 0.302 du 26 novembre 2026",
+    "publisher": "Iopole",
+    "url": "https://release.iopole.com/releases/index.json",
+    "type": "documentation",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "pennylane-einvoice-20261202",
+    "title": "Pennylane : aide à l’activation de l’envoi électronique, actualisée le 2 décembre",
+    "publisher": "Pennylane",
+    "url": "https://help.pennylane.com/fr/articles/561209-decouvrir-l-experience-de-la-facturation-electronique-dans-pennylane",
+    "type": "documentation",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "sellsy-api-20261202",
+    "title": "Sellsy : API v2, versions 2.324.0 à 2.327.1",
+    "publisher": "Sellsy",
+    "url": "https://docs.sellsy.com/api/v2/changelog.html",
+    "type": "documentation",
+    "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "frenchbreaches-macompta-20261202",
+    "title": "FrenchBreaches : signalement d’une exfiltration présumée chez macompta.fr",
+    "publisher": "FrenchBreaches",
+    "url": "https://x.com/Frenchbreaches/status/2128189691690435055",
+    "type": "press",
+    "accessedAt": "2026-12-02"
   }
 ]

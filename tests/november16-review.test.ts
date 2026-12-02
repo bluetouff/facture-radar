@@ -8,7 +8,7 @@ test("Maileva : confirmation de novembre, date d’attaque inconnue et aucune at
   assert.equal(event.scope, "ecosystem_service");
   assert.deepEqual(event.platformSlugs, []);
   assert.equal(event.verification, "primary_notice");
-  assert.equal(event.updatedAt, "2026-11-19T20:01:24Z");
+  assert.match(event.limitations, /19 à 20 h 01 min 24 s UTC/);
   assert.equal(event.firstObservedAt, "2026-11-16");
   assert.equal(event.firstReportedAt, null);
   assert.equal(event.startedAt, null);

@@ -117,3 +117,9 @@ Les 159 PA courantes et LegalInvoice sont recherchées : 174 requêtes dans les 
 Le journal atteint 170 avis : 160 de disponibilité et dix de sécurité. Les neuf ajouts comprennent les avis Pennylane, Spendesk, fulll, Cecurity, Welyb et un rattrapage Medius du 13 novembre. Sage clôt Ciel Données Mobiles le 19 ; Welyb corrige les thèmes Espace Pro le 23. Le communiqué Maileva modifié le 19 distingue 20 000 entreprises clientes et les 22 millions de destinataires cités dans sa version précédente. Le planning Divalto du 19 reste une maintenance séparée du suivi de sécurité. L’avertissement conditionnel SRCI sur Microsoft 365 entre dans la couverture manuelle, avec Medius, sans ajout au compteur de sécurité.
 
 La collecte réussit sur les 32 sources enregistrées, couvrant 30 PA et le CERT-FR ; cadence quotidienne et absence d’appel à un modèle sont conservées. Les premières observations issues du relevé quotidien restent distinctes de l’ajout éditorial au journal le 24. La couverture comporte 46 fiches, avec leurs limites propres. Le détail des ajouts, des dates, des exclusions et des empreintes figure dans le [rapport et ses archives](revue-pa-2026-11-24.md).
+
+## Revue du 2 décembre 2026
+
+Les deux listes DGFiP restent identiques au 24 novembre. La recherche couvre 159 PA agréées et cinq dossiers en attente. Le journal compte désormais 178 avis, dont 167 de disponibilité et 11 de sécurité. Les avis macompta.fr associent le communiqué de l’éditeur à un signalement FrenchBreaches explicitement non confirmé, dans un seul dossier. Sia Habitat complète le dossier Maileva. Deux rétablissements Welyb sont documentés.
+
+Veryswing renvoie un historique glissant vide. La collecte le reconnaît et réussit sur 32 sources. Les autres formats inconnus restent signalés comme échecs. Les [sources et décisions](revue-pa-2026-12-02.md) sont archivées.

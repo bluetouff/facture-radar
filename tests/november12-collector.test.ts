@@ -7,6 +7,13 @@ const now = Date.parse("2026-11-12T09:00:00Z");
 const prefix = '<div class="section-timeline"><div class="panel panel-message incident"><strong>Réplication perturbée</strong><a href="https://status.veryswing.com/incidents/201" class="links"><abbr data-timeago="2026-10-29T11:09:28+01:00"></abbr></a><div class="panel-body markdown-body"><p>Investigation en cours.</p></div>';
 const update = '<li class="list-group-item incident-update-item"><p>Incident réseau résolu.</p><small><abbr data-timeago="2026-11-05T11:30:09+01:00"></abbr></small><a href="https://status.veryswing.com/incidents/201#update-2" class="pull-right">Lien</a></li>';
 
+test("Cachet : un historique public vide est accepté, un historique non reconnu reste en erreur", () => {
+  const empty = '<div class="section-timeline">\n    <h1>Incidents antérieurs</h1>\n    </div>\n\n<nav>\n    <ul class="pager">\n                    </ul>\n</nav>';
+  assert.deepEqual(parseWatchSource(source, empty, now), []);
+  assert.throws(() => parseWatchSource(source, empty.replace("</h1>", '</h1><div class="incident nouvelle-structure">Incident</div>'), now), /Historique Cachet invalide/);
+  assert.throws(() => parseWatchSource(source, empty.replace('<ul class="pager">', '<ul class="pager"><li>Page suivante</li>'), now), /Historique Cachet invalide/);
+});
+
 test("Cachet : une reprise ajoutée en commentaire rejoint la file sans créer un second incident", () => {
   const initial = parseWatchSource(source, `${prefix}</div></div>`, now)[0];
   const revised = parseWatchSource(source, `${prefix}${update}</div></div>`, now)[0];

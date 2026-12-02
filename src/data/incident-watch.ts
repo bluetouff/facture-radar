@@ -7,7 +7,7 @@ import rawResearch from "./incident-research.json" with { type: "json" };
 import { incidentDateAfter } from "../lib/incident-dates.ts";
 
 export const INCIDENT_WATCH_SINCE = "2026-09-01";
-export const INCIDENT_WATCH_CHECKED_AT = "2026-11-24";
+export const INCIDENT_WATCH_CHECKED_AT = "2026-12-02";
 const timestamp = z.union([z.iso.datetime({ offset: true }), z.iso.date()]);
 export const incidentSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -17,6 +17,7 @@ export const incidentSchema = z.object({
   verification: z.enum(["primary_notice", "relayed_notice", "reported_claim"]).default("primary_notice"),
   affectedService: z.string().min(1).optional(),
   relationship: z.object({ note: z.string().min(1), sourceIds: z.array(z.string()).min(1) }).strict().optional(),
+  unconfirmedReport: z.object({ note: z.string().min(1), sourceIds: z.tuple([z.string().min(1)]) }).strict().optional(),
   title: z.string().min(1),
   summary: z.string().min(1),
   status: z.enum(["investigating", "identified", "monitoring", "resolved", "unknown"]),
@@ -67,6 +68,13 @@ export function validateIncidents(input: unknown): PlatformIncident[] {
     for (const id of event.relationship?.sourceIds ?? []) {
       const source = sources.find(candidate => candidate.id === id);
       if (!source || source.accessedAt > event.checkedAt || !["documentation", "institutional"].includes(source.type)) throw new Error("Lien avec la PA sans source primaire");
+    }
+    const report = event.unconfirmedReport;
+    if (report) {
+      const source = sources.find(candidate => candidate.id === report.sourceIds[0]);
+      if (event.kind !== "security" || event.verification !== "primary_notice" || source?.type !== "press" || source.accessedAt > event.checkedAt) {
+        throw new Error("Signalement distinct sans source de presse qualifiée");
+      }
     }
   }
   return events.sort((a, b) => Date.parse(b.updatedAt ?? b.firstReportedAt ?? b.firstObservedAt ?? b.startedAt ?? b.checkedAt) - Date.parse(a.updatedAt ?? a.firstReportedAt ?? a.firstObservedAt ?? a.startedAt ?? a.checkedAt));
@@ -1407,6 +1415,20 @@ const november24Coverage: Record<string, {platformSlug: string; sourceIds: strin
     "note": "Flux officiel relu le 24 novembre. Les services et pays effectivement nommés déterminent la qualification ; la fenêtre fournie reste limitée."
   }
 };
+const decemberCoverage: Record<string, { platformSlug: string; sourceIds: string[]; checkedAt: string; status: "partial"; note: string }> = {
+  "macompta": {"platformSlug": "macompta", "sourceIds": ["macompta-security-20261202", "macompta-security-pdf-20261202"], "checkedAt": "2026-12-02", "status": "partial", "note": "macompta.fr confirme une cyberattaque détectée le 30 novembre et une suspension préventive de l’accès. La reprise du 3 décembre est prévisionnelle dans le communiqué du 2. Les effets sur les flux PA restent à préciser."},
+  "fulll": {"platformSlug": "fulll", "sourceIds": ["fulll-1136563-20261202"], "checkedAt": "2026-12-02", "status": "partial", "note": "La page d’état désigne le composant Plateforme agréée dans l’avis du 26 novembre, annoncé rétabli à 8 h 53 UTC. La coupure programmée des synchronisations de décembre concerne d’autres modules."},
+  "spendesk": {"platformSlug": "spendesk", "sourceIds": ["spendesk-09y3xq0gmxmw-20261202"], "checkedAt": "2026-12-02", "status": "partial", "note": "Le 2 décembre, Spendesk annonce la reprise de la livraison des factures électroniques, avec une confirmation restante. L’avis ne nomme pas les pays."},
+  "storecove": {"platformSlug": "storecove", "sourceIds": ["storecove-kzwhxgxb9zsf-20261202"], "checkedAt": "2026-12-02", "status": "partial", "note": "Le 1er décembre, l’éditeur annonce le rétablissement des envois de factures par API et Peppol. Il indique que le traitement des factures entrantes a continué."},
+  "myunisoft": {"platformSlug": "myunisoft", "sourceIds": ["myunisoft-46923de4-6a70-4d72-a7df-ba80f392f5b7-20261202", "myunisoft-6e4e7b8c-01bf-43eb-987a-abc43ebae4ba-20261202"], "checkedAt": "2026-12-02", "status": "partial", "note": "MyUnisoft Production comptable et fiscale a publié deux avis résolus, sur l’instabilité du 24 novembre et le dépôt OCR le 2 décembre. Les avis décrivent les fonctions du logiciel."},
+  "esker": {"platformSlug": "esker", "sourceIds": ["esker-k-processing-20261202"], "checkedAt": "2026-12-02", "status": "partial", "note": "TrustEsker décrit des ralentissements d’Esker on Demand dans l’environnement K depuis le 1er décembre et une atténuation le 2. Le périmètre des flux français et la fin restent à préciser."},
+  "sps-commerce": {"platformSlug": "sps-commerce", "sourceIds": ["sps-commerce-6vnw675ykxkt-20261202"], "checkedAt": "2026-12-02", "status": "partial", "note": "L’éditeur annonce le 30 novembre la fin des retards d’une partie des documents. Le flux ne précise pas les types de documents ou les pays."},
+  "cecurity": {"platformSlug": "cecurity", "sourceIds": ["welyb-status-20261202"], "checkedAt": "2026-12-02", "status": "partial", "note": "Welyb annonce le retour des traitements eFacture et la récupération des données en attente dans sa page du 30 novembre. Son annonce documente le service connecté."},
+  "docoon": {"platformSlug": "docoon", "sourceIds": ["divalto-erp-status-20261202", "divalto-rfe-guide-20261120"], "checkedAt": "2026-12-02", "status": "partial", "note": "Le guide Divalto décrit la reprise des échanges avec Docoon. Le bandeau d’état Divalto met à jour son planning ERP le 2 décembre. Les sources ne documentent pas de panne de la PA Docoon."},
+  "veryswing": {"platformSlug": "veryswing", "sourceIds": ["veryswing-watch-2026-09"], "checkedAt": "2026-12-02", "status": "partial", "note": "La page publique Veryswing affiche un historique glissant vide lors du relevé du 2 décembre. Les avis déjà documentés restent consultables."},
+  "axway": {"platformSlug": "axway", "sourceIds": ["axway-marketplace-vulnerability-20261130"], "checkedAt": "2026-12-02", "status": "partial", "note": "Axway a arrêté temporairement Marketplace pour corriger une vulnérabilité le 30 novembre. Cet avis vise Marketplace, sans effet documenté sur le service eInvoicing France."},
+  "sage": {"platformSlug": "sage", "sourceIds": ["sage-status-2026-09"], "checkedAt": "2026-12-02", "status": "partial", "note": "Le flux relu le 2 décembre publie des avis sur Sage 50 Accounts au Royaume-Uni, les services nord-américains et d’autres applications. Les avis précédents sur les flux français restent documentés à leurs dates propres."},
+};
 export const incidentCoverage = [
   ...initialIncidentCoverage,
   ...incidentFeeds.filter(feed => feed.platformSlugs.length && !initialIncidentCoverage.some(item => feed.platformSlugs.includes(item.platformSlug))).flatMap(feed => feed.platformSlugs.map(platformSlug => ({
@@ -1423,12 +1445,14 @@ export const incidentCoverage = [
   {"platformSlug": "atgp", "sourceIds": ["atgp-status-2026-09", "atgp-beefact-20261022", "atgp-final-20261101"], "checkedAt": "2026-11-01", "status": "partial", "note": "@GP annonce l’ensemble des services rétabli le 22 octobre à 19 h, après l’accès BEE-FACT annoncé le matin. Les traitements EDI sont restés actifs. L’éditeur attribue l’interruption à une mesure préventive et déclare ses systèmes et données épargnés."},
   {"platformSlug": "fulll", "sourceIds": ["fulll-incident-1097346-20261101", "fulll-incident-1089867-20261101"], "checkedAt": "2026-11-01", "status": "partial", "note": "Treize pages d’incidents du 16 septembre au 31 octobre ont été relues. Douze avis sont regroupés après exclusion d’un doublon Caisse. Les messages PA des 14 et 21 octobre sont séparés des autres composants et des reprises successives."},
   ...Object.values(november24Coverage),
+  ...Object.values(decemberCoverage),
 ].map(item => {
   const previous = novemberCoverage[item.platformSlug];
   const november16 = november16Coverage[item.platformSlug];
   const november18 = november18Coverage[item.platformSlug];
-  const update = november24Coverage[item.platformSlug] ?? november18 ?? november16 ?? previous;
-  return update ? { ...item, ...update, sourceIds: [...new Set([...item.sourceIds, ...(previous?.sourceIds ?? []), ...(november16?.sourceIds ?? []), ...(november18?.sourceIds ?? []), ...update.sourceIds])] } : item;
+  const november24 = november24Coverage[item.platformSlug];
+  const update = decemberCoverage[item.platformSlug] ?? november24 ?? november18 ?? november16 ?? previous;
+  return update ? { ...item, ...update, sourceIds: [...new Set([...item.sourceIds, ...(previous?.sourceIds ?? []), ...(november16?.sourceIds ?? []), ...(november18?.sourceIds ?? []), ...(november24?.sourceIds ?? []), ...update.sourceIds])] } : item;
 }).map((item, _index, items) => ({
   ...item,
   sourceIds: [...new Set(items.filter(candidate => candidate.platformSlug === item.platformSlug).flatMap(candidate => candidate.sourceIds))],
@@ -1442,12 +1466,13 @@ for (const item of incidentCoverage) {
 }
 export const incidentWatchLimit = "Ce journal réunit les avis des éditeurs, les notifications relayées et les revendications à confirmer. Chaque signalement précise son niveau de confirmation et le service concerné. Certains avis se recoupent. La couverture reste partielle ; l’évaluation de la disponibilité et de la sécurité exige aussi des mesures techniques et des audits.";
 export const securityReview = {
-  checkedAt: "2026-11-24",
+  checkedAt: "2026-12-02",
   status: "public_search_completed" as const,
   platformCount: incidentResearch.length,
-  note: "Recherche nominative des 159 PA courantes actualisée le 24 novembre, avec EY et l’historique LegalInvoice traités séparément. Les dix dossiers de sécurité sont relus. Le communiqué Maileva modifié le 19 précise la plainte et l’information des clients. Les accès Divalto restent documentés par leur avis du 18 ; les maintenances ultérieures sont séparées de l’investigation. Les bulletins de vulnérabilités SAP et Tradeshift restent hors du compteur des incidents.",
-  sourceIds: ["tradeshift-php-notice-20261022","tradeshift-php-review-20261118","axway-php-response-20261023","axonaut-claim-20260629","fiducial-security-20261001","aife-vosfactures-reprise-20261004","aife-vosfactures-20261002","factuali-notification-relayed-20261001","fuitesinfos-vosfactures-20261001","fakturownia-security-20260929","cert-fr-sap-20260908","cert-fr-sap-20261013","sap-patch-day-20261013","blg-security-20260810","frenchbreaches-welyb-20260915","welyb-cecurity-integration","frenchbreaches-zenfirst-20260917","zenfirst-integration-20260920","frenchbreaches-altagem-20260921","altagem-iopole-integration-20260923","frenchbreaches-faktus-20260919","faktus-financement-20260923","cert-fr-sap-20261110","tradeshift-java-notice-20261124"],
+  note: "La recherche du 2 décembre couvre les 159 PA et les cinq dossiers en attente. macompta.fr confirme une cyberattaque et la suspension préventive de son application. Sia Habitat publie un complément sur Maileva. Axway documente une correction préventive de Marketplace. Le suivi indique le périmètre publié par chaque acteur.",
+  sourceIds: ["tradeshift-php-notice-20261022","tradeshift-php-review-20261118","axway-php-response-20261023","axonaut-claim-20260629","fiducial-security-20261001","aife-vosfactures-reprise-20261004","aife-vosfactures-20261002","factuali-notification-relayed-20261001","fuitesinfos-vosfactures-20261001","fakturownia-security-20260929","cert-fr-sap-20260908","cert-fr-sap-20261013","sap-patch-day-20261013","blg-security-20260810","frenchbreaches-welyb-20260915","welyb-cecurity-integration","frenchbreaches-zenfirst-20260917","zenfirst-integration-20260920","frenchbreaches-altagem-20260921","altagem-iopole-integration-20260923","frenchbreaches-faktus-20260919","faktus-financement-20260923","cert-fr-sap-20261110","tradeshift-java-notice-20261124", "macompta-security-20261202", "sia-habitat-maileva-20261127", "axway-marketplace-vulnerability-20261130"],
   findings: [
+    {"platformSlug": "axway", "type": "vulnerability_advisory", "title": "Axway : Marketplace rétabli après un correctif de sécurité", "note": "Axway a mis hors ligne Marketplace le 30 novembre pour corriger une vulnérabilité. À 21 h 42 UTC, il annonce les régions États-Unis, Europe et Asie-Pacifique rétablies et déclare les données clients épargnées. L’avis vise Marketplace, sans impact établi sur l’offre française de facturation électronique.", "sourceIds": ["axway-marketplace-vulnerability-20261130"]},
     {"platformSlug":"tradeshift","type":"vulnerability_advisory","title":"Tradeshift : revue PHP clôturée, prestataires confirmés","note":"L’avis du 18 novembre clôt la revue préventive : dernière confirmation prestataire reçue le 10. Tradeshift déclare sa plateforme, Babelway et la PA non affectés ; les applications web auxiliaires ont été corrigées le 21 octobre. Son investigation n’identifie pas d’exploitation réussie ou d’accès aux données clients.","sourceIds":["tradeshift-php-notice-20261022","tradeshift-php-review-20261118"]},
     {"platformSlug": "axway", "type": "vulnerability_advisory", "title": "Axway : correctifs PHP déclarés dans le cloud", "note": "Le Trust Center annonce le 23 octobre des environnements cloud corrigés. Les clients utilisant PHP dans leurs installations sont invités à vérifier les mises à jour. Cet avis préventif reste distinct d’un signalement de compromission.", "sourceIds": ["axway-php-response-20261023"]},
     { platformSlug: "axonaut", type: "outside_period" as const, title: "Clients Axonaut : revendication publiée en juin", note: "FrenchBreaches rapporte le 29 juin une revendication de documents attribués à huit entreprises clientes d’Axonaut. L’authenticité, le point d’accès et une compromission de l’éditeur restent à confirmer. La publication est antérieure au 1er septembre et reste hors du journal de la période.", sourceIds: ["axonaut-claim-20260629"] },
@@ -1468,6 +1493,15 @@ export function incidentsForPlatform(slug: string) {
   };
 }
 export function incidentWatchCorpus() {
-  const sourceIds = new Set([...platformIncidents.flatMap(event => [...event.sourceIds, ...(event.relationship?.sourceIds ?? [])]), ...incidentCoverage.flatMap(item => [...item.sourceIds]), ...incidentFeeds.map(feed => feed.sourceId), ...securityReview.sourceIds]);
+  const sourceIds = new Set([
+    ...platformIncidents.flatMap(event => [
+      ...event.sourceIds,
+      ...(event.relationship?.sourceIds ?? []),
+      ...(event.unconfirmedReport?.sourceIds ?? []),
+    ]),
+    ...incidentCoverage.flatMap(item => [...item.sourceIds]),
+    ...incidentFeeds.map(feed => feed.sourceId),
+    ...securityReview.sourceIds,
+  ]);
   return { schemaVersion: "2.2", since: INCIDENT_WATCH_SINCE, checkedAt: INCIDENT_WATCH_CHECKED_AT, limit: incidentWatchLimit, securityReview, research: incidentResearch, collection: { intervalMinutes: 1440, publication: "reviewed", feeds: incidentFeeds }, coverage: platforms.map(platform => incidentsForPlatform(platform.slug).coverage), incidents: platformIncidents, sources: sources.filter(source => sourceIds.has(source.id)) };
 }

@@ -47,7 +47,7 @@ test("Tiime : le seuil contractuel borne la recommandation gratuite à 1 000 fac
 
 test("Maileva : modification du communiqué et populations distinctes ; la maintenance Divalto ne clôt pas l’investigation", () => {
   const maileva = platformIncidents.find(p => p.id === "maileva-security-confirmation-20261115")!;
-  assert.equal(maileva.updatedAt, "2026-11-19T20:01:24Z");
+  assert.match(maileva.limitations, /19 à 20 h 01 min 24 s UTC/);
   assert.equal(maileva.scope, "ecosystem_service");
   assert.deepEqual(maileva.platformSlugs, []);
   assert.ok(maileva.sourceIds.includes("laposte-maileva-20261115"));

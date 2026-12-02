@@ -1,0 +1,2029 @@
+{
+  "checkedAt": "2026-12-02",
+  "profileWindow": {
+    "since": "2026-11-24",
+    "until": "2026-12-02"
+  },
+  "baselineRevision": "d765e6cc6bb2c2c461bb4e4ab07870c9e23364a4",
+  "directory": {
+    "approved": 159,
+    "pending": 5,
+    "visiblePageUpdate": "2026-11-23",
+    "filesByteIdenticalToPreviousSnapshot": true,
+    "reads": [
+      {
+        "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+        "status": 200,
+        "bytes": 51233,
+        "sha256": "ee800a3c3c3708dca3b9ea76c59c90f4c217ca3a88437a9aa2ed206bbad3cfbf",
+        "checkedAt": "2026-12-02T21:05:31.156280+00:00",
+        "lastModified": "Tue, 01 Dec 2026 07:35:51 GMT"
+      },
+      {
+        "url": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_rapport_audit.xlsx",
+        "status": 200,
+        "bytes": 29366,
+        "sha256": "2d81b61301f117295b125a3c81cf9b626526108ed796d14bff40a35e2a6c5356",
+        "checkedAt": "2026-12-02T21:05:31.082106+00:00",
+        "lastModified": null
+      },
+      {
+        "url": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_test_interop.ods",
+        "status": 200,
+        "bytes": 20435,
+        "sha256": "0df7fb47a64d9db34e08f8c72e17462c2f940749a8b5c9f8bd1448036b623062",
+        "checkedAt": "2026-12-02T21:05:31.092313+00:00",
+        "lastModified": null
+      }
+    ]
+  },
+  "research": {
+    "engine": "web",
+    "namedQueries": 164,
+    "batches": [
+      {
+        "queryOffset": 0,
+        "queries": [
+          {
+            "slug": "cegid",
+            "name": "CEGID",
+            "query": "\"Cegid\" (\"Loop\" OR \"Business\" OR \"facturation électronique\") (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "sage",
+            "name": "SAGE",
+            "query": "\"Sage\" (\"Sage 50\" OR \"Ciel Données Mobiles\") (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "pennylane",
+            "name": "PENNYLANE",
+            "query": "\"Pennylane\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "tiime",
+            "name": "TIIME PDP",
+            "query": "\"Tiime\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 14
+      },
+      {
+        "queryOffset": 4,
+        "queries": [
+          {
+            "slug": "abby",
+            "name": "ABBY",
+            "query": "\"Abby\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "myunisoft",
+            "name": "MY UNISOFT",
+            "query": "\"MyUnisoft\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "septeo",
+            "name": "SEPTEO",
+            "query": "\"Septeo Ingeneo\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "qonto",
+            "name": "QONTO",
+            "query": "\"Qonto\" (facturation OR \"invoice\") (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 16
+      },
+      {
+        "queryOffset": 8,
+        "queries": [
+          {
+            "slug": "sellsy",
+            "name": "TeamSystem Sellsy",
+            "query": "\"Sellsy\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "indy",
+            "name": "INDY",
+            "query": "\"Indy\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "superpdp",
+            "name": "SUPER PDP",
+            "query": "\"SuperPDP\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "sap",
+            "name": "SAP",
+            "query": "\"SAP\" (\"Document and Reporting Compliance\" OR CERT-FR) (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 22
+      },
+      {
+        "queryOffset": 12,
+        "queries": [
+          {
+            "slug": "generix",
+            "name": "GENERIX Group",
+            "query": "\"Generix\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "esker",
+            "name": "ESKER",
+            "query": "\"Esker\" (\"facturation électronique\" OR \"AR24\") (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "cegedim",
+            "name": "CEGEDIM",
+            "query": "\"Cegedim SY business\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "axonaut",
+            "name": "AXONAUT",
+            "query": "\"Axonaut\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 18
+      },
+      {
+        "queryOffset": 16,
+        "queries": [
+          {
+            "slug": "shine",
+            "name": "Shine Solutions ApS",
+            "query": "\"Shine Facture\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "macompta",
+            "name": "MACOMPTA.FR",
+            "query": "\"macompta.fr\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "odoo",
+            "name": "ODOO",
+            "query": "\"Odoo\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "jefacture",
+            "name": "jefacture.com",
+            "query": "\"jefacture.com\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 12
+      },
+      {
+        "queryOffset": 20,
+        "queries": [
+          {
+            "slug": "fulll",
+            "name": "FULLL",
+            "query": "\"fulll\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "kolecto",
+            "name": "KOLECTO PA",
+            "query": "\"Kolecto\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "yooz",
+            "name": "YOOZ PDP",
+            "query": "\"Yooz\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "doxallia",
+            "name": "DOXALLIA",
+            "query": "\"Doxallia Invox-IA\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 14
+      },
+      {
+        "queryOffset": 24,
+        "queries": [
+          {
+            "slug": "seres",
+            "name": "SERES",
+            "query": "\"Seres e-Facture PA\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "b2brouter",
+            "name": "B2BRouter",
+            "query": "\"B2BRouter\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "dext",
+            "name": "DEXT",
+            "query": "\"Dext\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "dougs",
+            "name": "Dougs Facturation gratuite",
+            "query": "\"Dougs\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 17
+      },
+      {
+        "queryOffset": 28,
+        "queries": [
+          {
+            "slug": "billit",
+            "name": "BILLIT",
+            "query": "\"Billit\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "ipaidthat",
+            "name": "iPaidThat",
+            "query": "\"iPaidThat\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "agicap",
+            "name": "AGICAP",
+            "query": "\"Agicap\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "spendesk",
+            "name": "SPENDESK",
+            "query": "\"Spendesk\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 14
+      },
+      {
+        "queryOffset": 32,
+        "queries": [
+          {
+            "slug": "lucca",
+            "name": "LUCCA",
+            "query": "\"Lucca Factures\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "n2f",
+            "name": "N2F PDP",
+            "query": "\"N2F\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "flowie",
+            "name": "FLOWIE",
+            "query": "\"Flowie\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "axelor",
+            "name": "AXELOR",
+            "query": "\"Axelor\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 10
+      },
+      {
+        "queryOffset": 36,
+        "queries": [
+          {
+            "slug": "a-cube",
+            "name": "A-CUBE",
+            "query": "\"A-Cube\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "invopop",
+            "name": "INVOPOP",
+            "query": "\"Invopop\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "storecove",
+            "name": "STORECOVE",
+            "query": "\"Storecove\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "pagero",
+            "name": "PAGERO",
+            "query": "\"ONESOURCE Pagero\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 17
+      },
+      {
+        "queryOffset": 40,
+        "queries": [
+          {
+            "slug": "basware",
+            "name": "BASWARE",
+            "query": "\"Basware\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "avalara",
+            "name": "AVALARA",
+            "query": "\"Avalara\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "comarch",
+            "name": "COMARCH SA",
+            "query": "\"Comarch\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "edicom",
+            "name": "EDICOM France",
+            "query": "\"EDICOM\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 18
+      },
+      {
+        "queryOffset": 44,
+        "queries": [
+          {
+            "slug": "opentext",
+            "name": "OPENTEXT",
+            "query": "\"OpenText\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "docuware",
+            "name": "DOCUWARE",
+            "query": "\"DocuWare\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "tessi",
+            "name": "TESSI Technologies",
+            "query": "\"Digital Invoice by Tessi\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "esalink",
+            "name": "ESALINK",
+            "query": "\"EsaLink Hubtimize\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 16
+      },
+      {
+        "queryOffset": 48,
+        "queries": [
+          {
+            "slug": "itesoft",
+            "name": "ITESOFT",
+            "query": "\"ITESOFT\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "chaintrust",
+            "name": "CHAINTRUST BY VISMA",
+            "query": "\"Chaintrust\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "agena3000",
+            "name": "AGENA 3000",
+            "query": "\"AGENA3000\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "arteva",
+            "name": "ARTEVA",
+            "query": "\"Artéva Orchestrade\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 12
+      },
+      {
+        "queryOffset": 52,
+        "queries": [
+          {
+            "slug": "axway",
+            "name": "AXWAY SOFTWARE",
+            "query": "\"Axway eInvoicing\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "azopio",
+            "name": "AZOPIO",
+            "query": "\"Azopio\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "b4value",
+            "name": "B4VALUE.NET",
+            "query": "\"b4value.net\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "cecurity",
+            "name": "CECURITY",
+            "query": "\"Cecurity\" (\"eFacture\" OR \"facturation électronique\") (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 13
+      },
+      {
+        "queryOffset": 56,
+        "queries": [
+          {
+            "slug": "cleartax",
+            "name": "CLEARTAX",
+            "query": "\"ClearTax\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "digital-technologies",
+            "name": "DIGITAL TECHNOLOGIES",
+            "query": "\"Digital Technologies\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "docoon",
+            "name": "DOCOON",
+            "query": "\"Docoon\" (\"Divalto\" OR facturation) (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "edics",
+            "name": "EDICS France",
+            "query": "\"EDiCSpro\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 15
+      },
+      {
+        "queryOffset": 60,
+        "queries": [
+          {
+            "slug": "edt",
+            "name": "EDT",
+            "query": "\"EDT EIMA\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "eezi",
+            "name": "Eezi-powered by VAT IT",
+            "query": "\"eezi\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "effinum",
+            "name": "Effinum by SPEE",
+            "query": "\"Effinum\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "euro-information",
+            "name": "EURO INFORMATION",
+            "query": "\"HBS e-factures\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 10
+      },
+      {
+        "queryOffset": 64,
+        "queries": [
+          {
+            "slug": "fiducial-cloud",
+            "name": "FIDUCIAL CLOUD",
+            "query": "\"FIDUCIAL Cloud Facilia\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "fonoa",
+            "name": "Fonoa Technologies Limited",
+            "query": "\"Fonoa\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "gep",
+            "name": "GEP",
+            "query": "\"GEP E-Invoice Automation\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "groupe-sigma",
+            "name": "GROUPE SIGMA",
+            "query": "\"Sigma Lixa\" \"facturation électronique\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 9
+      },
+      {
+        "queryOffset": 68,
+        "queries": [
+          {
+            "slug": "gurusoft",
+            "name": "GURUSOFT",
+            "query": "\"GuruSoft eDoc\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "icd",
+            "name": "ICD International",
+            "query": "\"DEMATRUST Light\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "iedi",
+            "name": "iEDI ApS",
+            "query": "\"iEDI\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "indicom",
+            "name": "INDICOM",
+            "query": "\"Indicom\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 11
+      },
+      {
+        "queryOffset": 72,
+        "queries": [
+          {
+            "slug": "infologic",
+            "name": "INFOLOGIC",
+            "query": "\"PA Copilote\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "intesa",
+            "name": "In.Te.S.A. spa",
+            "query": "\"Intesa\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "iopole",
+            "name": "IOPOLE",
+            "query": "\"Iopole\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "logilec",
+            "name": "LOGILEC",
+            "query": "\"LOGILEC\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 17
+      },
+      {
+        "queryOffset": 76,
+        "queries": [
+          {
+            "slug": "marosa",
+            "name": "MAROSA",
+            "query": "\"Marosa VATify\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "medius",
+            "name": "MEDIUS",
+            "query": "\"Medius\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "ntt-data",
+            "name": "NTT DATA Business Solutions",
+            "query": "\"JOUBINI by NTT DATA\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "open-bee",
+            "name": "OPEN BEE",
+            "query": "\"Open Bee\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 19
+      },
+      {
+        "queryOffset": 80,
+        "queries": [
+          {
+            "slug": "paragon",
+            "name": "PARAGON",
+            "query": "\"Invoice Paragon Platform\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "pitney-bowes",
+            "name": "PITNEY BOWES",
+            "query": "\"Pitney Bowes Invoice Services\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "qweeby",
+            "name": "QWEEBY",
+            "query": "\"Qweeby\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "seeburger",
+            "name": "SEEBURGER",
+            "query": "\"SEEBURGER E-Invoicing Hub\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 9
+      },
+      {
+        "queryOffset": 84,
+        "queries": [
+          {
+            "slug": "seqino",
+            "name": "SEQINO",
+            "query": "\"SEQINO\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "serensia",
+            "name": "SERENSIA by Quadient",
+            "query": "\"Serensia\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "sovos",
+            "name": "SOVOS",
+            "query": "\"Sovos\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "sps-commerce",
+            "name": "SPS COMMERCE",
+            "query": "\"SPS Commerce\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 14
+      },
+      {
+        "queryOffset": 88,
+        "queries": [
+          {
+            "slug": "symtrax",
+            "name": "SYMTRAX",
+            "query": "\"Symtrax Compleo\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "taxera",
+            "name": "TAXERA",
+            "query": "\"Taxera\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "tenor",
+            "name": "TENOR",
+            "query": "\"Tenor eDemat\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "tesisquare",
+            "name": "TESISQUARE SPA",
+            "query": "\"TESISQUARE\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 13
+      },
+      {
+        "queryOffset": 92,
+        "queries": [
+          {
+            "slug": "tradeshift",
+            "name": "TRADESHIFT BABELWAY",
+            "query": "\"Tradeshift Babelway\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "transalis",
+            "name": "TRANSALIS LIMITED",
+            "query": "\"Transalis\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "tungsten",
+            "name": "TUNGSTEN AUTOMATION FRANCE",
+            "query": "\"Tungsten\" (\"e-Invoice Connect\" OR \"e-invoicing\") (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "tx2",
+            "name": "TX2 Concept",
+            "query": "\"TX2 Concept\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 15
+      },
+      {
+        "queryOffset": 96,
+        "queries": [
+          {
+            "slug": "voxel",
+            "name": "VOXEL, an Amadeus company",
+            "query": "\"Voxel Bavel\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "accenture",
+            "name": "ACCENTURE",
+            "query": "\"Accenture eComply & Verify\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "ademico",
+            "name": "ADEMICO SOFTWARE",
+            "query": "\"Ademico Software\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "ags-records",
+            "name": "AGS RECORDS MANAGEMENT",
+            "query": "\"WiDOFACT by AGS\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 12
+      },
+      {
+        "queryOffset": 100,
+        "queries": [
+          {
+            "slug": "arratech",
+            "name": "Arratech",
+            "query": "\"Arratech Connect\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "aruba",
+            "name": "Aruba S.p.A.",
+            "query": "\"Aruba OneSuite\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "atgp",
+            "name": "@GP",
+            "query": "\"BEE.FACT\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "bc-solutions",
+            "name": "BC SOLUTIONS",
+            "query": "\"eas'Invoice\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 11
+      },
+      {
+        "queryOffset": 104,
+        "queries": [
+          {
+            "slug": "cbs",
+            "name": "CBS Corporate Business Solutions",
+            "query": "\"cbs e-world.cloud\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "cegi-alfa",
+            "name": "CEGI ALFA",
+            "query": "\"Cegi Alfa\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "cyclope",
+            "name": "CYCLOPE",
+            "query": "\"Cyclope\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "darva",
+            "name": "DARVA",
+            "query": "\"Ofeli by DARVA\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 12
+      },
+      {
+        "queryOffset": 108,
+        "queries": [
+          {
+            "slug": "digipharmacie",
+            "name": "DIGIPHARMACIE",
+            "query": "\"DigiPA\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "docnova",
+            "name": "Docnova, MELASOFT GmbH",
+            "query": "\"Docnova\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "freedz",
+            "name": "DOCOON IMMO / FREEDZ",
+            "query": "\"Freedz\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "dokapi",
+            "name": "DOKAPI",
+            "query": "\"Dokapi\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 9
+      },
+      {
+        "queryOffset": 112,
+        "queries": [
+          {
+            "slug": "ecosio-intercom",
+            "name": "ecosio InterCom, a Vertex Company",
+            "query": "\"ecosio InterCom\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "edicom-group",
+            "name": "EDICOM Group",
+            "query": "\"EDICOM Group\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "edieyes",
+            "name": "EdiEyes Vision Care",
+            "query": "\"EdiEyes Vision Care\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "enerj",
+            "name": "ENERJ",
+            "query": "\"ENERJ\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 13
+      },
+      {
+        "queryOffset": 116,
+        "queries": [
+          {
+            "slug": "entropics",
+            "name": "ENTROPICS",
+            "query": "\"Entropics ZenPA\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "esi",
+            "name": "ESI",
+            "query": "\"ESI\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "facnote",
+            "name": "FACNOTE PDP",
+            "query": "\"Facnote PDP\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "gestav",
+            "name": "GESTAV",
+            "query": "\"Gestav\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 17
+      },
+      {
+        "queryOffset": 120,
+        "queries": [
+          {
+            "slug": "iaf",
+            "name": "IAF",
+            "query": "\"IAF\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "iga-assurance",
+            "name": "IGA ASSURANCE",
+            "query": "\"IGA Assurance\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "klekoon",
+            "name": "KLEKOON",
+            "query": "\"Klekoon\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "kolecto-pdp",
+            "name": "KOLECTO PDP",
+            "query": "\"Kolecto PDP\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 22
+      },
+      {
+        "queryOffset": 124,
+        "queries": [
+          {
+            "slug": "village-connecte",
+            "name": "LE VILLAGE CONNECTE",
+            "query": "\"Le Village Connecté\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "lundi-matin",
+            "name": "LUNDI MATIN",
+            "query": "\"Lundi Matin\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "my-fiteco",
+            "name": "MY FITECO",
+            "query": "\"MyFiteco\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "mykinexo",
+            "name": "MyKinexo PDP",
+            "query": "\"MyKinexo PDP\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 19
+      },
+      {
+        "queryOffset": 128,
+        "queries": [
+          {
+            "slug": "mysupply",
+            "name": "Inexchange ApS",
+            "query": "(\"Inexchange\" OR \"mySupply\") \"facturation électronique\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "neotimo",
+            "name": "NEOTIMO",
+            "query": "\"Neotimo\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "officein",
+            "name": "OfficeIn",
+            "query": "\"OfficeIn\" \"facturation\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "one-up",
+            "name": "ONE UP",
+            "query": "\"OneUp\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 11
+      },
+      {
+        "queryOffset": 132,
+        "queries": [
+          {
+            "slug": "payflows",
+            "name": "PAYFLOWS",
+            "query": "\"Payflows Athena\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "scribee",
+            "name": "SCRIBEE",
+            "query": "\"Scribee\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "sni",
+            "name": "SNI",
+            "query": "\"SNI\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "solo",
+            "name": "SOLO",
+            "query": "\"Solo\" (\"plateforme agréée\" OR \"facturation électronique\") (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 18
+      },
+      {
+        "queryOffset": 136,
+        "queries": [
+          {
+            "slug": "srci",
+            "name": "SRCI",
+            "query": "\"SRCI iXFacture\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "treso2",
+            "name": "TRESO2",
+            "query": "\"Treso2\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "ventya",
+            "name": "VENTYA",
+            "query": "\"Ventya\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "veryswing",
+            "name": "VERYSWING",
+            "query": "\"Veryswing\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 13
+      },
+      {
+        "queryOffset": 140,
+        "queries": [
+          {
+            "slug": "vosfactures",
+            "name": "VosFactures",
+            "query": "\"VosFactures\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "weproc",
+            "name": "WEPROC",
+            "query": "\"WeInvoice by WeProc\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "wisetech",
+            "name": "WISETECH",
+            "query": "\"WiseTech Global\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "xelya",
+            "name": "XELYA",
+            "query": "\"Xelya\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 15
+      },
+      {
+        "queryOffset": 144,
+        "queries": [
+          {
+            "slug": "ytems",
+            "name": "YTEMS",
+            "query": "\"Ytems\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "blg",
+            "name": "BLG",
+            "query": "\"blgCloud\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "fiskaltrust",
+            "name": "FISKALTRUST",
+            "query": "\"fiskaltrust\" (\"facture électronique\" OR France) (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "befresh",
+            "name": "BE FRESH S.à r.l.",
+            "query": "\"BeInvoice by BeFresh\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 9
+      },
+      {
+        "queryOffset": 148,
+        "queries": [
+          {
+            "slug": "factureapp",
+            "name": "FACTUREAPP",
+            "query": "\"FacturesApp\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "insiders-technologies",
+            "name": "Insiders Technologies GmbH",
+            "query": "\"Insiders Technologies\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "kalanda",
+            "name": "KALANDA",
+            "query": "\"Kalanda\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "my-eddy",
+            "name": "MY-EDDY",
+            "query": "\"MY-EDDY\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 15
+      },
+      {
+        "queryOffset": 152,
+        "queries": [
+          {
+            "slug": "ratioo",
+            "name": "RATIOO",
+            "query": "\"Ratioo\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "swile",
+            "name": "SWILE",
+            "query": "\"Swile\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "basikon",
+            "name": "Basikon",
+            "query": "\"Basikon\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "konica-minolta",
+            "name": "Konica Minolta Business Solutions France",
+            "query": "\"Konica Minolta\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 14
+      },
+      {
+        "queryOffset": 156,
+        "queries": [
+          {
+            "slug": "ponsot-conseil-gestion",
+            "name": "PONSOT CONSEIL GESTION",
+            "query": "\"Ponsot Conseil Gestion\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "zefyr",
+            "name": "ZEFYR",
+            "query": "\"Zefyr\" (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": "ey",
+            "name": "EY Expertises & Transactions",
+            "query": "\"EY Expertises & Transactions\" (\"plateforme agréée\" OR \"facturation électronique\") (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": null,
+            "name": "CENSE",
+            "query": "\"CENSE\" (\"facturation électronique\" OR \"plateforme agréée\") (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 10
+      },
+      {
+        "queryOffset": 160,
+        "queries": [
+          {
+            "slug": null,
+            "name": "EAGLESSOFT",
+            "query": "\"EAGLESSOFT\" (\"facturation électronique\" OR \"plateforme agréée\") (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": null,
+            "name": "Sage Holding France",
+            "query": "\"Sage Holding France\" (\"facturation électronique\" OR \"plateforme agréée\") (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": null,
+            "name": "Taxilla Europe BV",
+            "query": "\"Taxilla Europe BV\" (\"facturation électronique\" OR \"plateforme agréée\") (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          },
+          {
+            "slug": null,
+            "name": "YUMAN",
+            "query": "\"YUMAN\" (\"facturation électronique\" OR \"plateforme agréée\") (incident OR panne OR breach OR cyberattaque OR \"facturation électronique\" OR \"e-invoicing\" OR changelog OR tarifs) after:2026-11-23"
+          }
+        ],
+        "returnedPublicResults": 10
+      }
+    ],
+    "note": "Chaque lot réunit quatre requêtes distinctes. Les résultats du moteur servent à repérer des sources, puis les données publiées sont vérifiées auprès de leurs auteurs."
+  },
+  "collection": {
+    "checkedAt": "2026-12-02T21:08:34.018Z",
+    "ciRunWithError": 46798393262,
+    "beforeFix": {
+      "collected": 31,
+      "failedSource": "veryswing",
+      "error": "Historique Cachet invalide"
+    },
+    "afterFix": {
+      "collected": 32,
+      "failed": 0,
+      "responses": [
+        {
+          "url": "https://status.sage.com/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "bc18f1fc583752ea4f749c2a25cfa85606a8ddb5600e1cf75bc2520f80a16b2d",
+          "sourceId": "sage",
+          "candidateCount": 11
+        },
+        {
+          "url": "https://status.pennylane.com/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "5895fa40f4d5da1c0a25546ea63556dd4cef7907a63205168e0b51726803d12d",
+          "sourceId": "pennylane",
+          "candidateCount": 6
+        },
+        {
+          "url": "https://www.trustesker.com/?env=G",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "dcee328b35911411f4076127c3a4f5174373cda2fd37109fed10ebc18f5b7804",
+          "sourceId": "esker",
+          "candidateCount": 15
+        },
+        {
+          "url": "https://status.avalara.com/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "66ebcf7a7e01fb312f90d4bbc43e85cef70622e093d69606eb4ada5567d69fc3",
+          "sourceId": "avalara",
+          "candidateCount": 4
+        },
+        {
+          "url": "https://status.axway.com/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "e880ae7b9486f1b30291461949737f51dd8a575e98e6ab2a5acb25e8262ef5ac",
+          "sourceId": "axway",
+          "candidateCount": 3
+        },
+        {
+          "url": "https://status.blgcloud.com/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "bc34b9832938c7e7c6557180addfd7ff08c4fac800277d58540f9e47022b2604",
+          "sourceId": "blg",
+          "candidateCount": 0
+        },
+        {
+          "url": "https://docooninvoice.statuspage.io/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "fa80a20de28faa99e3fd874efbe61754a1ef61a356b71113679f9ce1cdb334fc",
+          "sourceId": "docoon",
+          "candidateCount": 1
+        },
+        {
+          "url": "https://dokapi.statuspage.io/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "8b5249f9e01bc28d483345778fe62ea88b963b1102473c1f73ecf7fc53c09164",
+          "sourceId": "dokapi",
+          "candidateCount": 1
+        },
+        {
+          "url": "https://www.ecosio-status.com/feed.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "d2c7443fe127ef0f30f0c468f130fe6e3a262b86865c5f38d2dc09f7dcb712bb",
+          "sourceId": "ecosio-intercom",
+          "candidateCount": 2
+        },
+        {
+          "url": "https://status.fiskaltrust.eu/feed",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "4ce4eed53dddf86745dd19e2f63acfac190da197acfb1eaa69a65554d6f9eb8c",
+          "sourceId": "fiskaltrust",
+          "candidateCount": 0
+        },
+        {
+          "url": "https://flowie.betteruptime.com/feed",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "dadeacf3710d73e30dd81ca0b5292389d46e98581002f4b199a989ac3e901cbc",
+          "sourceId": "flowie",
+          "candidateCount": 0
+        },
+        {
+          "url": "https://status.invopop.com/feed.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "f86594ebbe371eb694878d997fb6656683110b0bdafefec3a43083b72ea3b7d8",
+          "sourceId": "invopop",
+          "candidateCount": 2
+        },
+        {
+          "url": "https://status.lucca.fr/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "5022d57093975aa96dc171e9f12fd7924b35ce5db28184329b50b48b2b36005c",
+          "sourceId": "lucca",
+          "candidateCount": 5
+        },
+        {
+          "url": "https://status.n2f.com/fr/feed",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "e4b45ec2f93f9a790b136d559381a2af261f2bf06cba1859533b00b846e8772e",
+          "sourceId": "n2f",
+          "candidateCount": 0
+        },
+        {
+          "url": "https://status.pitneybowes.com/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "78dfdf336cf26cc58dbba56eb8f0261257b5f08dd10feb5a30ca44a2e9954daa",
+          "sourceId": "pitney-bowes",
+          "candidateCount": 13
+        },
+        {
+          "url": "https://status.spendesk.com/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "e5006865b322461e2d6f5e87e2c778118d5ab89a40852b7058b0fa57e3a8de6e",
+          "sourceId": "spendesk",
+          "candidateCount": 15
+        },
+        {
+          "url": "https://storecove.statuspage.io/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "73f2bce509caf703ef7a5c75a040005a390b41e2c6e2283a78db3e5559ab3e21",
+          "sourceId": "storecove",
+          "candidateCount": 1
+        },
+        {
+          "url": "https://status.superpdp.tech/rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "aa2c201340b144608209aec9e513be0c1b905adf47935bae39b06d5243f3ef3b",
+          "sourceId": "superpdp",
+          "candidateCount": 0
+        },
+        {
+          "url": "https://status.weinvoice.fr/feed",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "2dd418762da66eb165f173cd8ad8c35d33f33685f574df05726a981a333f1e86",
+          "sourceId": "weproc",
+          "candidateCount": 12
+        },
+        {
+          "url": "https://status.veryswing.com/",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "583d2aeb73294a9d04f7bf5ed2b4f68dae1b6639e9d8dece09bcebd5fe15f726",
+          "sourceId": "veryswing",
+          "candidateCount": 0
+        },
+        {
+          "url": "https://eezi.instatus.com/af-na/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "e8b46b18f2868711a3b4371173296f936f17d00cc3e1076236104dd422695760",
+          "sourceId": "eezi",
+          "candidateCount": 2
+        },
+        {
+          "url": "https://status.tungstencloud.com/europe/feed.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "52ca5151e56b0e61e535af24fe9075096016306896ebd3b12d6f6bef3bb1eefa",
+          "sourceId": "tungsten",
+          "candidateCount": 14
+        },
+        {
+          "url": "https://meteo.myunisoft.fr/api/incidents.json",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "e3a28395f43111ef1a835f4a791dc0a7d13f2e7ddc00b388a09cb14108eed945",
+          "sourceId": "myunisoft",
+          "candidateCount": 9
+        },
+        {
+          "url": "https://status.tiime.fr/api/getEventFeed/KoA7Nf881q",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "cacc8ec20f33f5a1641c6d87308e7ab3cc6568bdb4de88f5ca0638a509ae1ec8",
+          "sourceId": "tiime",
+          "candidateCount": 0
+        },
+        {
+          "url": "https://status.ademico-software.com/api/getEventFeed/kME5WtnQZ0",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "eeb58b99dc76fa495c4ac035f2de3a72e60c875fca2ee421086b65f722c9761b",
+          "sourceId": "ademico",
+          "candidateCount": 0
+        },
+        {
+          "url": "https://cert.cyber.gouv.fr/feed/",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "4fd835ce71069c0c1b826af80dc82c08507f9667835781f38e74a581ffd8a267",
+          "sourceId": "cert-fr",
+          "candidateCount": 40
+        },
+        {
+          "url": "https://status.spscommerce.com/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "602151b834a0d276fc0a1d9c6bf94701771f5813e8d9322f280465746606a4c5",
+          "sourceId": "sps-commerce",
+          "candidateCount": 3
+        },
+        {
+          "url": "https://status.swile.co/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "67e27a9f743298c90997591085b9f029dd1706ad735968d9628018790c70d563",
+          "sourceId": "swile",
+          "candidateCount": 0
+        },
+        {
+          "url": "https://abby-france.instatus.com/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "eec3cb50afe5d2f540059e297a9078001e7c7a778e8ac2384eca4f5f2ab07941",
+          "sourceId": "abby",
+          "candidateCount": 0
+        },
+        {
+          "url": "https://status.fulll.io/en/feed.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "620c73c11fb82ecf4c0d322a3e3fe3641c32cfdb621b85167e5e745f9a8cd275",
+          "sourceId": "fulll",
+          "candidateCount": 21
+        },
+        {
+          "url": "https://a3edi1-status.agena3000.com/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "c535c15bd3d9abd224d7fbb9efd63d44bb46c9e04434e525c79484104d66d271",
+          "sourceId": "agena3000-edi1",
+          "candidateCount": 4
+        },
+        {
+          "url": "https://a3edi2-status.agena3000.com/history.rss",
+          "status": "collected",
+          "checkedAt": "2026-12-02T21:08:34.018Z",
+          "sha256": "2b0e7b660ce2a08ea7a98e9face85acd6383f088cd50bc2137827b6643bc810d",
+          "sourceId": "agena3000-edi2",
+          "candidateCount": 1
+        }
+      ]
+    }
+  },
+  "readings": [
+    {
+      "url": "https://www.actusnews.com/en/macomptafr/pr/2026/12/02/macompta_fr-informe-le-marche-d_une-cyberattaque-ayant-entraine-une-interruption-temporaire-de-ses-services",
+      "checkedAt": "2026-12-02T21:10:36.255975+00:00",
+      "status": 200,
+      "bytes": 66362,
+      "sha256": "e154fc21e93c0e9c364bb1ed42c1d3274fbf1e46aee2ecf2bc061e3778d2872c",
+      "lastModified": null
+    },
+    {
+      "url": "https://www.actusnews.com/news/101627-cp-cyberattaque_vf.pdf",
+      "checkedAt": "2026-12-02T21:10:36.257012+00:00",
+      "status": 200,
+      "bytes": 98392,
+      "sha256": "d7e68e2bf1f5074f84f9d68e5da6f3a0bfbc1b0286cb2c4f1432097f60103f3c",
+      "lastModified": null
+    },
+    {
+      "url": "https://www.macompta.fr/",
+      "checkedAt": "2026-12-02T21:10:36.257268+00:00",
+      "status": 200,
+      "bytes": 173505,
+      "sha256": "8c31f20be7a65a341bb2a42ee54c3dc0882b530a020e364ccfffe96e5035bf7e",
+      "lastModified": "Wed, 02 Dec 2026 19:34:08 GMT"
+    },
+    {
+      "url": "https://www.macompta.fr/plateforme-agreee/",
+      "checkedAt": "2026-12-02T21:10:36.257371+00:00",
+      "status": 200,
+      "bytes": 171248,
+      "sha256": "ac999dd3edef4c3911d79d02af3695d6da6be7f535eea53d4aa55535deab8544",
+      "lastModified": "Wed, 02 Dec 2026 19:34:12 GMT"
+    },
+    {
+      "url": "https://www.sia-habitat.com/actualites/on-accompagne/protection-des-donnees-personnelles-information-relative-a-un-incident-de-securite-chez-notre-prestataire-maileva/",
+      "checkedAt": "2026-12-02T21:10:36.257460+00:00",
+      "status": 200,
+      "bytes": 100193,
+      "sha256": "872ab0f72826e92d3fde3cc94b23a55b0cdb5c24217d8a4354a4711fd476fc37",
+      "lastModified": null
+    },
+    {
+      "url": "https://www.lapostegroupe.com/fr/actualite/cyberattaque-de-maileva-ce-quil-faut-savoir",
+      "checkedAt": "2026-12-02T21:10:36.463919+00:00",
+      "status": 200,
+      "bytes": 161724,
+      "sha256": "7a33f630093fd7721005ac2a426e5d49c2fa9e3c16fb54fade4885fecbe40987",
+      "lastModified": null
+    },
+    {
+      "url": "https://status.divaltocloud.com/ERP",
+      "checkedAt": "2026-12-02T21:10:36.523948+00:00",
+      "status": 200,
+      "bytes": 24881,
+      "sha256": "2371ec08f4921200a6b982ae68534529ebb67a31b5ad1a3e71e8da3bcf6f9252",
+      "lastModified": null
+    },
+    {
+      "url": "https://status.divaltocloud.com/CRM",
+      "checkedAt": "2026-12-02T21:10:36.551765+00:00",
+      "status": 200,
+      "bytes": 24881,
+      "sha256": "ccc58e53003d72b61e9e623cf0507065714785a15316c5df2317f0a759b5124d",
+      "lastModified": null
+    },
+    {
+      "url": "https://divalto.atlassian.net/wiki/spaces/VP/pages/13537148943/Reprise%2Bapr%2Bs%2Bune%2Bcoupure%2Bdes%2Bservices%2BRFE",
+      "checkedAt": "2026-12-02T21:10:36.561681+00:00",
+      "status": 200,
+      "bytes": 1897270,
+      "sha256": "e3542c04688919c750606d30e97ab9835b78c40011e37fd215e864cbcd52e8a6",
+      "lastModified": null
+    },
+    {
+      "url": "https://back.flowie.ink/exchange/docs-public/changelog.html",
+      "checkedAt": "2026-12-02T21:10:36.702589+00:00",
+      "status": 200,
+      "bytes": 381516,
+      "sha256": "f1219442a44505f6636cc9de40876ccbe78e22d8ebcd0775045ebe601d2d8b13",
+      "lastModified": "Wed, 02 Dec 2026 13:38:03 GMT"
+    },
+    {
+      "url": "https://docs.sellsy.com/api/v2/changelog.html",
+      "checkedAt": "2026-12-02T21:10:36.731343+00:00",
+      "status": 200,
+      "bytes": 97200,
+      "sha256": "b9b4f1c1e7fd01e406e134505a3df41aedc4f7f62112c59401219f32026f2eb9",
+      "lastModified": "Wed, 02 Dec 2026 18:56:51 GMT"
+    },
+    {
+      "url": "https://release.iopole.com/",
+      "checkedAt": "2026-12-02T21:10:36.745054+00:00",
+      "status": 200,
+      "bytes": 2290,
+      "sha256": "1f192fadefdeba84927cf21e13f9b58be95ad1892ff948913a91a8eb3cf5c24d",
+      "lastModified": "Fri, 27 Nov 2026 16:31:12 GMT"
+    },
+    {
+      "url": "https://support.welyb.fr/statut-plateforme",
+      "checkedAt": "2026-12-02T21:10:36.776960+00:00",
+      "status": 200,
+      "bytes": 168078,
+      "sha256": "a75576b4a05d42343a28c6ed0f6c62b67fd38cd1ec8f1d4dc541c99333ff7b19",
+      "lastModified": "Mon, 30 Nov 2026 08:24:20 GMT"
+    },
+    {
+      "url": "https://help.pennylane.com/fr/articles/561209-decouvrir-l-experience-de-la-facturation-electronique-dans-pennylane",
+      "checkedAt": "2026-12-02T21:10:36.860891+00:00",
+      "status": 200,
+      "bytes": 383429,
+      "sha256": "aa488f4013c3ac53c1174644cd20f74d07babc4b83f4f289c43c7f35c7e8a84d",
+      "lastModified": null
+    },
+    {
+      "url": "https://docs.qonto.com/changelog",
+      "checkedAt": "2026-12-02T21:10:36.875045+00:00",
+      "status": 404
+    },
+    {
+      "url": "https://status.swile.co/",
+      "checkedAt": "2026-12-02T21:10:37.002615+00:00",
+      "status": 200,
+      "bytes": 105285,
+      "sha256": "ce0ee093bb6488abc70da387cec24d9218298d74d5dd457c5f0b0db43e57b0bf",
+      "lastModified": null
+    },
+    {
+      "url": "https://fakturownia.pl/incydent",
+      "checkedAt": "2026-12-02T21:10:37.272513+00:00",
+      "status": 200,
+      "bytes": 170201,
+      "sha256": "ccacb1d16f24bd240ab78a99ebff4c870fd7bb735d0c94c07460ed91900658a2",
+      "lastModified": null
+    },
+    {
+      "url": "https://frenchbreaches.com/alertes/consonanceweb-piratage-lunarissec-fuite-donnees-million-personnes-mwkqj0w5acgs50xvng",
+      "checkedAt": "2026-12-02T21:10:37.505127+00:00",
+      "status": 200,
+      "bytes": 83418,
+      "sha256": "cb72cab269d00e7b727200d65504284cfc8f31daf5e6a0e901cfe5dfa80c08ba",
+      "lastModified": "Wed, 02 Dec 2026 21:10:37 GMT"
+    },
+    {
+      "url": "https://status.spendesk.com/incidents/09y3xq0gmxmw",
+      "checkedAt": "2026-12-02T21:10:37.505572+00:00",
+      "status": 200,
+      "bytes": 72474,
+      "sha256": "4b38755c311b35724e582536aacb5c885dc54182dc9b26de2773c38c567f4b70",
+      "lastModified": null
+    },
+    {
+      "url": "https://meteo.myunisoft.fr/incident/6e4e7b8c-01bf-43eb-987a-abc43ebae4ba/",
+      "checkedAt": "2026-12-02T21:10:37.678701+00:00",
+      "status": 200,
+      "bytes": 6068,
+      "sha256": "99ff8e379d61dfd978145cb690aba48508ebc7491cc454f4d047346da62d5d03",
+      "lastModified": null
+    },
+    {
+      "url": "https://status.fulll.io/en/incident/1143064",
+      "checkedAt": "2026-12-02T21:10:37.683466+00:00",
+      "status": 200,
+      "bytes": 131044,
+      "sha256": "830211f09029acf4fbb4f9075540b4a9854fd7de7d8aa10e04ab9ef233b9b0a2",
+      "lastModified": null
+    },
+    {
+      "url": "https://storecove.statuspage.io/incidents/kzwhxgxb9zsf",
+      "checkedAt": "2026-12-02T21:10:37.690864+00:00",
+      "status": 200,
+      "bytes": 56031,
+      "sha256": "c7cc72fef8e1108c682a3eceb7d5147c806d8625c433dc020fb58c3a1f5fc9c3",
+      "lastModified": null
+    },
+    {
+      "url": "https://status.axway.com/incidents/04vry4587tmw",
+      "checkedAt": "2026-12-02T21:10:37.695231+00:00",
+      "status": 200,
+      "bytes": 74743,
+      "sha256": "886ed4ac555287621e58ca85e9a44871e5ee288b7bd880049fd930b106016a2c",
+      "lastModified": null
+    },
+    {
+      "url": "https://status.spscommerce.com/incidents/6vnw675ykxkt",
+      "checkedAt": "2026-12-02T21:10:37.810005+00:00",
+      "status": 200,
+      "bytes": 73939,
+      "sha256": "5ba339257cc4760f08329b5f3901ac6e9a073ce08b4e8a8ba0c1f083e5683840",
+      "lastModified": null
+    },
+    {
+      "url": "https://status.fulll.io/en/incident/1136563",
+      "checkedAt": "2026-12-02T21:10:37.899720+00:00",
+      "status": 200,
+      "bytes": 133219,
+      "sha256": "af67a3809972dcd295297f16db06250400a8f191d9447bf6fdd2751e0f9c2234",
+      "lastModified": null
+    },
+    {
+      "url": "https://meteo.myunisoft.fr/incident/46923de4-6a70-4d72-a7df-ba80f392f5b7/",
+      "checkedAt": "2026-12-02T21:10:38.041880+00:00",
+      "status": 200,
+      "bytes": 6107,
+      "sha256": "a0adfcdde5cc90b04c1efc0760993e12b636c3d258f086eba6963d2704a50c5e",
+      "lastModified": null
+    },
+    {
+      "url": "https://status.tungstencloud.com/europe/incidents/01M844ZQ0KXB5R5GFS8FZDPTHZ",
+      "checkedAt": "2026-12-02T21:10:38.079883+00:00",
+      "status": 200,
+      "bytes": 698191,
+      "sha256": "fbda6498e8f5e8abc6bf89c1d7623ef2b15f9cc97a86e48c3e75024137f0ff2b",
+      "lastModified": null
+    },
+    {
+      "url": "https://release.iopole.com/releases/index.json",
+      "status": 200,
+      "sha256": "a5de376f6781a78dfc3b0310792ab7af4e618ca7d4b941dbece055f49550dd75",
+      "bytes": 29533
+    },
+    {
+      "url": "https://x.com/Frenchbreaches/status/2128189691690435055",
+      "status": 200,
+      "checkedAt": "2026-12-02T21:22:36.655326+00:00",
+      "sha256": "8418eddea72aac2c58468428ad56a500f8caa763443ae6a869cd6dd97c313de9",
+      "source": "Réponse officielle oEmbed de X, auteur et lien vérifiés",
+      "postIdTimestamp": "2026-12-02T18:08:57.008Z"
+    }
+  ],
+  "integration": {
+    "sourceCount": 763,
+    "addedSources": [
+      "dgfip-list-20261202",
+      "macompta-security-20261202",
+      "macompta-security-pdf-20261202",
+      "fulll-1136563-20261202",
+      "spendesk-09y3xq0gmxmw-20261202",
+      "storecove-kzwhxgxb9zsf-20261202",
+      "myunisoft-46923de4-6a70-4d72-a7df-ba80f392f5b7-20261202",
+      "myunisoft-6e4e7b8c-01bf-43eb-987a-abc43ebae4ba-20261202",
+      "sps-commerce-6vnw675ykxkt-20261202",
+      "esker-k-processing-20261202",
+      "welyb-status-20261202",
+      "sia-habitat-maileva-20261127",
+      "divalto-erp-status-20261202",
+      "divalto-rfe-guide-20261120",
+      "axway-marketplace-vulnerability-20261130",
+      "flowie-api-20261202",
+      "iopole-release-0302-20261126",
+      "pennylane-einvoice-20261202",
+      "sellsy-api-20261202",
+      "frenchbreaches-macompta-20261202"
+    ],
+    "incidentCount": 178,
+    "availability": 167,
+    "security": 11,
+    "pa": 31,
+    "added": [
+      {
+        "id": "macompta-security-20261130",
+        "platformSlugs": [
+          "macompta"
+        ],
+        "kind": "security",
+        "scope": "publisher_service",
+        "verification": "primary_notice",
+        "affectedService": "Systèmes d’information et accès à la plateforme macompta.fr",
+        "title": "macompta.fr : cyberattaque confirmée, accès suspendu par précaution",
+        "summary": "Le 2 décembre, macompta.fr annonce avoir détecté une cyberattaque le lundi 30 novembre à 21 h, heure de Paris. L’éditeur a suspendu l’accès à sa plateforme par précaution. Il finalise les opérations de sécurisation et les vérifications, et prévoit une reprise dans la matinée du 3 décembre. L’investigation se poursuit.",
+        "status": "investigating",
+        "startedAt": null,
+        "detectedAt": "2026-11-30T20:00:00Z",
+        "firstReportedAt": "2026-12-02T17:00:00Z",
+        "firstObservedAt": "2026-12-02T21:10:36.255975Z",
+        "resolutionReportedAt": null,
+        "updatedAt": "2026-12-02T17:00:00Z",
+        "checkedAt": "2026-12-02",
+        "sourceIds": [
+          "macompta-security-20261202",
+          "macompta-security-pdf-20261202"
+        ],
+        "limitations": "Le 30 novembre date la détection. Le début de l’attaque et l’heure de la suspension restent à préciser. Le communiqué de 18 h CET annonce une reprise prévisionnelle et ne précise pas les effets sur l’émission, la réception ou le traitement des factures par la PA, ou une éventuelle exposition des données.",
+        "unconfirmedReport": {
+          "note": "Le 2 décembre, FrenchBreaches évoque 25 Go de données, près de 60 000 comptes et 1,2 million de factures. Le média cite aussi des IBAN et des documents de paie parmi les données qui auraient été dérobées. Le volume et les catégories de données restent à confirmer.",
+          "sourceIds": [
+            "frenchbreaches-macompta-20261202"
+          ]
+        }
+      },
+      {
+        "id": "fulll-1136563",
+        "platformSlugs": [
+          "fulll"
+        ],
+        "kind": "availability",
+        "scope": "pa",
+        "verification": "primary_notice",
+        "affectedService": "Composant Plateforme agréée de fulll",
+        "title": "fulll : le composant Plateforme agréée rétabli le 26 novembre",
+        "summary": "La page d’état fulll signale le composant Plateforme agréée indisponible le 26 novembre à 8 h 50 UTC, puis marque son rétablissement à 8 h 53 UTC.",
+        "status": "resolved",
+        "startedAt": null,
+        "detectedAt": null,
+        "firstReportedAt": "2026-11-26T08:50:54Z",
+        "firstObservedAt": "2026-11-26T17:01:10.550Z",
+        "resolutionReportedAt": "2026-11-26T08:53:56Z",
+        "updatedAt": "2026-11-26T08:53:56Z",
+        "checkedAt": "2026-12-02",
+        "sourceIds": [
+          "fulll-1136563-20261202"
+        ],
+        "limitations": "Les dates décrivent les messages de la page d’état. Le début réel, les flux précis et le nombre de factures ou de clients affectés restent inconnus."
+      },
+      {
+        "id": "spendesk-09y3xq0gmxmw",
+        "platformSlugs": [
+          "spendesk"
+        ],
+        "kind": "availability",
+        "scope": "publisher_service",
+        "verification": "primary_notice",
+        "affectedService": "Livraison des factures électroniques Spendesk, pays non précisés",
+        "title": "Spendesk : livraison des factures électroniques reprise sous surveillance",
+        "summary": "Spendesk annonce des retards de livraison de factures électroniques le 2 décembre à 15 h CET. À 17 h 06 CET, l’éditeur indique que les envois ont repris et que les factures retardées ont été reçues. Il attend encore la confirmation de livraison d’une facture.",
+        "status": "monitoring",
+        "startedAt": null,
+        "detectedAt": null,
+        "firstReportedAt": "2026-12-02T14:00:00Z",
+        "firstObservedAt": "2026-12-02T21:06:08.106Z",
+        "resolutionReportedAt": null,
+        "updatedAt": "2026-12-02T16:06:00Z",
+        "checkedAt": "2026-12-02",
+        "sourceIds": [
+          "spendesk-09y3xq0gmxmw-20261202"
+        ],
+        "limitations": "La clôture reste à confirmer. L’avis ne précise pas les pays concernés, le périmètre de la PA française ou le début réel du retard."
+      },
+      {
+        "id": "storecove-kzwhxgxb9zsf",
+        "platformSlugs": [
+          "storecove"
+        ],
+        "kind": "availability",
+        "scope": "publisher_service",
+        "verification": "primary_notice",
+        "affectedService": "Envoi de factures via l’API Storecove et Peppol",
+        "title": "Storecove : envoi des factures par API rétabli le 1er décembre",
+        "summary": "Storecove signale un problème d’envoi de factures via son API le 1er décembre à 10 h 21 UTC. L’avis cite l’envoi via Peppol et l’API. L’éditeur annonce le retour à la normale à 10 h 35 UTC et indique que les factures entrantes ont continué à être traitées.",
+        "status": "resolved",
+        "startedAt": null,
+        "detectedAt": null,
+        "firstReportedAt": "2026-12-01T10:21:00Z",
+        "firstObservedAt": "2026-12-02T02:53:17.866Z",
+        "resolutionReportedAt": "2026-12-01T10:35:02Z",
+        "updatedAt": "2026-12-01T10:35:02Z",
+        "checkedAt": "2026-12-02",
+        "sourceIds": [
+          "storecove-kzwhxgxb9zsf-20261202"
+        ],
+        "limitations": "L’avis décrit le service d’envoi de Storecove. Il ne chiffre pas les envois concernés et ne situe pas l’impact en France. Le premier message date le signalement."
+      },
+      {
+        "id": "myunisoft-46923de4-6a70-4d72-a7df-ba80f392f5b7",
+        "platformSlugs": [
+          "myunisoft"
+        ],
+        "kind": "availability",
+        "scope": "publisher_service",
+        "verification": "primary_notice",
+        "affectedService": "MyUnisoft Production comptable et fiscale",
+        "title": "MyUnisoft : instabilité de la production comptable et fiscale résolue",
+        "summary": "MyUnisoft ouvre un avis d’instabilité de son module de production comptable et fiscale le 24 novembre à 15 h 10, heure de Paris. Le portail marque l’incident résolu le 25 novembre à 6 h.",
+        "status": "resolved",
+        "startedAt": null,
+        "detectedAt": null,
+        "firstReportedAt": "2026-11-24T14:10:34Z",
+        "firstObservedAt": "2026-11-24T17:53:25.097Z",
+        "resolutionReportedAt": "2026-11-25T05:00:00Z",
+        "updatedAt": "2026-11-25T05:00:00Z",
+        "checkedAt": "2026-12-02",
+        "sourceIds": [
+          "myunisoft-46923de4-6a70-4d72-a7df-ba80f392f5b7-20261202"
+        ],
+        "limitations": "Le portail ne précise pas les opérations touchées, le nombre de clients concernés ou un impact sur les flux de la PA."
+      },
+      {
+        "id": "myunisoft-6e4e7b8c-01bf-43eb-987a-abc43ebae4ba",
+        "platformSlugs": [
+          "myunisoft"
+        ],
+        "kind": "availability",
+        "scope": "publisher_service",
+        "verification": "primary_notice",
+        "affectedService": "Dépôt OCR de MyUnisoft Production comptable et fiscale",
+        "title": "MyUnisoft : ralentissement du dépôt OCR résolu",
+        "summary": "MyUnisoft signale le 2 décembre un ralentissement lors du dépôt de documents dans la production comptable et fiscale. Les factures sont traitées avec une file d’attente qui s’allonge. Son portail marque l’incident résolu à 13 h 59, heure de Paris.",
+        "status": "resolved",
+        "startedAt": null,
+        "detectedAt": null,
+        "firstReportedAt": "2026-12-02T09:15:08Z",
+        "firstObservedAt": "2026-12-02T21:06:08.106Z",
+        "resolutionReportedAt": "2026-12-02T12:59:22Z",
+        "updatedAt": "2026-12-02T12:59:22Z",
+        "checkedAt": "2026-12-02",
+        "sourceIds": [
+          "myunisoft-6e4e7b8c-01bf-43eb-987a-abc43ebae4ba-20261202"
+        ],
+        "limitations": "Le signalement porte sur le dépôt de documents par OCR. Le volume de la file et le périmètre éventuel de facturation électronique restent inconnus."
+      },
+      {
+        "id": "sps-commerce-6vnw675ykxkt",
+        "platformSlugs": [
+          "sps-commerce"
+        ],
+        "kind": "availability",
+        "scope": "publisher_service",
+        "verification": "primary_notice",
+        "affectedService": "Traitement de documents SPS Commerce",
+        "title": "SPS Commerce : traitement des documents revenu à la normale",
+        "summary": "SPS Commerce situe des retards sur une partie des documents entre environ 12 h 05 et 14 h 10 CST le 30 novembre. Le message de 14 h 16 CST indique que tous les documents retardés ont été traités.",
+        "status": "resolved",
+        "startedAt": "2026-11-30T18:05:00Z",
+        "detectedAt": null,
+        "firstReportedAt": "2026-11-30T19:25:00Z",
+        "firstObservedAt": "2026-11-30T19:25:59.662Z",
+        "resolutionReportedAt": "2026-11-30T20:16:14Z",
+        "updatedAt": "2026-11-30T20:16:14Z",
+        "checkedAt": "2026-12-02",
+        "sourceIds": [
+          "sps-commerce-6vnw675ykxkt-20261202"
+        ],
+        "limitations": "Les bornes d’impact sont approximatives et distinctes du message de clôture. Les types de documents et le périmètre de la PA française ne sont pas précisés."
+      },
+      {
+        "id": "esker-k-processing-20261201",
+        "platformSlugs": [
+          "esker"
+        ],
+        "kind": "availability",
+        "scope": "publisher_service",
+        "verification": "primary_notice",
+        "affectedService": "Esker on Demand, environnement K",
+        "title": "Esker on Demand : retards en diminution dans l’environnement K",
+        "summary": "Esker situe une dégradation des temps de réponse au 1er décembre à 16 h 40 UTC dans son environnement K. L’avis évoque des lenteurs web et de traitement. Le 2 décembre à 16 h 39 UTC, l’éditeur décrit une atténuation et une résorption progressive des retards.",
+        "status": "identified",
+        "startedAt": "2026-12-01T16:40:00Z",
+        "detectedAt": null,
+        "firstReportedAt": "2026-12-01T16:42:00Z",
+        "firstObservedAt": "2026-12-02T02:53:17.866Z",
+        "resolutionReportedAt": null,
+        "updatedAt": "2026-12-02T17:13:00Z",
+        "checkedAt": "2026-12-02",
+        "sourceIds": [
+          "esker-k-processing-20261202"
+        ],
+        "limitations": "La page d’état horodate l’affichage du dernier message à 17 h 13 UTC, avec une mise à jour de fond à 16 h 39. L’éditeur ne précise pas le périmètre des flux français ou une résolution complète."
+      }
+    ],
+    "updated": [
+      {
+        "id": "maileva-security-confirmation-20261115",
+        "platformSlugs": [],
+        "kind": "security",
+        "scope": "ecosystem_service",
+        "verification": "primary_notice",
+        "affectedService": "Envoi de documents et de courriers par Maileva",
+        "title": "Maileva : Sia Habitat publie sa notification aux personnes concernées",
+        "summary": "Le 27 novembre, Sia Habitat cite parmi les données concernées les noms, prénoms, genres, adresses postales et données personnelles contenues dans les courriers touchés. Le bailleur indique avoir notifié la CNIL. La Poste situe la cyberattaque à la mi-septembre. Dans son communiqué modifié le 19 novembre, elle indique une plainte déposée le 18 septembre et l’information de 20 000 clients entreprises, de la CNIL et de l’ANSSI. La version antérieure mentionnait 22 millions de destinataires. Flandre Opale Habitat avait signalé une exposition possible du contenu de courriers, dont des montants de factures.",
+        "status": "unknown",
+        "startedAt": null,
+        "detectedAt": null,
+        "firstReportedAt": null,
+        "firstObservedAt": "2026-11-16",
+        "resolutionReportedAt": null,
+        "updatedAt": "2026-11-27",
+        "checkedAt": "2026-12-02",
+        "sourceIds": [
+          "laposte-maileva-20261115",
+          "foh-maileva-20261103",
+          "laposte-maileva-update-20261124",
+          "sia-habitat-maileva-20261127"
+        ],
+        "limitations": "La notification du 27 novembre décrit le périmètre propre à Sia Habitat et ne chiffre pas ses destinataires touchés. Les 20 000 entreprises clientes et les 22 millions de destinataires de la version antérieure désignent des populations différentes. La Poste a publié son communiqué le 15 novembre à 18 h 17 UTC et l’a modifié le 19 à 20 h 01 min 24 s UTC, selon les métadonnées éditoriales. Le début précis, le premier signalement et la clôture restent à dater. Maileva est suivie ici pour son activité de courrier, hors annuaire PA."
+      },
+      {
+        "id": "divalto-security-20261112",
+        "platformSlugs": [
+          "docoon"
+        ],
+        "kind": "security",
+        "scope": "connected_service",
+        "verification": "primary_notice",
+        "affectedService": "Plateforme SaaS Divalto et environnements ERP / CRM hébergés",
+        "relationship": {
+          "note": "La documentation Divalto nomme PdpGateway pour l’émission et la réception via Docoon. L’avis de sécurité concerne les services SaaS Divalto. L’impact sur Docoon et sur les flux français reste à établir.",
+          "sourceIds": [
+            "divalto-docoon-integration-20261118",
+            "divalto-rfe-guide-20261120"
+          ]
+        },
+        "title": "Divalto : cyberattaque ciblée, services rétablis sous surveillance",
+        "summary": "Après un premier avis de sécurité le 12 novembre, Divalto annonce le 15 de nouvelles tentatives d’attaques contrées et un nouvel isolement préventif de sa plateforme. Le 18 novembre, l’éditeur déclare les modalités habituelles d’accès rétablies depuis 15 h 50, avec des services fonctionnant normalement sous surveillance accrue. Il indique qu’à ce stade ses investigations ne montrent pas de compromission des données métier des clients.",
+        "status": "monitoring",
+        "startedAt": null,
+        "detectedAt": null,
+        "firstReportedAt": "2026-11-12",
+        "firstObservedAt": "2026-11-18",
+        "resolutionReportedAt": null,
+        "updatedAt": "2026-11-18T14:50:00Z",
+        "checkedAt": "2026-12-02",
+        "sourceIds": [
+          "divalto-erp-security-20261118",
+          "divalto-crm-security-20261118",
+          "divalto-erp-status-20261124",
+          "divalto-crm-status-20261124",
+          "divalto-erp-status-20261202"
+        ],
+        "limitations": "Le message public du 18 novembre date la reprise des accès, distincte du début de l’attaque. Les annonces précédentes se recoupent. Le 2 décembre, le bandeau de maintenance retire le créneau du 3 décembre et affiche une intervention ERP le 10 de 18 h à 21 h. Le planning et le guide de reprise RFE documentent des opérations distinctes du suivi de sécurité. La fin de l’investigation reste à préciser."
+      },
+      {
+        "id": "welyb-cecurity-statuts-reception-20261124",
+        "platformSlugs": [
+          "cecurity"
+        ],
+        "kind": "availability",
+        "scope": "connected_service",
+        "verification": "primary_notice",
+        "affectedService": "Connecteur Welyb ↔ eFacture Cecurity : statuts et réception",
+        "title": "Welyb / eFacture : traitements automatiques repris et données en attente récupérées",
+        "summary": "Welyb avait signalé une indisponibilité de la mise à jour des statuts et de la réception des nouvelles factures depuis eFacture Cecurity. Sur sa page du 30 novembre, le support annonce la reprise des traitements automatiques et la récupération des données en attente. Il situe l’incident à l’extérieur de Welyb.",
+        "status": "resolved",
+        "startedAt": null,
+        "detectedAt": null,
+        "firstReportedAt": null,
+        "firstObservedAt": "2026-11-24",
+        "resolutionReportedAt": null,
+        "updatedAt": "2026-11-30",
+        "checkedAt": "2026-12-02",
+        "sourceIds": [
+          "welyb-status-20261124",
+          "welyb-status-20261202"
+        ],
+        "limitations": "Le premier signalement a été observé le 24 novembre. Le 30 novembre date la version de la page contenant l’annonce de rétablissement. Les heures de début et de reprise, ainsi que l’équivalence avec un avis Cecurity, restent à établir. La récupération de factures annoncée le 29 octobre conserve son propre avis.",
+        "relationship": {
+          "note": "Welyb documente son connecteur vers eFacture by Cecurity. L’avis porte sur ce raccordement et reste attribué à Welyb. Une panne générale des services Cecurity n’est pas établie par cette notification.",
+          "sourceIds": [
+            "welyb-cecurity-integration"
+          ]
+        }
+      },
+      {
+        "id": "welyb-depot-notifications-20261124",
+        "platformSlugs": [],
+        "kind": "availability",
+        "scope": "ecosystem_service",
+        "verification": "primary_notice",
+        "affectedService": "Welyb : notifications de dépôt des clients vers leur cabinet",
+        "title": "Welyb : notifications de dépôt rétablies, rattrapage annoncé",
+        "summary": "Welyb date du 24 novembre le retour des notifications par e-mail après dépôt de documents. Le support indique que le rattrapage des notifications non envoyées est en cours au moment de ce message.",
+        "status": "resolved",
+        "startedAt": null,
+        "detectedAt": null,
+        "firstReportedAt": null,
+        "firstObservedAt": "2026-11-24",
+        "resolutionReportedAt": "2026-11-24",
+        "updatedAt": "2026-11-24",
+        "checkedAt": "2026-12-02",
+        "sourceIds": [
+          "welyb-status-20261124",
+          "welyb-status-20261202"
+        ],
+        "limitations": "La rubrique initiale a été observée le 24 novembre, sans date de publication propre. La dernière page donne la date de rétablissement du service. Le début de l’incident, la fin du rattrapage et le volume de notifications restent inconnus. Le périmètre concerne le dépôt de documents dans Welyb."
+      }
+    ],
+    "updatedProfiles": [
+      "macompta",
+      "flowie",
+      "iopole",
+      "pennylane",
+      "sellsy",
+      "docoon"
+    ]
+  },
+  "exclusions": [
+    {
+      "source": "fulll",
+      "reason": "La coupure annoncée des synchronisations quotidiennes vise Dashboard et Révision continue. Les synchronisations manuelles restent prévues. La programmation ne date pas une panne de la PA.",
+      "url": "https://status.fulll.io/en/incident/1143064"
+    },
+    {
+      "source": "Axway",
+      "reason": "Marketplace US, EU et APAC. Correctif de sécurité confirmé. L’impact eInvoicing France reste à établir.",
+      "url": "https://status.axway.com/incidents/04vry4587tmw"
+    },
+    {
+      "source": "Sage",
+      "reason": "L’avis Sage 50 Accounts du 2 décembre porte sur l’envoi de déclarations de TVA à HMRC au Royaume-Uni. Les autres avis récents touchent notamment les licences US ou CA, Intacct Global Search et Brightpearl.",
+      "url": "https://status.sage.com/incidents/r6pjyxlt96tv"
+    },
+    {
+      "source": "Tungsten",
+      "reason": "TotalAgility Designer et Workspace. La PA France n’est pas nommée.",
+      "url": "https://status.tungstencloud.com/europe/incidents/01M844ZQ0KXB5R5GFS8FZDPTHZ"
+    },
+    {
+      "source": "Pitney Bowes",
+      "reason": "Les avis récents identifient les API d’expédition et le transporteur UPS. Le périmètre d’envoi de factures n’est pas documenté.",
+      "url": "https://status.pitneybowes.com/incidents/4grzqxn73m66"
+    },
+    {
+      "source": "CERT-FR",
+      "reason": "Les bulletins de vulnérabilités sont des pistes à rapprocher des produits utilisés par les PA et restent en dehors du compteur d’incidents.",
+      "url": "https://www.cert.ssi.gouv.fr/avis/"
+    }
+  ],
+  "npm": {
+    "runtime": "22.23.4",
+    "advisories": [
+      {
+        "id": "GHSA-7cfw-w2rf-f3jc",
+        "package": "fast-xml-parser",
+        "before": "5.12.0",
+        "after": "5.12.1"
+      },
+      {
+        "id": "GHSA-ghv9-86vm-4v8m",
+        "package": "cross-spawn",
+        "before": "7.0.6",
+        "after": "7.1.2"
+      }
+    ],
+    "audit": "NPM_AUDIT_OK",
+    "lockBeforeSha256": "2f3199219b0a2b3e8872af0c9449cfc7937ced9e452ccc9c9e0f57c35f9764b4",
+    "lockAfterSha256": "9bc2169411b39294a8dc6d033660fe161573b8dcc9e37dceb3433186a26b6248"
+  },
+  "validation": {
+    "tests": 250,
+    "passed": 250,
+    "pagesBuilt": 205,
+    "seo": "ok",
+    "mcpSmoke": "ok",
+    "coverageRecords": 47,
+    "macomptaSourceQualification": "Affichage et JSON vérifiés, lien de presse hors liste des sources officielles.",
+    "deploymentScriptSyntax": "ok"
+  }
+}

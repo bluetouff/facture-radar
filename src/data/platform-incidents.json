@@ -3371,22 +3371,23 @@
     "scope": "ecosystem_service",
     "verification": "primary_notice",
     "affectedService": "Envoi de documents et de courriers par Maileva",
-    "title": "Maileva : La Poste précise la plainte et l’information des clients",
-    "summary": "La Poste confirme une cyberattaque de Maileva survenue à la mi-septembre. Dans la version de son communiqué modifiée le 19 novembre, le groupe précise qu’une plainte a été déposée le 18 septembre et que la BL2C / Direction de la Police Judiciaire est chargée de l’enquête. Il déclare avoir informé ses 20 000 clients entreprises dans les jours suivant la détection. Il indique également avoir informé la CNIL et l’ANSSI, sans date individuelle publiée. La version précédente, consultée par PA Check le 18 novembre, mentionnait une fuite des noms, prénoms et adresses postales de 22 millions de destinataires. Flandre Opale Habitat signalait aussi une exposition possible du contenu de courriers, dont des montants de factures.",
+    "title": "Maileva : Sia Habitat publie sa notification aux personnes concernées",
+    "summary": "Le 27 novembre, Sia Habitat cite parmi les données concernées les noms, prénoms, genres, adresses postales et données personnelles contenues dans les courriers touchés. Le bailleur indique avoir notifié la CNIL. La Poste situe la cyberattaque à la mi-septembre. Dans son communiqué modifié le 19 novembre, elle indique une plainte déposée le 18 septembre et l’information de 20 000 clients entreprises, de la CNIL et de l’ANSSI. La version antérieure mentionnait 22 millions de destinataires. Flandre Opale Habitat avait signalé une exposition possible du contenu de courriers, dont des montants de factures.",
     "status": "unknown",
     "startedAt": null,
     "detectedAt": null,
     "firstReportedAt": null,
     "firstObservedAt": "2026-11-16",
     "resolutionReportedAt": null,
-    "updatedAt": "2026-11-19T20:01:24Z",
-    "checkedAt": "2026-11-24",
+    "updatedAt": "2026-11-27",
+    "checkedAt": "2026-12-02",
     "sourceIds": [
       "laposte-maileva-20261115",
       "foh-maileva-20261103",
-      "laposte-maileva-update-20261124"
+      "laposte-maileva-update-20261124",
+      "sia-habitat-maileva-20261127"
     ],
-    "limitations": "Les 20 000 entreprises clientes et les 22 millions de destinataires désignent deux populations différentes. Le second chiffre figurait dans la version précédente du communiqué ; il n’est plus repris dans le texte relu le 24 novembre. La date de modification provient des métadonnées éditoriales de La Poste. Les métadonnées datent ce communiqué du 15 novembre à 18 h 17 UTC. Le premier signalement public de l’incident, le début précis de l’attaque et la clôture de l’investigation restent à dater. Le dossier concerne le service de courrier Maileva, hors annuaire PA."
+    "limitations": "La notification du 27 novembre décrit le périmètre propre à Sia Habitat et ne chiffre pas ses destinataires touchés. Les 20 000 entreprises clientes et les 22 millions de destinataires de la version antérieure désignent des populations différentes. La Poste a publié son communiqué le 15 novembre à 18 h 17 UTC et l’a modifié le 19 à 20 h 01 min 24 s UTC, selon les métadonnées éditoriales. Le début précis, le premier signalement et la clôture restent à dater. Maileva est suivie ici pour son activité de courrier, hors annuaire PA."
   },
   {
     "id": "agena-edi-network-20261005",
@@ -3607,9 +3608,10 @@
     "verification": "primary_notice",
     "affectedService": "Plateforme SaaS Divalto et environnements ERP / CRM hébergés",
     "relationship": {
-      "note": "Divalto documente son connecteur de facturation électronique avec Docoon. L’incident est annoncé par Divalto et concerne ses services SaaS ; une atteinte aux systèmes de Docoon reste non documentée.",
+      "note": "La documentation Divalto nomme PdpGateway pour l’émission et la réception via Docoon. L’avis de sécurité concerne les services SaaS Divalto. L’impact sur Docoon et sur les flux français reste à établir.",
       "sourceIds": [
-        "divalto-docoon-integration-20261118"
+        "divalto-docoon-integration-20261118",
+        "divalto-rfe-guide-20261120"
       ]
     },
     "title": "Divalto : cyberattaque ciblée, services rétablis sous surveillance",
@@ -3621,14 +3623,15 @@
     "firstObservedAt": "2026-11-18",
     "resolutionReportedAt": null,
     "updatedAt": "2026-11-18T14:50:00Z",
-    "checkedAt": "2026-11-24",
+    "checkedAt": "2026-12-02",
     "sourceIds": [
       "divalto-erp-security-20261118",
       "divalto-crm-security-20261118",
       "divalto-erp-status-20261124",
-      "divalto-crm-status-20261124"
+      "divalto-crm-status-20261124",
+      "divalto-erp-status-20261202"
     ],
-    "limitations": "La première communication du 12 novembre est retrouvée dans une copie indexée de la page primaire. Le message de reprise observé le 18 novembre est daté du 18 par son horodatage public, distinct du début réel de l’attaque, non publié. Les anciennes annonces conservées dans le calendrier se recoupent ; elles ne décrivent pas une interruption continue. Le raccordement à Docoon est documenté séparément. Les avis ne précisent pas l’impact sur les flux PA français. Lors de la relecture du 24 novembre, le bandeau courant décrit des maintenances exceptionnelles annoncées le 19, jusqu’au 18 décembre. Ce planning reste séparé de l’incident de sécurité ; la fin de l’investigation n’est pas datée."
+    "limitations": "Le message public du 18 novembre date la reprise des accès, distincte du début de l’attaque. Les annonces précédentes se recoupent. Le 2 décembre, le bandeau de maintenance retire le créneau du 3 décembre et affiche une intervention ERP le 10 de 18 h à 21 h. Le planning et le guide de reprise RFE documentent des opérations distinctes du suivi de sécurité. La fin de l’investigation reste à préciser."
   },
   {
     "id": "consonanceweb-security-20261117",
@@ -3811,20 +3814,21 @@
     "scope": "connected_service",
     "verification": "primary_notice",
     "affectedService": "Connecteur Welyb ↔ eFacture Cecurity : statuts et réception",
-    "title": "Welyb / eFacture : mise à jour des statuts et réception des nouvelles factures perturbées",
-    "summary": "Welyb signale une indisponibilité temporaire de la mise à jour des statuts et de la réception des nouvelles factures depuis eFacture Cecurity. Le support indique travailler avec les équipes eFacture et prévoit un rattrapage.",
-    "status": "investigating",
+    "title": "Welyb / eFacture : traitements automatiques repris et données en attente récupérées",
+    "summary": "Welyb avait signalé une indisponibilité de la mise à jour des statuts et de la réception des nouvelles factures depuis eFacture Cecurity. Sur sa page du 30 novembre, le support annonce la reprise des traitements automatiques et la récupération des données en attente. Il situe l’incident à l’extérieur de Welyb.",
+    "status": "resolved",
     "startedAt": null,
     "detectedAt": null,
     "firstReportedAt": null,
     "firstObservedAt": "2026-11-24",
     "resolutionReportedAt": null,
-    "updatedAt": null,
-    "checkedAt": "2026-11-24",
+    "updatedAt": "2026-11-30",
+    "checkedAt": "2026-12-02",
     "sourceIds": [
-      "welyb-status-20261124"
+      "welyb-status-20261124",
+      "welyb-status-20261202"
     ],
-    "limitations": "Nouvelle rubrique constatée le 24 novembre, absente de la capture du 18. Elle ne porte aucune date de publication propre : première publication et début réel restent inconnus. La date globale de mise à jour de la page ne date pas cet incident. Le rattrapage est annoncé, son achèvement reste à préciser. La récupération d’anciennes factures annoncée le 29 octobre conserve un avis distinct.",
+    "limitations": "Le premier signalement a été observé le 24 novembre. Le 30 novembre date la version de la page contenant l’annonce de rétablissement. Les heures de début et de reprise, ainsi que l’équivalence avec un avis Cecurity, restent à établir. La récupération de factures annoncée le 29 octobre conserve son propre avis.",
     "relationship": {
       "note": "Welyb documente son connecteur vers eFacture by Cecurity. L’avis porte sur ce raccordement et reste attribué à Welyb. Une panne générale des services Cecurity n’est pas établie par cette notification.",
       "sourceIds": [
@@ -3839,20 +3843,21 @@
     "scope": "ecosystem_service",
     "verification": "primary_notice",
     "affectedService": "Welyb : notifications de dépôt des clients vers leur cabinet",
-    "title": "Welyb : notifications de dépôt de documents perturbées",
-    "summary": "Welyb signale un dysfonctionnement de l’envoi des notifications par e-mail lorsqu’un client dépose des documents destinés à son cabinet comptable. Le support annonce travailler au rétablissement et prévoit un rattrapage des notifications non envoyées.",
-    "status": "investigating",
+    "title": "Welyb : notifications de dépôt rétablies, rattrapage annoncé",
+    "summary": "Welyb date du 24 novembre le retour des notifications par e-mail après dépôt de documents. Le support indique que le rattrapage des notifications non envoyées est en cours au moment de ce message.",
+    "status": "resolved",
     "startedAt": null,
     "detectedAt": null,
     "firstReportedAt": null,
     "firstObservedAt": "2026-11-24",
-    "resolutionReportedAt": null,
-    "updatedAt": null,
-    "checkedAt": "2026-11-24",
+    "resolutionReportedAt": "2026-11-24",
+    "updatedAt": "2026-11-24",
+    "checkedAt": "2026-12-02",
     "sourceIds": [
-      "welyb-status-20261124"
+      "welyb-status-20261124",
+      "welyb-status-20261202"
     ],
-    "limitations": "Rubrique constatée le 24 novembre et absente de la capture du 18, sans date de publication ou début réel propres. Elle concerne les notifications de dépôt, distinctes des notifications quotidiennes d’octobre déjà annoncées rétablies. Aucun impact sur les flux d’une PA n’est documenté."
+    "limitations": "La rubrique initiale a été observée le 24 novembre, sans date de publication propre. La dernière page donne la date de rétablissement du service. Le début de l’incident, la fin du rattrapage et le volume de notifications restent inconnus. Le périmètre concerne le dépôt de documents dans Welyb."
   },
   {
     "id": "medius-4j3trc7337yr",
@@ -3877,5 +3882,204 @@
       "medius-capture-20261113-20261124"
     ],
     "limitations": "Avis historique ajouté le 24 novembre. Les dates conservées sont celles des notifications publiques. Le début réel, le nombre de factures et le périmètre des flux de la PA française restent inconnus. La panne du prestataire est rapportée par Medius ; elle n’est pas transformée en incident de toute la PA."
+  },
+  {
+    "id": "macompta-security-20261130",
+    "platformSlugs": [
+      "macompta"
+    ],
+    "kind": "security",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Systèmes d’information et accès à la plateforme macompta.fr",
+    "title": "macompta.fr : cyberattaque confirmée, accès suspendu par précaution",
+    "summary": "Le 2 décembre, macompta.fr annonce avoir détecté une cyberattaque le lundi 30 novembre à 21 h, heure de Paris. L’éditeur a suspendu l’accès à sa plateforme par précaution. Il finalise les opérations de sécurisation et les vérifications, et prévoit une reprise dans la matinée du 3 décembre. L’investigation se poursuit.",
+    "status": "investigating",
+    "startedAt": null,
+    "detectedAt": "2026-11-30T20:00:00Z",
+    "firstReportedAt": "2026-12-02T17:00:00Z",
+    "firstObservedAt": "2026-12-02T21:10:36.255975Z",
+    "resolutionReportedAt": null,
+    "updatedAt": "2026-12-02T17:00:00Z",
+    "checkedAt": "2026-12-02",
+    "sourceIds": [
+      "macompta-security-20261202",
+      "macompta-security-pdf-20261202"
+    ],
+    "limitations": "Le 30 novembre date la détection. Le début de l’attaque et l’heure de la suspension restent à préciser. Le communiqué de 18 h CET annonce une reprise prévisionnelle et ne précise pas les effets sur l’émission, la réception ou le traitement des factures par la PA, ou une éventuelle exposition des données.",
+    "unconfirmedReport": {
+      "note": "Le 2 décembre, FrenchBreaches évoque 25 Go de données, près de 60 000 comptes et 1,2 million de factures. Le média cite aussi des IBAN et des documents de paie parmi les données qui auraient été dérobées. Le volume et les catégories de données restent à confirmer.",
+      "sourceIds": [
+        "frenchbreaches-macompta-20261202"
+      ]
+    }
+  },
+  {
+    "id": "fulll-1136563",
+    "platformSlugs": [
+      "fulll"
+    ],
+    "kind": "availability",
+    "scope": "pa",
+    "verification": "primary_notice",
+    "affectedService": "Composant Plateforme agréée de fulll",
+    "title": "fulll : le composant Plateforme agréée rétabli le 26 novembre",
+    "summary": "La page d’état fulll signale le composant Plateforme agréée indisponible le 26 novembre à 8 h 50 UTC, puis marque son rétablissement à 8 h 53 UTC.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-11-26T08:50:54Z",
+    "firstObservedAt": "2026-11-26T17:01:10.550Z",
+    "resolutionReportedAt": "2026-11-26T08:53:56Z",
+    "updatedAt": "2026-11-26T08:53:56Z",
+    "checkedAt": "2026-12-02",
+    "sourceIds": [
+      "fulll-1136563-20261202"
+    ],
+    "limitations": "Les dates décrivent les messages de la page d’état. Le début réel, les flux précis et le nombre de factures ou de clients affectés restent inconnus."
+  },
+  {
+    "id": "spendesk-09y3xq0gmxmw",
+    "platformSlugs": [
+      "spendesk"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Livraison des factures électroniques Spendesk, pays non précisés",
+    "title": "Spendesk : livraison des factures électroniques reprise sous surveillance",
+    "summary": "Spendesk annonce des retards de livraison de factures électroniques le 2 décembre à 15 h CET. À 17 h 06 CET, l’éditeur indique que les envois ont repris et que les factures retardées ont été reçues. Il attend encore la confirmation de livraison d’une facture.",
+    "status": "monitoring",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-02T14:00:00Z",
+    "firstObservedAt": "2026-12-02T21:06:08.106Z",
+    "resolutionReportedAt": null,
+    "updatedAt": "2026-12-02T16:06:00Z",
+    "checkedAt": "2026-12-02",
+    "sourceIds": [
+      "spendesk-09y3xq0gmxmw-20261202"
+    ],
+    "limitations": "La clôture reste à confirmer. L’avis ne précise pas les pays concernés, le périmètre de la PA française ou le début réel du retard."
+  },
+  {
+    "id": "storecove-kzwhxgxb9zsf",
+    "platformSlugs": [
+      "storecove"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Envoi de factures via l’API Storecove et Peppol",
+    "title": "Storecove : envoi des factures par API rétabli le 1er décembre",
+    "summary": "Storecove signale un problème d’envoi de factures via son API le 1er décembre à 10 h 21 UTC. L’avis cite l’envoi via Peppol et l’API. L’éditeur annonce le retour à la normale à 10 h 35 UTC et indique que les factures entrantes ont continué à être traitées.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-01T10:21:00Z",
+    "firstObservedAt": "2026-12-02T02:53:17.866Z",
+    "resolutionReportedAt": "2026-12-01T10:35:02Z",
+    "updatedAt": "2026-12-01T10:35:02Z",
+    "checkedAt": "2026-12-02",
+    "sourceIds": [
+      "storecove-kzwhxgxb9zsf-20261202"
+    ],
+    "limitations": "L’avis décrit le service d’envoi de Storecove. Il ne chiffre pas les envois concernés et ne situe pas l’impact en France. Le premier message date le signalement."
+  },
+  {
+    "id": "myunisoft-46923de4-6a70-4d72-a7df-ba80f392f5b7",
+    "platformSlugs": [
+      "myunisoft"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "MyUnisoft Production comptable et fiscale",
+    "title": "MyUnisoft : instabilité de la production comptable et fiscale résolue",
+    "summary": "MyUnisoft ouvre un avis d’instabilité de son module de production comptable et fiscale le 24 novembre à 15 h 10, heure de Paris. Le portail marque l’incident résolu le 25 novembre à 6 h.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-11-24T14:10:34Z",
+    "firstObservedAt": "2026-11-24T17:53:25.097Z",
+    "resolutionReportedAt": "2026-11-25T05:00:00Z",
+    "updatedAt": "2026-11-25T05:00:00Z",
+    "checkedAt": "2026-12-02",
+    "sourceIds": [
+      "myunisoft-46923de4-6a70-4d72-a7df-ba80f392f5b7-20261202"
+    ],
+    "limitations": "Le portail ne précise pas les opérations touchées, le nombre de clients concernés ou un impact sur les flux de la PA."
+  },
+  {
+    "id": "myunisoft-6e4e7b8c-01bf-43eb-987a-abc43ebae4ba",
+    "platformSlugs": [
+      "myunisoft"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Dépôt OCR de MyUnisoft Production comptable et fiscale",
+    "title": "MyUnisoft : ralentissement du dépôt OCR résolu",
+    "summary": "MyUnisoft signale le 2 décembre un ralentissement lors du dépôt de documents dans la production comptable et fiscale. Les factures sont traitées avec une file d’attente qui s’allonge. Son portail marque l’incident résolu à 13 h 59, heure de Paris.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-02T09:15:08Z",
+    "firstObservedAt": "2026-12-02T21:06:08.106Z",
+    "resolutionReportedAt": "2026-12-02T12:59:22Z",
+    "updatedAt": "2026-12-02T12:59:22Z",
+    "checkedAt": "2026-12-02",
+    "sourceIds": [
+      "myunisoft-6e4e7b8c-01bf-43eb-987a-abc43ebae4ba-20261202"
+    ],
+    "limitations": "Le signalement porte sur le dépôt de documents par OCR. Le volume de la file et le périmètre éventuel de facturation électronique restent inconnus."
+  },
+  {
+    "id": "sps-commerce-6vnw675ykxkt",
+    "platformSlugs": [
+      "sps-commerce"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Traitement de documents SPS Commerce",
+    "title": "SPS Commerce : traitement des documents revenu à la normale",
+    "summary": "SPS Commerce situe des retards sur une partie des documents entre environ 12 h 05 et 14 h 10 CST le 30 novembre. Le message de 14 h 16 CST indique que tous les documents retardés ont été traités.",
+    "status": "resolved",
+    "startedAt": "2026-11-30T18:05:00Z",
+    "detectedAt": null,
+    "firstReportedAt": "2026-11-30T19:25:00Z",
+    "firstObservedAt": "2026-11-30T19:25:59.662Z",
+    "resolutionReportedAt": "2026-11-30T20:16:14Z",
+    "updatedAt": "2026-11-30T20:16:14Z",
+    "checkedAt": "2026-12-02",
+    "sourceIds": [
+      "sps-commerce-6vnw675ykxkt-20261202"
+    ],
+    "limitations": "Les bornes d’impact sont approximatives et distinctes du message de clôture. Les types de documents et le périmètre de la PA française ne sont pas précisés."
+  },
+  {
+    "id": "esker-k-processing-20261201",
+    "platformSlugs": [
+      "esker"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Esker on Demand, environnement K",
+    "title": "Esker on Demand : retards en diminution dans l’environnement K",
+    "summary": "Esker situe une dégradation des temps de réponse au 1er décembre à 16 h 40 UTC dans son environnement K. L’avis évoque des lenteurs web et de traitement. Le 2 décembre à 16 h 39 UTC, l’éditeur décrit une atténuation et une résorption progressive des retards.",
+    "status": "identified",
+    "startedAt": "2026-12-01T16:40:00Z",
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-01T16:42:00Z",
+    "firstObservedAt": "2026-12-02T02:53:17.866Z",
+    "resolutionReportedAt": null,
+    "updatedAt": "2026-12-02T17:13:00Z",
+    "checkedAt": "2026-12-02",
+    "sourceIds": [
+      "esker-k-processing-20261202"
+    ],
+    "limitations": "La page d’état horodate l’affichage du dernier message à 17 h 13 UTC, avec une mise à jour de fond à 16 h 39. L’éditeur ne précise pas le périmètre des flux français ou une résolution complète."
   }
 ]

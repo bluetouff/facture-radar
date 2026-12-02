@@ -83,6 +83,8 @@ export function parseWatchSource(source, body, now = Date.now()) {
   if (source.kind === "html" && source.profile === "cachet") {
     if (!body.includes('class="section-timeline"')) throw new Error("Historique Cachet absent");
     const sections = body.split('<div class="panel panel-message incident">').slice(1);
+    // Cachet renders the timeline and an empty pager when its rolling history has no incidents.
+    if (!sections.length && /<div class="section-timeline">\s*<h1>Incidents antérieurs<\/h1>\s*<\/div>\s*<nav>\s*<ul class="pager">\s*<\/ul>\s*<\/nav>/.test(body)) return [];
     if (!sections.length || sections.length > 500) throw new Error("Historique Cachet invalide");
     const ids = new Set();
     return sections.map(section => {
