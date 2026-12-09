@@ -380,7 +380,7 @@ const basePlatforms: Platform[] = [
     allowance: unknown("Les paliers de factures et coûts unitaires ne sont pas publiés."),
     sendsInvoices: documented(true, ["esker-demo-2026", "esker-architecture-2026"]),
     receivesInvoices: documented(true, ["esker-demo-2026", "esker-architecture-2026"]),
-    eReporting: documented(true, ["esker-architecture-2026"]),
+    eReporting: documented(true, ["esker-architecture-2026", "esker-e-reporting-20261209"], "Esker annonce un déploiement progressif pour les ventes dans Invoice Delivery. La première déclaration des achats, sur les factures reçues du 1er au 10 décembre, est prévue le 19 décembre.", "2026-12-09"),
     bankAccountRequired: unknown("Les conditions d'accès à la plateforme seule restent à confirmer."),
     accountantAccess: unknown("L'accès destiné à un comptable externe reste à confirmer."),
     publicApi: unknown("Des connecteurs sont disponibles. Les conditions d'accès à une API publique restent à confirmer."),
@@ -678,6 +678,13 @@ const basePlatforms: Platform[] = [
 ];
 
 export const platforms: Platform[] = basePlatforms.map(platform => {
+  if (platform.slug === "ipaidthat") {
+    return {
+      ...platform,
+      officialName: "@iPaidThat - PA des Banques Populaires et Caisses d'Épargne",
+      officialStatus: { ...platform.officialStatus, sourceIds: ["dgfip-list-20261209"], checkedAt: "2026-12-09" },
+    };
+  }
   const update = november24OfficialUpdates[platform.slug];
   if (!update) return platform;
   return {

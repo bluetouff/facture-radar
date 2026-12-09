@@ -6102,5 +6102,125 @@
     "url": "https://x.com/Frenchbreaches/status/2128189691690435055",
     "type": "press",
     "accessedAt": "2026-12-02"
+  },
+  {
+    "id": "dgfip-list-20261209",
+    "title": "DGFiP : listes des plateformes agréées et dossiers en attente relues le 9 décembre",
+    "publisher": "DGFiP",
+    "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+    "type": "official-list",
+    "accessedAt": "2026-12-09"
+  },
+  {
+    "id": "ipaidthat-bpce-20261209",
+    "title": "iPaidThat : opérateur du service Gestion de factures du groupe BPCE",
+    "publisher": "iPaidThat",
+    "url": "https://app.ipaidthat.io/fr/qui-sommes-nous/",
+    "type": "documentation",
+    "accessedAt": "2026-12-09"
+  },
+  {
+    "id": "macompta-reprise-20261204",
+    "title": "macompta.fr : services rétablis et périmètre de la cyberattaque",
+    "publisher": "macompta.fr",
+    "url": "https://www.macompta.fr/investisseurs/wp-content/uploads/sites/4/2026/12/CP-Cyberattaque-PA_VF.pdf",
+    "type": "security",
+    "accessedAt": "2026-12-09"
+  },
+  {
+    "id": "sage-77w7nvdk7zfh-20261209",
+    "title": "Sage EDI France : suivi et résolution de l’incident d’accès",
+    "publisher": "Sage",
+    "url": "https://status.sage.com/incidents/77w7nvdk7zfh",
+    "type": "documentation",
+    "accessedAt": "2026-12-09"
+  },
+  {
+    "id": "spendesk-09y3xq0gmxmw-20261209",
+    "title": "Spendesk : livraison intermittente des factures électroniques, complément du 3 décembre",
+    "publisher": "Spendesk",
+    "url": "https://status.spendesk.com/incidents/09y3xq0gmxmw",
+    "type": "documentation",
+    "accessedAt": "2026-12-09"
+  },
+  {
+    "id": "spendesk-39dnzzxx01yc-20261209",
+    "title": "Spendesk : exports comptables bloqués puis rétablis",
+    "publisher": "Spendesk",
+    "url": "https://status.spendesk.com/incidents/39dnzzxx01yc",
+    "type": "documentation",
+    "accessedAt": "2026-12-09"
+  },
+  {
+    "id": "myunisoft-2f34ffa7-2501-411a-8162-a6e9b0dc3de5-20261209",
+    "title": "MyUnisoft : création des préfactures et factures rétablie dans Gestion interne",
+    "publisher": "MyUnisoft",
+    "url": "https://meteo.myunisoft.fr/incident/2f34ffa7-2501-411a-8162-a6e9b0dc3de5/",
+    "type": "documentation",
+    "accessedAt": "2026-12-09"
+  },
+  {
+    "id": "oxatis-security-20261207",
+    "title": "Oxatis : confirmation d’une intrusion relayée par Cyberattaque.org le 7 décembre",
+    "publisher": "Cyberattaque.org",
+    "url": "https://www.cyberattaque.org/oxatis-le-leader-europeen-du-e-commerce-victime-dune-cyberattaque/",
+    "type": "press",
+    "accessedAt": "2026-12-09"
+  },
+  {
+    "id": "oxatis-lundi-matin-20261209",
+    "title": "Lundi Matin : acquisition d’Oxatis et intégrations ERP",
+    "publisher": "Lundi Matin",
+    "url": "https://www.lundimatin.fr/communique-presse/acquisition-oxatis-et-wizaplace",
+    "type": "documentation",
+    "accessedAt": "2026-12-09"
+  },
+  {
+    "id": "esker-k-status-20261209",
+    "title": "TrustEsker : environnement K relu le 9 décembre",
+    "publisher": "Esker",
+    "url": "https://www.trustesker.com/?env=K",
+    "type": "documentation",
+    "accessedAt": "2026-12-09"
+  },
+  {
+    "id": "esker-e-reporting-20261209",
+    "title": "TrustEsker : point d’avancement sur l’e-reporting des ventes et des achats",
+    "publisher": "Esker",
+    "url": "https://www.trustesker.com/?env=L",
+    "type": "documentation",
+    "accessedAt": "2026-12-09"
+  },
+  {
+    "id": "flowie-api-20261209",
+    "title": "Flowie Exchange : notes de version des 7 au 9 décembre",
+    "publisher": "Flowie",
+    "url": "https://back.flowie.ink/exchange/docs-public/changelog.html",
+    "type": "documentation",
+    "accessedAt": "2026-12-09"
+  },
+  {
+    "id": "b2brouter-cas-france-20261209",
+    "title": "B2Brouter : couverture des cas d’usage français XP Z12-014",
+    "publisher": "B2Brouter",
+    "url": "https://docs.b2brouter.net/fr/developers/guides-by-country/france/fr-supported-use-cases/",
+    "type": "documentation",
+    "accessedAt": "2026-12-09"
+  },
+  {
+    "id": "tractial-pae-20261204",
+    "title": "Tractial : étape réglementaire annoncée pour PA-E le 4 décembre",
+    "publisher": "Tractial",
+    "url": "https://www.tractial.com/fr/communiques/facturation-electronique-pa-e-franchit-nouvelle-etape-reglementaire-aupres-dgfip",
+    "type": "documentation",
+    "accessedAt": "2026-12-09"
+  },
+  {
+    "id": "cert-fr-sap-20261208",
+    "title": "CERT-FR : bulletin de vulnérabilités des produits SAP du 8 décembre",
+    "publisher": "CERT-FR",
+    "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1691/",
+    "type": "security",
+    "accessedAt": "2026-12-09"
   }
 ]

@@ -76,7 +76,7 @@ test("les observations de sites ne peuvent pas modifier le moteur de choix", asy
 
 test("les admissions récentes ne fabriquent pas une observation de site", () => {
   const previousNames = new Set(previousDirectory.approved.map((entry) => entry.name));
-  const previousName: Record<string, string> = { "A-CUBE": "A-Cube", "CHAINTRUST BY VISMA": "CHAINTRUST by Visma", "Eezi-powered by VAT IT": "EEZI powered by VAT IT", "Inexchange ApS": "MySupply Aps", "TRANSALIS LIMITED": "Transalis Limited", WISETECH: "WiseTech GLOBAL", "PONSOT CONSEIL GESTION": "Ponsot Conseil Gestion" };
+  const previousName: Record<string, string> = { "@iPaidThat - PA des Banques Populaires et Caisses d'Épargne": "iPaidThat", "A-CUBE": "A-Cube", "CHAINTRUST BY VISMA": "CHAINTRUST by Visma", "Eezi-powered by VAT IT": "EEZI powered by VAT IT", "Inexchange ApS": "MySupply Aps", "TRANSALIS LIMITED": "Transalis Limited", WISETECH: "WiseTech GLOBAL", "PONSOT CONSEIL GESTION": "Ponsot Conseil Gestion" };
   const additions = platforms.filter((platform) => !previousNames.has(previousName[platform.officialName] ?? platform.officialName) && !["swile", "atgp", "shine"].includes(platform.slug));
   assert.equal(additions.length, 11);
   for (const platform of additions) {

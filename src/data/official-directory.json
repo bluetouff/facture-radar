@@ -1,11 +1,20 @@
 {
-  "snapshotDate": "2026-12-02",
+  "snapshotDate": "2026-12-09",
   "sourcePage": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
   "approvedSource": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_rapport_audit.xlsx",
   "pendingSource": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_test_interop.ods",
-  "approvedSha256": "2d81b61301f117295b125a3c81cf9b626526108ed796d14bff40a35e2a6c5356",
+  "approvedSha256": "674f8c99a17757fa209e19d8b58652e3c13f398d399c37ba70c3a697a5fd05d3",
   "pendingSha256": "0df7fb47a64d9db34e08f8c72e17462c2f940749a8b5c9f8bd1448036b623062",
   "approved": [
+    {
+      "name": "@iPaidThat - PA des Banques Populaires et Caisses d'Épargne",
+      "street": "Avenue d'Alphasis",
+      "postalCode": "35760",
+      "city": "Saint-Grégoire",
+      "website": "https://ipaidthat.io/fr",
+      "contact": "contact@ipaidthat.io",
+      "registeredAt": "2026-01-06"
+    },
     {
       "name": "@GP",
       "street": "20, rue des Acacias",
@@ -754,15 +763,6 @@
       "registeredAt": "2025-12-11"
     },
     {
-      "name": "iPaidThat",
-      "street": "Avenue d'Alphasis",
-      "postalCode": "35760",
-      "city": "Saint-Grégoire",
-      "website": "https://ipaidthat.io/fr",
-      "contact": "contact@ipaidthat.io",
-      "registeredAt": "2026-01-06"
-    },
-    {
       "name": "ITESOFT",
       "street": "Chemin du Mas d'Andron",
       "postalCode": "30470",
@@ -1052,8 +1052,8 @@
     },
     {
       "name": "QONTO",
-      "street": "18 Rue de Navarin",
-      "postalCode": "75009",
+      "street": "6 impasse Bonne Nouvelle",
+      "postalCode": "75010",
       "city": "Paris",
       "website": "https://qonto.com/fr",
       "contact": "contact-pdp@qonto.com",

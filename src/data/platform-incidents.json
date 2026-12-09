@@ -3891,22 +3891,23 @@
     "kind": "security",
     "scope": "publisher_service",
     "verification": "primary_notice",
-    "affectedService": "Systèmes d’information et accès à la plateforme macompta.fr",
-    "title": "macompta.fr : cyberattaque confirmée, accès suspendu par précaution",
-    "summary": "Le 2 décembre, macompta.fr annonce avoir détecté une cyberattaque le lundi 30 novembre à 21 h, heure de Paris. L’éditeur a suspendu l’accès à sa plateforme par précaution. Il finalise les opérations de sécurisation et les vérifications, et prévoit une reprise dans la matinée du 3 décembre. L’investigation se poursuit.",
+    "affectedService": "Logiciels de gestion macompta.fr",
+    "title": "macompta.fr : logiciels de gestion rétablis, enquête en cours",
+    "summary": "Macompta.fr a détecté une cyberattaque le 30 novembre à 21 h, heure de Paris, puis suspendu l’accès à ses logiciels de gestion. Dans son communiqué du 4 décembre, l’éditeur confirme leur rétablissement le 3 au matin. Il indique que sa PA, hébergée sur une infrastructure distincte, a continué d’échanger avec le PPF, Chorus Pro et Peppol. La liaison avec les logiciels de gestion a été suspendue par précaution.",
     "status": "investigating",
     "startedAt": null,
     "detectedAt": "2026-11-30T20:00:00Z",
     "firstReportedAt": "2026-12-02T17:00:00Z",
     "firstObservedAt": "2026-12-02T21:10:36.255975Z",
     "resolutionReportedAt": null,
-    "updatedAt": "2026-12-02T17:00:00Z",
-    "checkedAt": "2026-12-02",
+    "updatedAt": "2026-12-04T11:00:00Z",
+    "checkedAt": "2026-12-09",
     "sourceIds": [
       "macompta-security-20261202",
-      "macompta-security-pdf-20261202"
+      "macompta-security-pdf-20261202",
+      "macompta-reprise-20261204"
     ],
-    "limitations": "Le 30 novembre date la détection. Le début de l’attaque et l’heure de la suspension restent à préciser. Le communiqué de 18 h CET annonce une reprise prévisionnelle et ne précise pas les effets sur l’émission, la réception ou le traitement des factures par la PA, ou une éventuelle exposition des données.",
+    "limitations": "Selon l’éditeur, l’attaquant est resté hors de la PA et de son administration. L’enquête sur les logiciels de gestion se poursuit. L’heure de reprise, le début de l’attaque et l’étendue d’une éventuelle exposition des données restent à préciser.",
     "unconfirmedReport": {
       "note": "Le 2 décembre, FrenchBreaches évoque 25 Go de données, près de 60 000 comptes et 1,2 million de factures. Le média cite aussi des IBAN et des documents de paie parmi les données qui auraient été dérobées. Le volume et les catégories de données restent à confirmer.",
       "sourceIds": [
@@ -3947,20 +3948,21 @@
     "scope": "publisher_service",
     "verification": "primary_notice",
     "affectedService": "Livraison des factures électroniques Spendesk, pays non précisés",
-    "title": "Spendesk : livraison des factures électroniques reprise sous surveillance",
-    "summary": "Spendesk annonce des retards de livraison de factures électroniques le 2 décembre à 15 h CET. À 17 h 06 CET, l’éditeur indique que les envois ont repris et que les factures retardées ont été reçues. Il attend encore la confirmation de livraison d’une facture.",
-    "status": "monitoring",
+    "title": "Spendesk : livraison intermittente des factures électroniques",
+    "summary": "Après une reprise annoncée le 2 décembre à 17 h 06 CET, Spendesk signale le 3 à 15 h 14 que la livraison est de nouveau intermittente. Des factures restent en attente et peuvent apparaître en retard dans Spendesk. L’éditeur suit le problème avec son prestataire de facturation électronique.",
+    "status": "investigating",
     "startedAt": null,
     "detectedAt": null,
     "firstReportedAt": "2026-12-02T14:00:00Z",
     "firstObservedAt": "2026-12-02T21:06:08.106Z",
     "resolutionReportedAt": null,
-    "updatedAt": "2026-12-02T16:06:00Z",
-    "checkedAt": "2026-12-02",
+    "updatedAt": "2026-12-03T14:14:54Z",
+    "checkedAt": "2026-12-09",
     "sourceIds": [
-      "spendesk-09y3xq0gmxmw-20261202"
+      "spendesk-09y3xq0gmxmw-20261202",
+      "spendesk-09y3xq0gmxmw-20261209"
     ],
-    "limitations": "La clôture reste à confirmer. L’avis ne précise pas les pays concernés, le périmètre de la PA française ou le début réel du retard."
+    "limitations": "Le prestataire et les pays concernés restent à préciser. Le dernier message indique des retards persistants. La clôture de cet avis reste à confirmer."
   },
   {
     "id": "storecove-kzwhxgxb9zsf",
@@ -4067,19 +4069,120 @@
     "scope": "publisher_service",
     "verification": "primary_notice",
     "affectedService": "Esker on Demand, environnement K",
-    "title": "Esker on Demand : retards en diminution dans l’environnement K",
+    "title": "Esker on Demand : ancien avis de ralentissements dans l’environnement K",
     "summary": "Esker situe une dégradation des temps de réponse au 1er décembre à 16 h 40 UTC dans son environnement K. L’avis évoque des lenteurs web et de traitement. Le 2 décembre à 16 h 39 UTC, l’éditeur décrit une atténuation et une résorption progressive des retards.",
-    "status": "identified",
+    "status": "unknown",
     "startedAt": "2026-12-01T16:40:00Z",
     "detectedAt": null,
     "firstReportedAt": "2026-12-01T16:42:00Z",
     "firstObservedAt": "2026-12-02T02:53:17.866Z",
     "resolutionReportedAt": null,
     "updatedAt": "2026-12-02T17:13:00Z",
-    "checkedAt": "2026-12-02",
+    "checkedAt": "2026-12-09",
     "sourceIds": [
-      "esker-k-processing-20261202"
+      "esker-k-processing-20261202",
+      "esker-k-status-20261209"
     ],
-    "limitations": "La page d’état horodate l’affichage du dernier message à 17 h 13 UTC, avec une mise à jour de fond à 16 h 39. L’éditeur ne précise pas le périmètre des flux français ou une résolution complète."
+    "limitations": "L’avis a disparu de la page d’état lors de la relecture. La dernière communication retrouvée date du 2 décembre et indique une atténuation. La fin de l’incident et le périmètre des flux français restent à préciser."
+  },
+  {
+    "id": "sage-77w7nvdk7zfh",
+    "platformSlugs": [
+      "sage"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Accès au site de Sage EDI en France",
+    "title": "Sage EDI France : accès au site rétabli",
+    "summary": "Le 5 décembre, Sage signale des difficultés d’accès à son site EDI pour ses clients en France. Le service fonctionne de nouveau à 12 h 25 UTC selon l’éditeur, qui maintient une surveillance avant de clore l’avis le 7 décembre à 15 h 08 UTC.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-05T11:47:00Z",
+    "firstObservedAt": "2026-12-05T15:44:00.989Z",
+    "resolutionReportedAt": "2026-12-07T15:08:03Z",
+    "updatedAt": "2026-12-07T15:08:03Z",
+    "checkedAt": "2026-12-09",
+    "sourceIds": [
+      "sage-77w7nvdk7zfh-20261209"
+    ],
+    "limitations": "L’avis concerne l’accès au site Sage EDI. Les éventuels effets sur les échanges de la PA et l’heure de début de l’incident restent à préciser."
+  },
+  {
+    "id": "spendesk-39dnzzxx01yc",
+    "platformSlugs": [
+      "spendesk"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Exports comptables Spendesk vers Xero, NetSuite et DATEV",
+    "title": "Spendesk : exports comptables débloqués le 3 décembre",
+    "summary": "Le 3 décembre, des exports restent bloqués vers Xero, NetSuite et DATEV. Spendesk annonce un déblocage sous surveillance à 12 h 45 CET, puis la résolution à 15 h 04 CET. L’éditeur situe le rétablissement à 15 h 03 CET.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-03T10:36:00Z",
+    "firstObservedAt": "2026-12-04T14:58:59.984Z",
+    "resolutionReportedAt": "2026-12-03T14:04:31Z",
+    "updatedAt": "2026-12-03T14:04:31Z",
+    "checkedAt": "2026-12-09",
+    "sourceIds": [
+      "spendesk-39dnzzxx01yc-20261209"
+    ],
+    "limitations": "L’avis décrit les exports des intégrations comptables. Le suivi de la livraison des factures électroniques figure dans un avis séparé."
+  },
+  {
+    "id": "myunisoft-2f34ffa7-2501-411a-8162-a6e9b0dc3de5",
+    "platformSlugs": [
+      "myunisoft"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Création de préfactures et factures dans MyUnisoft Gestion interne",
+    "title": "MyUnisoft : création de factures rétablie dans Gestion interne",
+    "summary": "MyUnisoft annonce le 4 décembre à 14 h 12, heure de Paris, que son outil Gestion interne ne peut plus créer de préfactures ou de factures. Le portail marque l’incident résolu à 14 h 32.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-04T13:12:02Z",
+    "firstObservedAt": "2026-12-04T14:58:59.984Z",
+    "resolutionReportedAt": "2026-12-04T13:32:24Z",
+    "updatedAt": "2026-12-04T13:32:24Z",
+    "checkedAt": "2026-12-09",
+    "sourceIds": [
+      "myunisoft-2f34ffa7-2501-411a-8162-a6e9b0dc3de5-20261209"
+    ],
+    "limitations": "L’avis vise la création de documents dans Gestion interne. L’impact éventuel sur les flux de la PA reste à préciser."
+  },
+  {
+    "id": "oxatis-security-20261207",
+    "platformSlugs": [],
+    "kind": "security",
+    "scope": "ecosystem_service",
+    "verification": "relayed_notice",
+    "affectedService": "Oxatis, hébergement de boutiques en ligne",
+    "relationship": {
+      "note": "Le groupe Lundi Matin documente l’acquisition d’Oxatis et son intégration à l’ERP Lundi Matin Business. L’avis porte sur les boutiques hébergées par Oxatis. L’impact sur l’ERP et sur la PA Lundi Matin reste à établir.",
+      "sourceIds": [
+        "oxatis-lundi-matin-20261209"
+      ]
+    },
+    "title": "Oxatis : intrusion et copie partielle de données confirmées à la presse",
+    "summary": "Le 7 décembre, Cyberattaque.org publie la réponse d’Oxatis confirmant une intrusion et la copie d’une partie de sa base de données. Le prestataire situe les données concernées dans les boutiques qu’il héberge. Il déclare avoir coupé l’accès du tiers, appliqué des correctifs et signalé l’incident à la CNIL.",
+    "status": "identified",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-07",
+    "firstObservedAt": "2026-12-09",
+    "resolutionReportedAt": null,
+    "updatedAt": "2026-12-07",
+    "checkedAt": "2026-12-09",
+    "sourceIds": [
+      "oxatis-security-20261207"
+    ],
+    "limitations": "Le 7 décembre date la publication de la confirmation attribuée à Oxatis. Le premier accès, le nombre de boutiques concernées et la clôture du suivi restent à préciser."
   }
 ]

@@ -12,7 +12,7 @@ import { buildInvoiceJourney, findJourneyProfile } from "../src/lib/journey.ts";
 import { passportRoutes } from "../src/data/passport-routes.ts";
 
 test("le relevé courant conserve les admissions et corrections documentées en septembre", async () => {
-  assert.equal(directory.snapshotDate, "2026-12-02");
+  assert.equal(directory.snapshotDate, "2026-12-09");
   assert.equal(directory.approved.length, 159);
   assert.equal(directory.pending.length, 5);
   const expected = new Map([
@@ -34,7 +34,7 @@ test("le relevé courant conserve les admissions et corrections documentées en 
 test("les entrées maintenues conservent leurs dates après renommage et passage en historique", () => {
   assert.equal(previousDirectory.snapshotDate, "2026-10-10");
   assert.equal(previousDirectory.approved.length, 149);
-  const renamed: Record<string, string> = { ATGP: "@GP", Shine: "Shine Solutions ApS", "A-Cube": "A-CUBE", "CHAINTRUST by Visma": "CHAINTRUST BY VISMA", "EEZI powered by VAT IT": "Eezi-powered by VAT IT", "MySupply Aps": "Inexchange ApS", "Transalis Limited": "TRANSALIS LIMITED", "WiseTech GLOBAL": "WISETECH" };
+  const renamed: Record<string, string> = { iPaidThat: "@iPaidThat - PA des Banques Populaires et Caisses d'Épargne", ATGP: "@GP", Shine: "Shine Solutions ApS", "A-Cube": "A-CUBE", "CHAINTRUST by Visma": "CHAINTRUST BY VISMA", "EEZI powered by VAT IT": "Eezi-powered by VAT IT", "MySupply Aps": "Inexchange ApS", "Transalis Limited": "TRANSALIS LIMITED", "WiseTech GLOBAL": "WISETECH" };
   const updatedNames = new Set(["A-CUBE", "CHAINTRUST BY VISMA", "Eezi-powered by VAT IT", "Inexchange ApS", "TRANSALIS LIMITED", "WISETECH"]);
   for (const previous of previousDirectory.approved.filter(entry => !["DOCPROCESS", "Legalinvoice by Tinexta Infocert"].includes(entry.name))) {
     const currentName = renamed[previous.name] ?? previous.name;
@@ -48,11 +48,28 @@ test("les entrées maintenues conservent leurs dates après renommage et passage
     for (const evidence of [platform.officialStatus, platform.registeredAt]) {
       assert.equal(evidence.status, "official", previous.name);
       const updated = previous.name === "OPEN BEE" || (evidence === platform.officialStatus && updatedNames.has(currentName));
-      assert.ok(evidence.sourceIds.includes(updated ? "dgfip-list-20261124" : "dgfip-list-2026-09-10"), previous.name);
-      if (updated) assert.equal(evidence.checkedAt, "2026-11-24", previous.name);
-      else assert.ok(evidence.checkedAt < "2026-10-14", previous.name);
+      if (previous.name === "iPaidThat" && evidence === platform.officialStatus) {
+        assert.ok(evidence.sourceIds.includes("dgfip-list-20261209"), previous.name);
+        assert.equal(evidence.checkedAt, "2026-12-09", previous.name);
+      } else {
+        assert.ok(evidence.sourceIds.includes(updated ? "dgfip-list-20261124" : "dgfip-list-2026-09-10"), previous.name);
+        if (updated) assert.equal(evidence.checkedAt, "2026-11-24", previous.name);
+        else assert.ok(evidence.checkedAt < "2026-10-14", previous.name);
+      }
     }
   }
+});
+
+test("l’annuaire relie le nouveau libellé iPaidThat à sa fiche et reprend les coordonnées Qonto", () => {
+  const platform = platforms.find(item => item.slug === "ipaidthat");
+  assert.ok(platform);
+  assert.equal(platform.displayName, "iPaidThat");
+  assert.equal(findJourneyProfile(platform.displayName), "ipaidthat");
+  assert.equal(findJourneyProfile(platform.officialName), "ipaidthat");
+  assert.equal(directory.approved.find(item => item.name === platform.officialName)?.registeredAt, "2026-01-06");
+  const qonto = directory.approved.find(item => item.name === "QONTO");
+  assert.equal(qonto?.street, "6 impasse Bonne Nouvelle");
+  assert.equal(qonto?.postalCode, "75010");
 });
 
 test("les six nouvelles PA reproduisent la date En attente sans date fictive", () => {

@@ -128,7 +128,7 @@ export const expandedJourneyProfiles: readonly JourneyProfileDefinition[] = [
     cost: free("L'envoi des factures de vente est gratuit.", "La réception et les autres fonctions nécessitent l'offre complète, affichée à partir de 7,50 € HT par mois.", ["billit-pricing-2026"]),
   }),
   journey({
-    id: "ipaidthat", aliases: ["iPaidThat", "I Paid That"], platformSlug: "ipaidthat", toolLabel: "iPaidThat",
+    id: "ipaidthat", aliases: ["iPaidThat", "I Paid That", "@iPaidThat - PA des Banques Populaires et Caisses d'Épargne"], platformSlug: "ipaidthat", toolLabel: "iPaidThat",
     toolDetail: "Pré-comptabilité, facturation et trésorerie.", sourceIds: ["ipaidthat-pa-2026", "ipaidthat-pricing-2026"],
     cost: paid(59, "Essentiel est affiché à 59 € HT par mois pour 100 factures.", "Pro passe à 99 € pour 200 factures et Pro+ à 209 € pour 400. Vérifiez le coût au-delà.", ["ipaidthat-pricing-2026"]),
     activation: {
