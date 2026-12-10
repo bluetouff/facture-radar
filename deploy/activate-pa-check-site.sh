@@ -85,7 +85,7 @@ rollback() {
 }
 trap 'rollback $?' ERR INT TERM
 
-python3 - "${CHECKSUM}" <<'PY'
+VERIFIED_ARCHIVE_HASH="$(python3 - "${CHECKSUM}" <<'PY'
 import re
 import sys
 
@@ -93,8 +93,11 @@ with open(sys.argv[1], encoding="ascii") as handle:
     lines = handle.read().splitlines()
 if len(lines) != 1 or not re.fullmatch(r"[0-9a-f]{64}  site\.tar\.gz", lines[0]):
     raise SystemExit("Checksum statique invalide")
+print(lines[0].split()[0])
 PY
-(cd -- "${SCRIPT_DIR}" && sha256sum -c -- "$(basename -- "${CHECKSUM}")")
+)"
+printf '%s  site.tar.gz\n' "${VERIFIED_ARCHIVE_HASH}" |
+  (cd -- "${SCRIPT_DIR}" && sha256sum -c -)
 python3 - "${ARCHIVE}" <<'PY'
 import pathlib
 import re
@@ -297,3 +300,19 @@ if counts.get("sources") != 778:
 trap - ERR INT TERM
 echo "ACTIVATION_OK ${SITE_HOST} ${EXPECTED_SHA}"
 echo "BACKUP ${BACKUP_DIR}"
+
+RETENTION=/usr/local/sbin/zen-retain-verified-package
+if [[ -x "$RETENTION" ]]; then
+  PREVIOUS_SHA=${OLD_TARGET##*/}
+  if PUBLIC_SHA="$(curl --disable --proto '=https' --max-time 10 --max-filesize 1024 -fsS \
+      "https://${SITE_HOST}/DEPLOYED_SHA?expected=${EXPECTED_SHA}")" &&
+      [[ "$PUBLIC_SHA" == "$EXPECTED_SHA" ]]; then
+    if ! "$RETENTION" pa-check "$EXPECTED_SHA" "${PREVIOUS_SHA:--}" "$ARCHIVE" "$VERIFIED_ARCHIVE_HASH"; then
+      echo "PA Check actif. Rétention reportée." >&2
+    fi
+  else
+    echo "PA Check actif localement. SHA HTTPS public inattendu, rétention reportée." >&2
+  fi
+else
+  echo "PA Check actif. Lanceur de rétention absent." >&2
+fi
