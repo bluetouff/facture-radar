@@ -134,6 +134,7 @@ const resourceIsCurrent = resourceNav.some(({ href }) => isCurrent(href));
             <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>{label}</a>
           ))}
         </nav>
+        <slot name="header-action" />
         <details class="resource-menu">
           <summary class:list={{ current: resourceIsCurrent }}>
             <span class="desktop-label">Outils <InterfaceIcon name="chevron" /></span>

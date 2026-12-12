@@ -38,6 +38,9 @@ const facets = [
 ---
 
 <BaseLayout title={title} description={description}>
+  <button slot="header-action" class="directory-refine" type="button" aria-controls="directory-controls" aria-label="Revenir aux filtres" hidden>
+    <InterfaceIcon name="search" /><span>Filtres</span><span aria-hidden="true">↑</span>
+  </button>
   <div itemscope itemtype="https://schema.org/CollectionPage">
     <meta itemprop="name" content={title} />
     <meta itemprop="description" content={description} />
@@ -112,7 +115,6 @@ const facets = [
         ))}
       </div>
       <div class="directory-empty" hidden><span><InterfaceIcon name="search" /></span><h2>Aucune plateforme ne correspond.</h2><p>Essayez un autre nom ou retirez un filtre pour élargir la recherche.</p><button type="button" class="button secondary" data-directory-reset>Revoir toutes les plateformes</button></div>
-      <button class="directory-refine" type="button" aria-controls="directory-controls" hidden><InterfaceIcon name="search" /> Revenir aux filtres <span aria-hidden="true">↑</span></button>
       <div class="directory-method"><span><InterfaceIcon name="shield" /></span><p><strong>Un guide indépendant, des sources à portée de clic.</strong> PA Check documente les informations publiques. La <a href={directory.sourcePage}>liste publiée par la DGFiP</a> reste la référence pour le statut officiel. <a href="/questions/">Comprendre la facturation électronique</a>.</p></div>
       <PlatformUpdates limit={3} />
       <details class="integrity-details">
@@ -204,7 +206,16 @@ const facets = [
   .directory-facts dt { color: var(--muted); }
   .directory-facts dd { margin: 0; text-align: right; color: var(--bright); font-weight: 550; }
   .directory-facts .uncertain { color: var(--amber); font-weight: 450; }
-  .directory-refine { position: fixed; left: max(1rem, env(safe-area-inset-left)); bottom: calc(var(--selection-height, 0px) + 1rem); z-index: 15; display: flex; align-items: center; gap: .6rem; min-height: 44px; padding: .7rem 1rem; border: 1px solid var(--line-strong); border-radius: 999px; box-shadow: 0 3px 16px #23251f14; background: white; color: var(--bright); font-size: .8rem; cursor: pointer; }
+  .directory-refine { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; padding: .5rem .85rem; border: 1px solid var(--line); border-radius: 999px; background: var(--signal-soft); color: var(--bright); font-size: .85rem; font-weight: 610; }
+  .directory-refine:hover { border-color: var(--signal); }
+  @media (min-width: 991px) {
+    .directory-refine { margin-left: auto; order: 1; width: 9.8rem; }
+    .directory-refine:not([hidden]) ~ :global(.initiative) { display: none; }
+  }
+  @media (max-width: 360px) {
+    .directory-refine { gap: .25rem; padding-inline: .5rem; }
+    .directory-refine > :global(svg) { display: none; }
+  }
   .directory-refine :global(svg) { width: 1rem; height: 1rem; color: var(--signal); }
 
   .directory-row:has([aria-pressed="true"]) { border-color: var(--signal); box-shadow: inset 3px 0 var(--signal); }
