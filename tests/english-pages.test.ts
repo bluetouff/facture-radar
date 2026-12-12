@@ -22,3 +22,24 @@ test("les traductions préservent les noms des plateformes et les identifiants t
     for (const term of terms) if (term.test(source)) assert.match(target, term);
   }
 });
+
+test("les prix en euros gardent leur valeur et leurs décimales en anglais", () => {
+  for (const [source, target] of Object.entries(translations)) {
+    const prices = new Set(Array.from(target.matchAll(/€(\d+(?:,\d{3})*(?:\.\d+)?)/gu),
+      match => Number(match[1]!.replaceAll(",", ""))));
+    for (const match of source.matchAll(/(\d+(?: \d{3})*(?:,\d+)?)\s*€/gu)) {
+      const expected = Number(match[1]!.replaceAll(" ", "").replace(",", "."));
+      assert.ok(prices.has(expected), `Montant ${match[1]} € absent de la traduction de « ${source} »`);
+    }
+    assert.doesNotMatch(target, /\d[.,]?€\d/u, source);
+  }
+});
+
+test("les sigles techniques et les fuseaux ne changent pas à la traduction", () => {
+  const acronyms = /\b(?:AP|ERP|EAI|EDI|OCR|AFE|CMK|PDF|DPA|ENTROPICS|SLA|CET|CEST|UTC|SRCI|TRESO2|IBAN|B2B|B2C|API|SDK)\b/gu;
+  for (const [source, target] of Object.entries(translations)) {
+    for (const [name] of source.matchAll(acronyms)) {
+      assert.match(target, new RegExp(`\\b${name}s?\\b`, "u"), source);
+    }
+  }
+});

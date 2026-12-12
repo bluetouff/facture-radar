@@ -133,6 +133,9 @@ blocked_names = re.compile(r"(^|/)(\.env(?:\..*)?|id_(?:rsa|ed25519)(?:\..*)?|[^
 allowed_suffixes = {".css", ".html", ".js", ".json", ".mjs", ".png", ".svg", ".txt", ".woff2", ".webp", ".xml"}
 seen = set()
 total = 0
+english_total = 0
+original_pages = set()
+english_pages = set()
 
 with tarfile.open(archive_path, mode="r:gz") as archive:
     members = archive.getmembers()
@@ -167,14 +170,26 @@ with tarfile.open(archive_path, mode="r:gz") as archive:
                 raise SystemExit(f"Type de fichier public refuse: {canonical}")
             if member.size > 16 * 1024 * 1024:
                 raise SystemExit(f"Fichier anormalement volumineux: {canonical}")
-            total += member.size
+            if path.parts[0] == "en":
+                if path.suffix != ".html" or len(path.parts) < 2:
+                    raise SystemExit(f"Contenu anglais non HTML refuse: {canonical}")
+                english_pages.add(path.relative_to("en").as_posix())
+                english_total += member.size
+            else:
+                if path.suffix == ".html":
+                    original_pages.add(canonical)
+                total += member.size
+    if original_pages != english_pages:
+        raise SystemExit("Correspondance des pages FR/EN incomplete")
+    if english_total > 20 * 1024 * 1024:
+        raise SystemExit("Pages anglaises anormalement volumineuses")
     if total > 32 * 1024 * 1024:
         raise SystemExit("Contenu statique anormalement volumineux")
     missing = sorted(required - seen)
     if missing:
         raise SystemExit(f"Fichiers publics manquants: {', '.join(missing)}")
 
-print(f"ARCHIVE_OK entries={len(members)} bytes={total}")
+print(f"ARCHIVE_OK entries={len(members)} bytes={total + english_total} en={len(english_pages)}")
 PY
 
 STAGING="$(mktemp -d "${RELEASES_ROOT}/.${EXPECTED_SHA}.staging.XXXXXX")"
@@ -282,6 +297,13 @@ if [[ "${LIVE_SHA}" != "${EXPECTED_SHA}" ]]; then
   false
 fi
 curl --max-time 10 -fsS --resolve "${SITE_HOST}:443:127.0.0.1" "https://${SITE_HOST}/agents/" >/dev/null
+for route in en/ en/annuaire/ en/questions/ en/verifier-une-facture/; do
+  PAGE="$(curl --max-time 10 -fsS --resolve "${SITE_HOST}:443:127.0.0.1" "https://${SITE_HOST}/${route}")"
+  if [[ "$PAGE" != *'<html lang="en"'* ]]; then
+    echo "Echec: langue incorrecte pour ${route}." >&2
+    false
+  fi
+done
 LIVE_CORPUS="$(curl --max-time 10 -fsS --resolve "${SITE_HOST}:443:127.0.0.1" "https://${SITE_HOST}/api/corpus.json")"
 python3 -c '
 import json

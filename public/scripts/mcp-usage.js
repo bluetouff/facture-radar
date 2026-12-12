@@ -2,7 +2,10 @@ const usageRoot = document.querySelector("[data-mcp-usage]");
 const usageStatus = usageRoot?.querySelector("[data-usage-status]");
 const usageTools = usageRoot?.querySelector("[data-usage-tools]");
 const usageDaily = usageRoot?.querySelector("[data-usage-daily]");
-const countFormat = new Intl.NumberFormat("fr-FR");
+const english = document.documentElement.lang === "en";
+const locale = english ? "en-GB" : "fr-FR";
+const countFormat = new Intl.NumberFormat(locale);
+const unavailable = english ? "N/A" : "n.d.";
 
 function addUsageRow(target, label, value) {
   if (!target) return;
@@ -42,8 +45,8 @@ try {
     const key = element.dataset.usageStat ?? "";
     const value = values[key];
     element.textContent = key === "latency_p95"
-      ? (typeof value === "number" ? `${countFormat.format(value)} ms` : "À mesurer")
-      : (typeof value === "number" ? countFormat.format(value) : "n.d.");
+      ? (typeof value === "number" ? `${countFormat.format(value)} ms` : english ? "Not measured yet" : "À mesurer")
+      : (typeof value === "number" ? countFormat.format(value) : unavailable);
   }
 
   for (const row of (report.tools ?? []).slice(0, 8)) {
@@ -52,20 +55,20 @@ try {
   for (const row of (report.daily ?? []).slice(-14).reverse()) {
     addUsageRow(usageDaily, row.date, `${countFormat.format(row.requests)} · ${countFormat.format(row.tool_calls)}`);
   }
-  addUsageEmpty(usageTools, "Aucun appel d’outil agrégé pour le moment.");
-  addUsageEmpty(usageDaily, "Aucun jour n’atteint encore le seuil public k=5.");
+  addUsageEmpty(usageTools, english ? "No tool calls recorded yet." : "Aucun appel d’outil agrégé pour le moment.");
+  addUsageEmpty(usageDaily, english ? "No day has reached the publication threshold of k=5 yet." : "Aucun jour n’atteint encore le seuil public k=5.");
 
   if (usageStatus) {
     const freshness = report.updated_at
-      ? `Dernier jour publiable : ${new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(new Date(report.updated_at))}.`
-      : "Instrumentation active, aucun appel externe agrégé à ce stade.";
+      ? `${english ? "Latest day available: " : "Dernier jour publiable : "}${new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(report.updated_at))}.`
+      : english ? "Monitoring is active. No external calls have been counted yet." : "Instrumentation active, aucun appel externe agrégé à ce stade.";
     usageStatus.textContent = report.storage_healthy === false
-      ? `${freshness} La dernière écriture de l’agrégat a échoué.`
+      ? `${freshness} ${english ? "The latest totals could not be saved." : "La dernière écriture de l’agrégat a échoué."}`
       : freshness;
   }
 } catch {
-  for (const element of usageRoot?.querySelectorAll("[data-usage-stat]") ?? []) element.textContent = "n.d.";
-  if (usageStatus) usageStatus.textContent = "Le rapport d’usage est momentanément indisponible. Aucun chiffre de remplacement n’est estimé.";
-  addUsageEmpty(usageTools, "Rapport indisponible.");
-  addUsageEmpty(usageDaily, "Rapport indisponible.");
+  for (const element of usageRoot?.querySelectorAll("[data-usage-stat]") ?? []) element.textContent = unavailable;
+  if (usageStatus) usageStatus.textContent = english ? "The usage report is temporarily unavailable. We show only recorded figures." : "Le rapport d’usage est momentanément indisponible. Aucun chiffre de remplacement n’est estimé.";
+  addUsageEmpty(usageTools, english ? "Report unavailable." : "Rapport indisponible.");
+  addUsageEmpty(usageDaily, english ? "Report unavailable." : "Rapport indisponible.");
 }

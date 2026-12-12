@@ -69,18 +69,20 @@ const paths = [
     close();
     suggestions.replaceChildren();
     if (input.value.trim().length < 2) return;
-    const entries = findAnswers(input.value, 6, english ? localText : undefined);
+    const entries = findAnswers(input.value, 6, english ? localText : undefined).map(entry => ({
+      ...entry, label: localText(entry.label), kind: localText(entry.kind), href: localPath(entry.href),
+    }));
     empty.hidden = entries.length > 0;
     status.textContent = english
       ? (entries.length ? `${entries.length} result${entries.length === 1 ? "" : "s"}` : "No results found.")
       : entries.length ? `${entries.length} résultat${entries.length > 1 ? "s" : ""}` : "Aucune réponse directe.";
     suggestions.replaceChildren(...entries.map(entry => {
       const link = document.createElement("a");
-      link.href = localPath(entry.href);
+      link.href = entry.href;
       const kind = document.createElement("small");
       const label = document.createElement("strong");
-      kind.textContent = localText(entry.kind);
-      label.textContent = localText(entry.label);
+      kind.textContent = entry.kind;
+      label.textContent = entry.label;
       link.append(kind, label);
       return link;
     }));

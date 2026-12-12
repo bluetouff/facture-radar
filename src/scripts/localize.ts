@@ -14,12 +14,12 @@ export function localText(value: string): string {
   if (exact) return exact;
   const prefix: [string, string][] = [
     ["Vous pouvez garder ", "You can keep "],
-    ["Vérifiez votre offre avant de garder ", "Check your plan before keeping "],
-    ["Une autre solution est nécessaire pour ", "You need another solution for "],
-    ["Il reste un point à compléter pour ", "One item still needs checking for "],
-    ["Vérifiez l'activation dans ", "Check activation in "],
+    ["Vérifiez votre offre avant de garder ", "Check your plan before you keep "],
+    ["Une autre solution est nécessaire pour ", "You’ll need another service for "],
+    ["Il reste un point à compléter pour ", "One detail to check for "],
+    ["Vérifiez l'activation dans ", "Check that e-invoicing is active in "],
     ["Il reste à activer ", "Activate "],
-    ["Import publié : ", "Documented import: "],
+    ["Import publié : ", "Supported import: "],
   ];
   for (const [fr, en] of prefix) if (text.startsWith(fr)) return en + text.slice(fr.length);
   const ready = /^Votre parcours (.+) semble prêt$/.exec(text);
@@ -35,7 +35,7 @@ export function localText(value: string): string {
     const types = /^(Documenté|À confirmer|Non couvert) : (.+)$/.exec(text);
     if (types) return `${types[1] === "Documenté" ? "Documented" : types[1] === "Non couvert" ? "Unavailable" : "Unconfirmed"}: ${fields(types[2]!)}`;
     const pending = /^(.+?) (?:restent|reste) à confirmer pour (.+)$/.exec(text);
-    if (pending) return `${pending[2]} still needs to confirm ${fields(pending[1]!)}`;
+    if (pending) return `Check whether ${pending[2]} supports ${fields(pending[1]!)}`;
     const missing = /^(.+?) (?:ne sont pas disponibles|n'est pas disponible) pour (.+)$/.exec(text);
     if (missing) return `Unavailable for ${missing[2]}: ${fields(missing[1]!)}`;
     const confirm = /^Les informations (?:publiques|disponibles) ne permettent pas encore de confirmer (.+?)\.$/.exec(text);
@@ -53,10 +53,16 @@ export function localText(value: string): string {
   const blockers = /^(\d+) points? bloquants? à corriger$/.exec(text);
   if (blockers) return `${blockers[1]} blocking issue${blockers[1] === "1" ? "" : "s"} to fix`;
   const passed = /^(\d+) contrôles réussis(?:, (\d+) points? à vérifier)?\.$/.exec(text);
-  if (passed) return `${passed[1]} checks passed${passed[2] ? `, ${passed[2]} to review` : ""}.`;
-  if (/^\d+ lignes? structurées?$/.test(text)) return text.replace(/lignes? structurées?/, "structured invoice lines");
-  if (/^\d+ ventilations? TVA complètes?$/.test(text)) return text.replace(/ventilations? TVA complètes?/, "complete VAT breakdowns");
-  if (/^\d+ mois$/.test(text)) return text.replace("mois", "months");
-  if (/^(?:dès )?[\d.,\s]+ € HT$/.test(text)) return text.replace(/^dès /, "from ").replace(/ HT$/, " excluding VAT");
+  if (passed) return `${passed[1]} check${passed[1] === "1" ? "" : "s"} passed${passed[2] ? `, ${passed[2]} to review` : ""}.`;
+  const count = /^(\d+) (lignes? structurées?|ventilations? TVA complètes?|mois)$/.exec(text);
+  if (count) {
+    const unit = count[2] === "mois" ? "month" : count[2]!.startsWith("ligne") ? "structured invoice line" : "complete VAT breakdown";
+    return `${count[1]} ${unit}${count[1] === "1" ? "" : "s"}`;
+  }
+  const price = /^(dès )?(\d+(?: \d{3})*)(,\d+)? € HT$/.exec(text);
+  if (price) {
+    const amount = price[2]!.replaceAll(" ", ",") + (price[3]?.replace(",", ".") ?? "");
+    return `${price[1] ? "from " : ""}€${amount} excluding VAT`;
+  }
   return value;
 }

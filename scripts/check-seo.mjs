@@ -75,7 +75,7 @@ for (const file of htmlFiles) {
     if (!html.includes(`hreflang="${lang}" href="https://pa.l0g.fr${lang === "en" ? "/en" : ""}${original}"`)) failures.push(`${publicPath}: hreflang ${lang}`);
   }
   if (!html.includes(`<html lang="${english ? "en" : "fr"}"`)) failures.push(`${publicPath}: langue incorrecte`);
-  for (const label of english ? ["Main actions", "Mobile main menu"] : ["Actions principales", "Menu principal mobile"]) {
+  for (const label of english ? ["Main menu", "Mobile navigation"] : ["Actions principales", "Menu principal mobile"]) {
     const navigation = capture(html, new RegExp(`<nav\\b[^>]*aria-label="${label}"[^>]*>([\\s\\S]*?)<\\/nav>`));
     if (!navigation.includes(`href="${english ? "/en" : ""}/annuaire/"`)) failures.push(`${publicPath} : annuaire absent du menu ${label}`);
   }

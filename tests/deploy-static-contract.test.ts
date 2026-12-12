@@ -62,6 +62,10 @@ validator = sys.stdin.read()
 required = next(ast.literal_eval(n.value) for n in ast.parse(validator).body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "required" for t in n.targets))
 cases = [
     ("webp", "_astro/hero.webp", False, None, True),
+    ("en-extra", "en/extra.html", False, None, False),
+    ("en-missing", "_astro/hero.webp", False, "en/index.html", False),
+    ("en-script", "en/script.js", False, None, False),
+    ("fr-missing", "other.html", False, None, False),
     ("active-file", "_astro/hero.php", False, None, False),
     ("traversal", "../hero.webp", False, None, False),
     ("symlink", "_astro/hero.webp", True, None, False),
@@ -72,7 +76,8 @@ with tempfile.TemporaryDirectory(prefix="pa-archive-test-") as tmp:
     for name, extra, symlink, omit, allowed in cases:
         path = pathlib.Path(tmp) / (name + ".tar.gz")
         with tarfile.open(path, "w:gz", format=tarfile.USTAR_FORMAT) as archive:
-            for entry in sorted(required - {omit}) + [f"_astro/asset-{i}.css" for i in range(80)] + [extra]:
+            mirrors = {"en/" + path for path in required if path.endswith(".html")}
+            for entry in sorted((required | mirrors) - {omit}) + [f"_astro/asset-{i}.css" for i in range(80)] + [extra]:
                 info = tarfile.TarInfo(entry)
                 if symlink and entry == extra:
                     info.type = tarfile.SYMTYPE
