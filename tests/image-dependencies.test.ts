@@ -19,10 +19,11 @@ function assertMinimum(version: string, minimum: readonly number[], name: string
   }
 }
 
-test("le lock exclut les versions Astro et Sharp affectées par les alertes connues", () => {
+test("le lock exclut les versions affectées d’Astro, Sharp et css-what, copies imbriquées incluses", () => {
   // AVIF, GHSA-mh32-jxcr-mh9f and GHSA-r3h5-4585-7x3w; include nested/platform copies.
   const requirements = [
     { path: /(?:^|\/)node_modules\/astro$/, minimum: [7, 4, 7] },
+    { path: /(?:^|\/)node_modules\/css-what$/, minimum: [8, 1, 0] },
     { path: /(?:^|\/)node_modules\/sharp$/, minimum: [0, 35, 4] },
     { path: /(?:^|\/)node_modules\/@img\/sharp-(?!libvips-)/, minimum: [0, 35, 4] },
     { path: /(?:^|\/)node_modules\/@img\/sharp-libvips-/, minimum: [1, 3, 3] },
@@ -35,6 +36,20 @@ test("le lock exclut les versions Astro et Sharp affectées par les alertes conn
       assertMinimum(entry.version!, minimum, name);
     }
   }
+});
+
+test("SVGO et css-select chargent le correctif et préservent les styles du SVG", () => {
+  const svgoRequire = createRequire(astroRequire.resolve("svgo"));
+  const selectRequire = createRequire(svgoRequire.resolve("css-select"));
+  for (const from of [svgoRequire, selectRequire]) {
+    assertMinimum(from("css-what/package.json").version, [8, 1, 0], "css-what chargé");
+    const { parse } = from("css-what");
+    assert.throws(() => parse("path["));
+    assert.throws(() => parse("svg > :not("));
+  }
+  const { optimize } = astroRequire("svgo");
+  const { data } = optimize('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><style>g > path.mark{fill:red}</style><g><path class="mark" d="M1 1h8v8H1z"/></g></svg>');
+  assert.match(data, /<path\b[^>]*fill(?::|=")red/);
 });
 
 test("le service image charge Sharp et libheif corrigés", () => {
