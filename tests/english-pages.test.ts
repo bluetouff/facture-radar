@@ -8,6 +8,8 @@ const translations = JSON.parse(readFileSync(new URL("../src/translations/en.jso
 test("les traductions préservent les noms des plateformes et les identifiants techniques", () => {
   const names = new Set([
     ...platforms.map(platform => platform.displayName),
+    "Ami Compta", "ConsonanceWeb", "Copilote", "Crédit Mutuel", "Facnote", "Néoexpert",
+    "PA Référence", "PA Intégral", "Seres", "Sage Intacct", "Cyberattaque.org",
     "Cecurity", "Ciel Données Mobiles", "DGFiP", "SIREN", "SIRET", "UBL", "CII",
     "Factur-X", "Peppol", "MCP", "CNIL", "PPF", "242 nonies B",
   ]);
@@ -42,4 +44,16 @@ test("les sigles techniques et les fuseaux ne changent pas à la traduction", ()
       assert.match(target, new RegExp(`\\b${name}s?\\b`, "u"), source);
     }
   }
+});
+
+test("les conditions de gratuité et les montants TTC gardent leur sens", () => {
+  const free = translations["Application de facturation électronique annoncée gratuite et sans limite dans le temps"];
+  assert.match(free!, /free/i);
+  assert.match(free!, /no time limit|indefinitely|without a time limit/i);
+  const total = translations["Base TVA + TVA correspond au total TTC"];
+  assert.match(total!, /taxable amount|VAT base/i);
+  assert.match(total!, /total including VAT|VAT-inclusive total/i);
+  assert.match(translations["HT par mois"]!, /excluding VAT|excl\. VAT/i);
+  assert.doesNotMatch(translations["Explorer les offres gratuites sans compte imposé"]!, /taxed/i);
+  assert.match(translations["Explorer les offres gratuites sans compte imposé"]!, /bank account/i);
 });
