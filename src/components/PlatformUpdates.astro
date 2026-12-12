@@ -19,15 +19,15 @@ const updates = (slug ? updatesForPlatform(slug) : platformUpdates).slice(0, lim
 <style>
   .platform-updates { margin-block: 2rem; min-width: 0; }
   .platform-updates > header { margin-bottom: 1.1rem; }
-  .platform-updates h2 { margin: .65rem 0 .4rem; color: var(--bright); font-size: clamp(1.5rem,3vw,2.4rem); font-weight: 570; letter-spacing: -.045em; }
+  .platform-updates h2 { margin: .65rem 0 .4rem; color: var(--bright); font: 510 clamp(1.95rem,3.2vw,2.8rem)/1.12 var(--font-title); letter-spacing: -.045em; }
   .platform-updates header > p { margin: 0; color: var(--muted); font-size: .85rem; }
   .updates-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap: .8rem; }
-  article { min-width: 0; border: 1px solid #dedbd2; border-radius: .4rem; padding: 1.3rem; background: #fffcf5; scroll-margin-top: 7rem; }
-  .updates-grid article { border-top: 2px solid var(--bright); }
-  .update-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .72rem; color: var(--muted); }
+  article { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 1.3rem; background: #fff; scroll-margin-top: 7rem; }
+  .updates-grid article { border-top: 3px solid #46b595; }
+  .update-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .78rem; color: var(--muted); }
   .update-meta > span { color: var(--signal); font-weight: 600; }
   h3 { margin: .8rem 0 .5rem; color: var(--bright); font-size: 1rem; line-height: 1.45; font-weight: 600; }
-  article > p { color: var(--paper); font-size: .83rem; line-height: 1.7; }
+  article > p { color: var(--paper); font-size: .91rem; line-height: 1.65; }
   .update-profiles { display: flex; flex-wrap: wrap; gap: .7rem; }
   a { color: var(--signal); font-size: .8rem; }
   details { margin-top: .85rem; border-top: 1px solid var(--line); padding-top: .6rem; font-size: .78rem; }

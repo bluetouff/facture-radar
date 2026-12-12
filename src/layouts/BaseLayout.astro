@@ -1,6 +1,5 @@
 ---
 import "@fontsource-variable/inter";
-import "@fontsource-variable/jetbrains-mono";
 import "@fontsource-variable/newsreader";
 import "@fontsource-variable/newsreader/wght-italic.css";
 import "../styles/global.css";
@@ -9,8 +8,6 @@ import InterfaceIcon from "../components/InterfaceIcon.astro";
 import BrandMark from "../components/BrandMark.astro";
 import CompareSelection from "../components/CompareSelection.astro";
 import FolioArt from "../components/FolioArt.astro";
-import { platforms } from "../data/platforms";
-import { practicalQuestions } from "../data/practical-questions";
 import officialDirectory from "../data/official-directory.json";
 import sources from "../data/sources.json";
 
@@ -37,15 +34,15 @@ const shareLinks = [
   { label: "E-mail", icon: "email", href: `mailto:?subject=${encodedShareTitle}&body=${encodedEmailBody}`, tone: "email", external: false },
 ] as const;
 const primaryNav = [
-  { href: "/annuaire/", label: "Annuaire des PA", hint: `${platforms.length} fiches, liste complète`, icon: "directory", tone: "green" },
-  { href: "/verifier-mon-outil/", label: "Vérifier mon outil", hint: "Garder, compléter ou changer", icon: "route", tone: "violet" },
-  { href: "/verifier-une-facture/", label: "Vérifier une facture", hint: "Factur-X ou XML, contrôle local", icon: "invoice", tone: "blue" },
-  { href: "/diagnostic/", label: "Choisir une plateforme", hint: "3 questions, toutes les options", icon: "target", tone: "green" },
+  { href: "/annuaire/", label: "Annuaire", icon: "directory" },
+  { href: "/comparer/", label: "Comparer", icon: "layers" },
+  { href: "/questions/", label: "Questions", icon: "question" },
+  { href: "/incidents/", label: "Incidents", icon: "shield" },
 ] as const;
 const resourceNav = [
-  { href: "/incidents/", label: "Incidents et disponibilité", hint: "Avis sourcés, périmètres et suivi des résolutions", icon: "shield" },
-  { href: "/comparer/", label: "Comparer des PA", hint: "Jusqu’à trois plateformes, critère par critère", icon: "layers" },
-  { href: "/questions/", label: `${practicalQuestions.length} questions pratiques`, hint: "Des réponses directement utilisables", icon: "question" },
+  { href: "/verifier-mon-outil/", label: "Garder mon logiciel", hint: "Identifier la plateforme associée", icon: "monitor" },
+  { href: "/diagnostic/", label: "Choisir une plateforme", hint: "Trois questions pour orienter le choix", icon: "compass" },
+  { href: "/verifier-une-facture/", label: "Contrôler une facture", hint: "PDF Factur-X ou XML, sur cet appareil", icon: "file" },
   { href: "/plateformes/", label: "Plateformes par usage", hint: "Sélection de fiches détaillées", icon: "layers" },
   { href: "/a-propos/", label: "Pourquoi PA Check ?", hint: "De l’enquête l0g à l’outil", icon: "route" },
   { href: "/contribuer/", label: "Mettre à jour une fiche", hint: "Pour les plateformes agréées", icon: "action" },
@@ -59,6 +56,7 @@ const footerGroups = [
       { href: "/verifier-mon-outil/", label: "Vérifier mon outil", icon: "route" },
       { href: "/verifier-une-facture/", label: "Contrôler une facture", icon: "invoice" },
       { href: "/diagnostic/", label: "Choisir une plateforme", icon: "target" },
+      { href: "/comparer/", label: "Comparer des offres", icon: "layers" },
     ],
   },
   {
@@ -67,7 +65,7 @@ const footerGroups = [
       { href: "/incidents/", label: "Veille des incidents", icon: "shield" },
       { href: "/questions/", label: "Questions pratiques", icon: "question" },
       { href: "/plateformes/", label: "Plateformes étudiées", icon: "layers" },
-      { href: "/annuaire/", label: "Annuaire officiel", icon: "directory" },
+      { href: "/annuaire/", label: "Annuaire des plateformes", icon: "directory" },
       { href: "/a-propos/", label: "Pourquoi PA Check ?", icon: "search" },
     ],
   },
@@ -97,7 +95,7 @@ const resourceIsCurrent = resourceNav.some(({ href }) => isCurrent(href));
     {isHome && <meta itemprop="name" content="PA Check" />}
     {isHome && <meta itemprop="alternateName" content="PA Check facturation électronique" />}
     {isHome && <meta itemprop="url" content={canonicalUrl} />}
-    <meta name="theme-color" content="#f1ede4" />
+    <meta name="theme-color" content="#ebfcf5" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; base-uri 'self'; connect-src 'self'; font-src 'self' data:; form-action 'self'; img-src 'self' data:; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; upgrade-insecure-requests"
@@ -127,86 +125,53 @@ const resourceIsCurrent = resourceNav.some(({ href }) => isCurrent(href));
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header class="site-header">
-      <div class="header-shell header-inner">
+      <div class="shell header-inner">
         <a class="brand" href="/" aria-label="PA Check, facturation électronique, accueil">
-          <span class="brand-mark" aria-hidden="true"><BrandMark /></span>
-          <span class="brand-copy"><strong><span>PA</span> Check</strong><small>Facturation électronique</small></span>
+          <span class="brand-mark" aria-hidden="true"><BrandMark /></span>PA Check
         </a>
         <nav class="main-nav" aria-label="Actions principales">
-          {primaryNav.map(({ href, label, hint, icon, tone }) => (
-            <a class={`nav-action tone-${tone}`} href={href} aria-current={isCurrent(href) ? "page" : undefined}>
-              <span class="nav-icon"><InterfaceIcon name={icon} /></span>
-              <span class="nav-copy"><strong>{label}</strong><small>{hint}</small></span>
-            </a>
+          {primaryNav.map(({ href, label }) => (
+            <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>{label}</a>
           ))}
         </nav>
-        <div class="header-tools">
-          <details class="resource-menu">
-            <summary class:list={{ current: resourceIsCurrent }}>
-              <span class="summary-icon"><InterfaceIcon name="grid" /></span>
-              <span>Explorer</span>
-              <InterfaceIcon name="chevron" />
-            </summary>
-            <div class="resource-popover">
-              <p>Ressources</p>
-              <nav aria-label="Ressources">
-                {resourceNav.map(({ href, label, hint, icon }) => (
-                  <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
-                    <span><InterfaceIcon name={icon} /></span>
-                    <strong>{label}<small>{hint}</small></strong>
-                  </a>
-                ))}
-              </nav>
-              <nav class="share-cluster" aria-label="Partager cette page">
-                <span>Partager</span>
-                <div>
-                  {shareLinks.map(({ label, icon, href, tone, external }) => (
-                    <a
-                      class={`share-link share-${tone}`}
-                      href={href}
-                      aria-label={`Partager sur ${label}`}
-                      title={label}
-                      target={external ? "_blank" : undefined}
-                      rel={external ? "noopener noreferrer" : undefined}
-                    ><InterfaceIcon name={icon} /></a>
-                  ))}
-                </div>
-              </nav>
-              <div class="source-note"><InterfaceIcon name="shield" /><span><strong>Informations sourcées</strong><small>Mises à jour et limites affichées</small></span></div>
-            </div>
-          </details>
-          <details class="mobile-menu">
-            <summary><InterfaceIcon name="menu" /><span>Menu</span></summary>
-            <div class="mobile-popover">
-              <p>Que voulez-vous faire ?</p>
-              <nav aria-label="Menu principal mobile">
-                {primaryNav.map(({ href, label, hint, icon, tone }) => (
-                  <a class={`tone-${tone}`} href={href} aria-current={isCurrent(href) ? "page" : undefined}>
-                    <span class="nav-icon"><InterfaceIcon name={icon} /></span>
-                    <strong>{label}<small>{hint}</small></strong>
-                  </a>
-                ))}
-              </nav>
-              <p>Partager cette page</p>
-              <nav class="mobile-share" aria-label="Partager cette page">
+        <details class="resource-menu">
+          <summary class:list={{ current: resourceIsCurrent }}>
+            <span class="desktop-label">Outils <InterfaceIcon name="chevron" /></span>
+            <span class="mobile-label"><InterfaceIcon name="menu" /><span class="visually-hidden">Menu</span></span>
+          </summary>
+          <div class="resource-popover">
+            <nav class="mobile-nav" aria-label="Menu principal mobile">
+              {primaryNav.map(({ href, label, icon }) => (
+                <a href={href} aria-current={isCurrent(href) ? "page" : undefined}><InterfaceIcon name={icon} />{label}</a>
+              ))}
+            </nav>
+            <p>Outils et ressources</p>
+            <nav aria-label="Ressources">
+              {resourceNav.map(({ href, label, hint, icon }) => (
+                <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
+                  <span><InterfaceIcon name={icon} /></span>
+                  <strong>{label}<small>{hint}</small></strong>
+                </a>
+              ))}
+            </nav>
+            <nav class="share-cluster" aria-label="Partager cette page">
+              <span>Partager</span>
+              <div>
                 {shareLinks.map(({ label, icon, href, tone, external }) => (
                   <a
-                    class={`share-${tone}`}
+                    class={`share-link share-${tone}`}
                     href={href}
+                    aria-label={`Partager sur ${label}`}
+                    title={label}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
-                  ><InterfaceIcon name={icon} /><span>{label}</span></a>
+                  ><InterfaceIcon name={icon} /></a>
                 ))}
-              </nav>
-              <p>Explorer</p>
-              <nav class="mobile-resources" aria-label="Ressources mobiles">
-                {resourceNav.map(({ href, label, icon }) => (
-                  <a href={href} aria-current={isCurrent(href) ? "page" : undefined}><InterfaceIcon name={icon} /><span>{label}</span></a>
-                ))}
-              </nav>
-            </div>
-          </details>
-        </div>
+              </div>
+            </nav>
+          </div>
+        </details>
+        <a class="initiative" href="/a-propos/">Une initiative de <strong>l0g</strong> <InterfaceIcon name="arrow" /></a>
       </div>
     </header>
     <main id="contenu">
@@ -266,22 +231,19 @@ const resourceIsCurrent = resourceNav.some(({ href }) => isCurrent(href));
       </div>
     </footer>
     <script>
-      const menus = [...document.querySelectorAll<HTMLDetailsElement>(".site-header details")];
-      menus.forEach(menu => menu.addEventListener("toggle", () => {
-        if (menu.open) menus.forEach(other => { if (other !== menu) other.open = false; });
-      }));
-      document.addEventListener("click", event => {
-        if (!(event.target instanceof Node)) return;
-        for (const menu of menus) if (menu.open && !menu.contains(event.target)) menu.open = false;
-      });
-      document.addEventListener("keydown", event => {
-        if (event.key !== "Escape") return;
-        for (const menu of menus) {
-          if (!menu.open) continue;
+      const menu = document.querySelector<HTMLDetailsElement>(".resource-menu");
+      const dismiss = (event: Event) => {
+        if (menu?.open && !event.composedPath().includes(menu)) menu.open = false;
+      };
+      document.addEventListener("click", dismiss);
+      document.addEventListener("focusin", dismiss);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu?.open) {
           menu.open = false;
           menu.querySelector("summary")?.focus();
         }
       });
+      window.addEventListener("pageshow", () => { if (menu) menu.open = false; });
     </script>
   </body>
 </html>

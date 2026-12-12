@@ -66,20 +66,20 @@ import InterfaceIcon from "../components/InterfaceIcon.astro";
   .origin-hero > div:first-child > p { max-width: 45rem; margin: 1.25rem 0 0; color: var(--paper); font-size: clamp(.98rem,1.8vw,1.12rem); line-height: 1.72; }
   .origin-hero .button { gap: .5rem; }
   .origin-hero .button :global(svg) { width: 1rem; height: 1rem; }
-  .investigation-map { position: relative; overflow: hidden; border-radius: 1.4rem; padding: 1.25rem; background: #101b2c; color: #fff; box-shadow: 0 1.7rem 4rem rgba(20,36,58,.2); }
+  .investigation-map { position: relative; overflow: hidden; border-radius: 1.4rem; padding: 1.25rem; background: var(--bright); color: #fff; box-shadow: 0 1.7rem 4rem rgba(20,36,58,.2); }
   .investigation-map::before { position: absolute; inset: 0; background-image: linear-gradient(rgba(148,164,197,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(148,164,197,.07) 1px, transparent 1px); background-size: 22px 22px; content: ""; }
   .investigation-map > * { position: relative; z-index: 1; }
-  .investigation-map header { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.13); padding-bottom: .75rem; color: #94a5ff; font: 680 .65rem/1 var(--font-mono); text-transform: uppercase; }
+  .investigation-map header { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.13); padding-bottom: .75rem; color: #94a5ff; font: 680 .78rem/1 var(--font-mono); text-transform: uppercase; }
   .investigation-map h2 { margin: 1.5rem 0 2.2rem; color: #fff; font-size: clamp(1.75rem,3.6vw,2.55rem); font-weight: 560; line-height: 1.08; letter-spacing: -.034em; }
   .investigation-route { position: relative; display: grid; grid-template-columns: repeat(5,1fr); }
-  .investigation-route::before { position: absolute; top: 1.05rem; right: 8%; left: 8%; height: 2px; background: linear-gradient(90deg,#69dcc5,#7c93ff,#b98af2,#ef9e78); content: ""; }
+  .investigation-route::before { position: absolute; top: 1.05rem; right: 8%; left: 8%; height: 2px; background: linear-gradient(90deg,#69dcc5,#7c93ff,#b98af2,var(--lime)); content: ""; }
   .investigation-route span { position: relative; display: grid; justify-items: center; gap: .55rem; }
-  .investigation-route b { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 2px solid #7187f0; border-radius: 50%; background: #101b2c; color: #b8c3ff; font: 700 .58rem/1 var(--font-mono); }
+  .investigation-route b { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 2px solid #7187f0; border-radius: 50%; background: var(--bright); color: #b8c3ff; font: 700 .78rem/1 var(--font-mono); }
   .investigation-route span:nth-child(1) b { border-color: #69dcc5; color: #69dcc5; }
   .investigation-route span:nth-child(4) b { border-color: #b98af2; color: #d4b6ff; }
-  .investigation-route span:nth-child(5) b { border-color: #ef9e78; color: #ffc0a7; }
-  .investigation-route small { color: rgba(255,255,255,.65); font-size: .58rem; }
-  .investigation-map > p { margin: 1.8rem 0 .15rem; color: rgba(255,255,255,.62); font-size: .7rem; }
+  .investigation-route span:nth-child(5) b { border-color: var(--lime); color: var(--lime); }
+  .investigation-route small { color: rgba(255,255,255,.65); font-size: .78rem; }
+  .investigation-map > p { margin: 1.8rem 0 .15rem; color: rgba(255,255,255,.62); font-size: .78rem; }
   .continuity { padding-block: 1.5rem 5rem; }
   .continuity > header { display: grid; grid-template-columns: .55fr 1.2fr 1fr; gap: 2rem; align-items: end; border-bottom: 1px solid var(--line); padding-bottom: 1.5rem; }
   .continuity h2 { margin: 0; color: var(--bright); font-size: clamp(1.65rem,2.8vw,2.3rem); font-weight: 590; letter-spacing: -.032em; }
@@ -88,7 +88,7 @@ import InterfaceIcon from "../components/InterfaceIcon.astro";
   .continuity-flow article { position: relative; min-height: 13rem; border: 1px solid var(--line); border-radius: 1rem; padding: 1rem; background: rgba(255,255,255,.76); }
   .continuity-flow article > span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .75rem; background: var(--signal-soft); color: var(--signal); }
   .continuity-flow article > span :global(svg) { width: 1.1rem; height: 1.1rem; }
-  .continuity-flow article > b { position: absolute; top: 1rem; right: 1rem; color: var(--accent); font: 700 .65rem/1 var(--font-mono); }
+  .continuity-flow article > b { position: absolute; top: 1rem; right: 1rem; color: var(--accent); font: 700 .78rem/1 var(--font-mono); }
   .continuity-flow h3 { margin: 1.3rem 0 .4rem; color: var(--bright); }
   .continuity-flow p { margin: 0; color: var(--muted); font-size: .78rem; }
   .continuity-flow > i { width: 2.2rem; height: 1px; background: linear-gradient(90deg,var(--signal),var(--accent)); }
@@ -96,7 +96,7 @@ import InterfaceIcon from "../components/InterfaceIcon.astro";
   .editorial-card { border: 1px solid var(--line); border-radius: 1.2rem; padding: clamp(1.2rem,3vw,2rem); background: rgba(255,255,255,.8); }
   .editorial-card h2 { max-width: 24ch; margin: .8rem 0 0; color: var(--bright); font-size: clamp(1.35rem,2.5vw,1.9rem); font-weight: 590; line-height: 1.17; letter-spacing: -.027em; }
   .editorial-card > p:not(.mono-label) { color: var(--paper); }
-  .editorial-card > a { display: inline-flex; gap: .5rem; align-items: center; margin-top: .6rem; color: var(--signal); font-size: .75rem; font-weight: 720; }
+  .editorial-card > a { display: inline-flex; gap: .5rem; align-items: center; margin-top: .6rem; color: var(--signal); font-size: .78rem; font-weight: 720; }
   .editorial-card > a :global(svg) { width: 1rem; height: 1rem; }
   .signal-card { background: linear-gradient(145deg,var(--signal-soft),#fff); }
   .signal-card > div { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: start; margin-top: .8rem; }

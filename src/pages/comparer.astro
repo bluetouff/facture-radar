@@ -7,12 +7,21 @@ import CompareTool from "../components/CompareTool.astro";
   title="Comparer trois plateformes | PA Check"
   description="Comparez côte à côte le prix, les fonctions et les conditions de trois plateformes de facturation électronique."
 >
-  <section class="shell page-hero">
-    <span class="eyebrow">jusqu'à trois plateformes</span>
-    <h1>Comparez les plateformes point par point.</h1>
-    <p>Prix, fonctions, accès et conditions sont présentés côte à côte. Les informations à confirmer restent clairement signalées.</p>
-  </section>
-  <section class="shell">
+  <div class="compare-intro">
+    <section class="shell page-hero">
+      <span class="eyebrow">Deux ou trois plateformes</span>
+      <h1>Comparer les plateformes</h1>
+      <p>Sélectionnez les offres pour comparer leurs tarifs, leurs fonctions et leurs conditions d’accès. Vous pourrez ensuite afficher uniquement les différences.</p>
+      <a href="/annuaire/">Choisir dans l’annuaire <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+  <div class="shell">
     <CompareTool />
-  </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .compare-intro { margin-bottom: -2.25rem; padding-bottom: 2rem; background: var(--mint-wash); border-bottom: 1px solid var(--line); }
+  .compare-intro a { display: inline-flex; gap: .6rem; align-items: center; min-height: 2.75rem; margin-top: .65rem; color: var(--signal); font-size: .94rem; font-weight: 650; }
+  .compare-intro a:hover { text-decoration: underline; text-underline-offset: .25rem; }
+</style>

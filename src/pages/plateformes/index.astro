@@ -43,7 +43,7 @@ let dossierIndex = 0;
       <div class="atlas-hero-copy">
         <span class="atlas-edition">sélection par usage · annuaire complet disponible</span>
         <p class="atlas-kicker">l'atlas PA Check</p>
-        <h1>Les plateformes agréées de facturation électronique, sans podium.</h1>
+        <h1>Quelle plateforme agréée pour votre activité&nbsp;?</h1>
         <p>Commencez par votre façon de travailler. Chaque dossier rassemble les offres, les fonctions documentées et les questions à poser à l’éditeur.</p>
         <div class="atlas-legend">
           <span><i class="known"></i> information documentée</span>
@@ -108,12 +108,12 @@ let dossierIndex = 0;
 </BaseLayout>
 
 <style>
-  .atlas-hero { position: relative; overflow: hidden; padding-block: clamp(3.4rem,7vw,6rem); background: #101a2c; color: #fff; }
+  .atlas-hero { position: relative; overflow: hidden; padding-block: clamp(2rem,4vw,3.8rem); background: var(--bright); color: #fff; }
   .atlas-hero::before { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size: 32px 32px; mask-image: linear-gradient(90deg,#000,transparent 66%); content: ""; }
   .atlas-hero-layout { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 21rem; gap: clamp(3rem,8vw,8rem); align-items: center; }
-  .atlas-edition { display: inline-block; color: rgba(255,255,255,.52); font: 610 .75rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .atlas-edition { display: inline-block; color: rgba(255,255,255,.52); font: 610 .78rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
   .atlas-kicker { margin: 1.2rem 0 0; color: #76dcc8; font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-  .atlas-hero h1 { max-width: 24ch; margin: .8rem 0 0; color: #fff; font-family: var(--font-title); font-size: var(--title-size); font-weight: 400; line-height: 1.2; letter-spacing: -.015em; }
+  .atlas-hero h1 { max-width: 24ch; margin: .8rem 0 0; color: #fff; font-family: var(--font-title); font-size: var(--title-size); font-weight: 510; line-height: 1.08; letter-spacing: -.043em; }
   .atlas-hero-copy > p:last-of-type { max-width: 45rem; margin: 1.25rem 0 0; color: rgba(239,244,255,.7); font-size: 1rem; line-height: 1.72; }
   .atlas-legend { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; margin-top: 1.5rem; }
   .atlas-legend span { display: inline-flex; gap: .42rem; align-items: center; color: rgba(255,255,255,.68); font-size: .76rem; }
@@ -123,7 +123,7 @@ let dossierIndex = 0;
   .atlas-visual { position: relative; display: grid; overflow: hidden; min-height: 20rem; place-items: center; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; background: radial-gradient(circle,rgba(116,137,242,.22),transparent 50%),rgba(255,255,255,.025); }
   .atlas-visual .folio { position: absolute; top: 2rem; color: rgba(255,255,255,.16); font: 720 5.5rem/1 var(--font-mono); letter-spacing: -.12em; }
   .atlas-visual strong { position: relative; z-index: 2; margin-top: 2rem; color: #fff; font-size: 4.4rem; font-weight: 520; line-height: 1; letter-spacing: -.08em; }
-  .atlas-visual small { position: absolute; bottom: 3rem; color: #8ee0cf; font: 650 .75rem/1.45 var(--font-mono); text-align: center; }
+  .atlas-visual small { position: absolute; bottom: 3rem; color: #8ee0cf; font: 650 .78rem/1.45 var(--font-mono); text-align: center; }
   .orbit { position: absolute; border: 1px solid rgba(144,160,247,.23); border-radius: 50%; }
   .orbit-one { width: 12rem; height: 12rem; }
   .orbit-two { width: 16rem; height: 16rem; border-color: rgba(118,220,200,.16); }
@@ -131,7 +131,7 @@ let dossierIndex = 0;
   .atlas-scale i { width: 1px; height: .7rem; background: rgba(255,255,255,.2); }
   .atlas-orientation { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3,1fr); gap: .75rem; margin-top: -1.5rem; }
   .atlas-orientation a { display: grid; grid-template-columns: auto 1fr auto; gap: .75rem; align-items: center; border: 1px solid var(--line); border-radius: 1rem; padding: .9rem; background: rgba(255,255,255,.96); box-shadow: 0 .8rem 2.2rem rgba(27,40,72,.09); }
-  .atlas-orientation > a > span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .7rem; background: var(--signal-soft); color: var(--signal); font: 700 .75rem/1 var(--font-mono); }
+  .atlas-orientation > a > span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .7rem; background: var(--signal-soft); color: var(--signal); font: 700 .78rem/1 var(--font-mono); }
   .atlas-orientation p { display: grid; margin: 0; }
   .atlas-orientation strong { color: var(--bright); font-size: .82rem; }
   .atlas-orientation small { color: var(--muted); font-size: .76rem; }
@@ -145,7 +145,7 @@ let dossierIndex = 0;
   .atlas-section { scroll-margin-top: 7rem; padding-top: clamp(3rem,6vw,5rem); }
   .atlas-section > header { display: grid; grid-template-columns: 3rem minmax(14rem,.75fr) minmax(18rem,1fr); gap: 1.3rem; align-items: end; margin-bottom: 1.4rem; }
   .atlas-section > header > span { align-self: start; color: var(--signal); font: 720 .76rem/1 var(--font-mono); }
-  .atlas-section header div > p { margin: 0; color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .atlas-section header div > p { margin: 0; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
   .atlas-section h2 { margin: .35rem 0 0; color: var(--bright); font-size: clamp(1.55rem,3vw,2.3rem); font-weight: 540; letter-spacing: -.035em; }
   .atlas-section > header > p { max-width: 43rem; margin: 0; color: var(--muted); font-size: .86rem; }
   .atlas-list { overflow: hidden; border: 1px solid var(--line); border-radius: 1.1rem; background: rgba(255,255,255,.36); box-shadow: 0 1rem 3rem rgba(41,57,86,.045); }

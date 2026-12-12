@@ -169,10 +169,10 @@ const stateLabels = {
 
 <style>
   .practical-router { overflow: hidden; scroll-margin-top: 5.5rem; border: 1px solid color-mix(in srgb, var(--signal) 20%, var(--line)); border-radius: 1.35rem; background: rgba(255,255,255,.96); box-shadow: 0 1.2rem 3.8rem rgba(31,46,77,.11); }
-  .router-head { display: grid; grid-template-columns: auto 1fr auto; gap: .8rem; align-items: center; padding: 1.15rem 1.2rem; background: linear-gradient(120deg, #14243a, #1d3155); }
-  .router-mark { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgba(255,255,255,.16); border-radius: .8rem; background: rgba(255,255,255,.08); color: #aebcff; }
+  .router-head { display: grid; grid-template-columns: auto 1fr auto; gap: .8rem; align-items: center; padding: 1.15rem 1.2rem; background: linear-gradient(120deg, var(--bright), #1d3155); }
+  .router-mark { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgba(255,255,255,.16); border-radius: .8rem; background: rgba(255,255,255,.08); color: var(--lime); }
   .router-head > div:nth-child(2) { min-width: 0; }
-  .router-head small { color: #aebcff; font-size: .76rem; font-weight: 760; letter-spacing: .045em; text-transform: uppercase; }
+  .router-head small { color: var(--lime); font-size: .76rem; font-weight: 760; letter-spacing: .045em; text-transform: uppercase; }
   .router-head h2 { margin: .12rem 0 0; color: #fff; font-size: 1.08rem; letter-spacing: -.025em; }
   .freshness { border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: .42rem .6rem; color: rgba(255,255,255,.72); font-size: .78rem; white-space: nowrap; }
   .need-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; border-bottom: 1px solid var(--line); padding: .7rem; background: var(--surface-2); }
@@ -181,7 +181,7 @@ const stateLabels = {
   .need-switch :global(svg) { flex: 0 0 auto; width: 1rem; height: 1rem; }
   blockquote { position: relative; margin: 0; border-bottom: 1px solid var(--line); padding: 1.1rem 1.2rem 1.1rem 2.4rem; color: var(--bright); font-size: .95rem; font-weight: 650; line-height: 1.5; }
   blockquote::before { position: absolute; top: .9rem; left: 1.05rem; color: var(--signal); content: "“"; font-size: 2rem; line-height: 1; }
-  .route-map { display: grid; grid-template-columns: 1fr 2.4rem 1fr 2.4rem 1fr; align-items: center; margin-top: -.2rem; padding: 0 1.2rem 1rem; background: linear-gradient(90deg, #f7f9fc, #fff); }
+  .route-map { display: grid; grid-template-columns: 1fr 2.4rem 1fr 2.4rem 1fr; align-items: center; margin-top: -.2rem; padding: 0 1.2rem 1rem; background: linear-gradient(90deg, var(--surface-2), #fff); }
   .route-map > div { min-width: 0; border: 1px solid var(--line); border-radius: .75rem; padding: .7rem; background: #fff; }
   .route-map span { color: var(--signal); font: 750 .78rem/1 var(--font-mono); }
   .route-map strong, .route-map small { display: block; }
@@ -222,7 +222,7 @@ const stateLabels = {
   .route-option dd small { margin-left: auto; color: var(--success); font-size: .78rem; font-weight: 670; }
   .route-option [data-state="confirm"] dd small { color: var(--amber); }
   .route-option [data-state="unknown"] dd small { color: var(--muted); }
-  .route-option dl > .price-row { grid-column: 1 / -1; border-right: 0; background: #f8fafc; }
+  .route-option dl > .price-row { grid-column: 1 / -1; border-right: 0; background: var(--surface-2); }
   .price-row dd { color: var(--signal); }
   .unknown-box, .test-box { margin: .8rem 1rem 0; border-radius: .75rem; padding: .78rem .85rem; }
   .unknown-box { border: 1px solid color-mix(in srgb, var(--amber) 24%, var(--line)); background: var(--amber-soft); }
@@ -234,11 +234,11 @@ const stateLabels = {
   .option-links { display: flex; flex-wrap: wrap; gap: 1rem; align-items: start; padding: .9rem 1rem 1rem; }
   .option-links > a { color: var(--signal); font-size: .76rem; font-weight: 700; text-decoration: underline; text-underline-offset: .18rem; }
   .option-links details { flex: 1 1 18rem; margin: 0; }
-  .option-links summary { display: flex; gap: .35rem; align-items: center; color: var(--signal); cursor: pointer; font-size: .75rem; font-weight: 700; }
+  .option-links summary { display: flex; gap: .35rem; align-items: center; color: var(--signal); cursor: pointer; font-size: .78rem; font-weight: 700; }
   .option-links summary :global(svg) { width: 1rem; height: 1rem; }
   .option-links ul { display: grid; gap: .55rem; margin: .7rem 0 0; padding: 0; list-style: none; }
   .option-links li { display: grid; }
-  .option-links li a { color: var(--paper); font-size: .75rem; text-decoration: underline; text-underline-offset: .15rem; }
+  .option-links li a { color: var(--paper); font-size: .78rem; text-decoration: underline; text-underline-offset: .15rem; }
   .option-links li small { color: var(--muted); font-size: .78rem; }
   .decision-tools { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; border-top: 1px solid var(--line); padding: 1.2rem; background: var(--surface-2); }
   .decision-tools > div { border: 1px solid var(--line); border-radius: .9rem; padding: 1rem; background: #fff; }
@@ -246,7 +246,7 @@ const stateLabels = {
   .decision-tools h3 { margin: .3rem 0 0; color: var(--bright); font-size: 1rem; }
   .decision-tools p { color: var(--paper); font-size: .82rem; }
   .decision-tools .button { gap: .45rem; margin-top: .2rem; }
-  .vendor-question button { display: inline-flex; gap: .4rem; align-items: center; border: 1px solid var(--line-strong); border-radius: .65rem; padding: .62rem .75rem; background: #fff; color: var(--bright); cursor: pointer; font-size: .75rem; font-weight: 700; }
+  .vendor-question button { display: inline-flex; gap: .4rem; align-items: center; border: 1px solid var(--line-strong); border-radius: .65rem; padding: .62rem .75rem; background: #fff; color: var(--bright); cursor: pointer; font-size: .78rem; font-weight: 700; }
   .vendor-question button :global(svg) { width: 1rem; height: 1rem; }
   #vendor-question-status { display: block; margin-top: .45rem; color: var(--success); font-size: .76rem; }
   .compact-proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; padding: 0 1.2rem 1.2rem; }
@@ -255,7 +255,7 @@ const stateLabels = {
   .compact-proof span { color: var(--muted); font-size: .76rem; }
   .compact-proof strong { margin-top: .2rem; color: var(--bright); font-size: .78rem; }
   .compact-proof > a { display: flex; grid-column: 1 / -1; justify-content: space-between; align-items: center; border-radius: .7rem; padding: .75rem .85rem; background: var(--signal); color: #fff; font-size: .76rem; font-weight: 720; }
-  .compact-proof > a:hover { color: #fff; background: #334cc8; }
+  .compact-proof > a:hover { color: #fff; background: var(--signal); }
   .compact-proof :global(svg) { width: 1rem; height: 1rem; }
   .compact .router-head { grid-template-columns: auto 1fr; }
   .compact .freshness { display: none; }

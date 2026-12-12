@@ -146,13 +146,13 @@ const routeSources = (sourceIds: string[]) => [...new Set(sourceIds)]
 </section>
 
 <style>
-  .passport { --passport-blue: #5267dc; --passport-ink: #10203c; --passport-green: #15866c; --passport-amber: #b56b1b; position: relative; overflow: hidden; margin-top: 1.2rem; border: 1px solid color-mix(in srgb,var(--signal) 25%,var(--line)); border-radius: 1.3rem; background: #f8faff; box-shadow: 0 1.4rem 3.8rem rgba(24,39,74,.1); }
+  .passport { --passport-blue: #5267dc; --passport-ink: var(--bright); --passport-green: #15866c; --passport-amber: #b56b1b; position: relative; overflow: hidden; margin-top: 1.2rem; border: 1px solid color-mix(in srgb,var(--signal) 25%,var(--line)); border-radius: 1.3rem; background: var(--surface-2); box-shadow: 0 1.4rem 3.8rem rgba(24,39,74,.1); }
   .passport::before { position: absolute; top: -12rem; right: -10rem; width: 28rem; height: 28rem; border: 1px solid rgba(109,126,225,.15); border-radius: 50%; box-shadow: 0 0 0 4rem rgba(109,126,225,.025),0 0 0 8rem rgba(24,134,108,.018); content: ""; pointer-events: none; }
-  .passport-head { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 1rem; align-items: center; padding: 1.25rem; background: linear-gradient(125deg,#0f1e38,#17294a 68%,#183b48); color: #fff; }
+  .passport-head { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 1rem; align-items: center; padding: 1.25rem; background: linear-gradient(125deg,var(--bright),#17294a 68%,#183b48); color: #fff; }
   .passport-head > div:nth-child(2) { min-width: 0; }
   .passport-head h3 { margin: .28rem 0 0; color: #fff; font-size: clamp(1.35rem,2.6vw,1.85rem); font-weight: 520; letter-spacing: -.035em; }
   .passport-head > div:nth-child(2) > p:last-child { max-width: 52rem; margin: .35rem 0 0; color: rgba(238,243,255,.7); font-size: .86rem; }
-  .passport-kicker { display: flex; gap: .5rem; align-items: center; margin: 0; color: #aebaff; font: 680 .8rem/1 var(--font-mono); letter-spacing: .04em; }
+  .passport-kicker { display: flex; gap: .5rem; align-items: center; margin: 0; color: var(--lime); font: 680 .8rem/1 var(--font-mono); letter-spacing: .04em; }
   .passport-kicker span { border-radius: .35rem; padding: .25rem .35rem; background: #7988ed; color: #fff; font-size: .76rem; }
   .passport-orbit { position: relative; display: grid; place-items: center; width: 4.2rem; height: 4.2rem; }
   .passport-orbit span,.passport-orbit i { position: absolute; border: 1px solid rgba(164,178,255,.36); border-radius: 50%; }
@@ -187,7 +187,7 @@ const routeSources = (sourceIds: string[]) => [...new Set(sourceIds)]
   .route-tabs button { position: relative; display: grid; min-width: 0; min-height: 4.5rem; gap: .12rem; align-content: center; border: 1px solid transparent; border-radius: .68rem; padding: .48rem .42rem; background: transparent; color: var(--muted); text-align: left; cursor: pointer; }
   .route-tabs button:hover { background: rgba(255,255,255,.65); color: var(--bright); }
   .route-tabs button[aria-selected="true"] { border-color: color-mix(in srgb,var(--passport-blue) 26%,var(--line)); background: #fff; color: var(--bright); box-shadow: 0 .45rem 1rem rgba(30,45,80,.09); }
-  .route-tabs button > span { color: var(--passport-blue); font: 680 .7rem/1 var(--font-mono); }
+  .route-tabs button > span { color: var(--passport-blue); font: 680 .78rem/1 var(--font-mono); }
   .route-tabs button strong { overflow: hidden; color: inherit; font-size: .82rem; font-weight: 680; text-overflow: ellipsis; white-space: nowrap; }
   .route-tabs button small { overflow: hidden; color: var(--muted); font-size: .76rem; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
   .route-tabs button::after { position: absolute; right: .45rem; top: .45rem; width: .42rem; height: .42rem; border-radius: 50%; background: #8590a4; content: ""; }
@@ -196,7 +196,7 @@ const routeSources = (sourceIds: string[]) => [...new Set(sourceIds)]
   .route-panels { position: relative; padding: 1rem 1.25rem 1.25rem; }
   .route-panel[hidden] { display: none !important; }
   .route-panel { overflow: hidden; border: 1px solid var(--line); border-radius: 1.05rem; background: #fff; box-shadow: 0 .9rem 2.5rem rgba(34,49,83,.07); }
-  .route-head { display: grid; grid-template-columns: minmax(13rem,.55fr) minmax(0,1.45fr); gap: 1rem; align-items: center; border-bottom: 1px solid var(--line); padding: 1rem; background: linear-gradient(105deg,#fff,#f5f7fd); }
+  .route-head { display: grid; grid-template-columns: minmax(13rem,.55fr) minmax(0,1.45fr); gap: 1rem; align-items: center; border-bottom: 1px solid var(--line); padding: 1rem; background: linear-gradient(105deg,#fff,var(--surface-2)); }
   .route-head > div > p { display: flex; gap: .4rem; align-items: center; margin: 0; color: var(--passport-green); font-size: .76rem; font-weight: 760; letter-spacing: .04em; text-transform: uppercase; }
   .route-state-dot { width: .48rem; height: .48rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 .2rem color-mix(in srgb,currentColor 14%,transparent); }
   .route-panel[data-route-state="constrained"] .route-head > div > p { color: var(--passport-amber); }
@@ -206,9 +206,9 @@ const routeSources = (sourceIds: string[]) => [...new Set(sourceIds)]
   .route-head > p { margin: 0; color: var(--paper); font-size: .86rem; line-height: 1.55; }
   .route-line { display: grid; grid-template-columns: repeat(4,1fr); padding: 1rem; }
   .route-fact { position: relative; display: grid; grid-template-columns: auto 1fr; gap: .62rem; min-width: 0; padding-right: .8rem; }
-  .route-fact:not(:last-child)::after { position: absolute; left: 1.55rem; right: -.1rem; top: .83rem; height: 1px; background: linear-gradient(90deg,#6b7fe5,#d5dbea); content: ""; }
+  .route-fact:not(:last-child)::after { position: absolute; left: 1.55rem; right: -.1rem; top: .83rem; height: 1px; background: linear-gradient(90deg,#6b7fe5,var(--line)); content: ""; }
   .fact-node { position: relative; z-index: 1; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border: 1px solid #8a99e6; border-radius: 50%; background: #f2f4ff; color: #5367d3; }
-  .fact-node b { font: 690 .56rem/1 var(--font-mono); }
+  .fact-node b { font: 690 .78rem/1 var(--font-mono); }
   .route-fact[data-fact-state="confirm"] .fact-node { border-color: #d39a59; background: #fff6e8; color: #a96015; }
   .route-fact[data-fact-state="not_published"] .fact-node { border-color: #b8c0cd; background: #f2f4f7; color: #707a8d; }
   .route-fact > div { position: relative; z-index: 1; min-width: 0; padding-top: .02rem; }
@@ -218,11 +218,11 @@ const routeSources = (sourceIds: string[]) => [...new Set(sourceIds)]
   .fact-state { display: inline-flex; margin-top: .48rem; border-radius: 999px; padding: .27rem .42rem; background: #eaf8f3; color: #14745f; font-size: .76rem; font-weight: 700; }
   .route-fact[data-fact-state="confirm"] .fact-state { background: #fff1dd; color: #9c5915; }
   .route-fact[data-fact-state="not_published"] .fact-state { background: #eff1f4; color: #657084; }
-  .route-decision { display: grid; grid-template-columns: .8fr 1.2fr; gap: .65rem; border-top: 1px solid var(--line); padding: .8rem 1rem; background: #fafbfe; }
+  .route-decision { display: grid; grid-template-columns: .8fr 1.2fr; gap: .65rem; border-top: 1px solid var(--line); padding: .8rem 1rem; background: var(--surface-2); }
   .route-decision section { display: grid; grid-template-columns: auto 1fr; gap: .65rem; align-items: start; border: 1px solid var(--line); border-radius: .8rem; padding: .75rem; background: #fff; }
   .route-decision section > span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .58rem; background: var(--signal-soft); color: var(--signal); }
   .route-decision :global(svg) { width: .9rem; height: .9rem; }
-  .route-decision small,.route-next small { display: block; color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .route-decision small,.route-next small { display: block; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
   .route-decision strong { display: block; margin-top: .2rem; color: var(--bright); font-size: .82rem; font-weight: 650; line-height: 1.42; }
   .route-decision p { margin: .25rem 0 0; color: var(--muted); font-size: .78rem; }
   .route-next { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: .7rem; align-items: center; border-top: 1px solid color-mix(in srgb,var(--success) 22%,var(--line)); padding: .9rem 1rem; background: linear-gradient(90deg,#ebf8f4,#fff 68%); }
@@ -246,5 +246,5 @@ const routeSources = (sourceIds: string[]) => [...new Set(sourceIds)]
   .passport-legend a { display: inline-flex; gap: .35rem; align-items: center; margin-left: auto; color: var(--signal); font-size: .77rem; font-weight: 700; }
   @media (max-width: 980px) { .route-picker { grid-template-columns: 1fr; } .route-tabs { grid-template-columns: repeat(3,1fr); } .route-line { grid-template-columns: repeat(2,1fr); gap: 1rem .4rem; } .route-fact:nth-child(2)::after { display: none; } }
   @media (max-width: 720px) { .passport-head { grid-template-columns: auto 1fr; } .passport-date { grid-column: 1/-1; grid-template-columns: 1fr auto; min-width: 0; } .passport-readiness { grid-template-columns: auto 1fr; } .passport-readiness dl { grid-column: 1/-1; min-width: 0; border-top: 1px solid var(--line); border-left: 0; padding-top: .7rem; } .route-head { grid-template-columns: 1fr; } .route-decision { grid-template-columns: 1fr; } }
-  @media (max-width: 540px) { .passport { border-radius: 1rem; } .passport-head,.route-picker,.route-panels { padding-inline: .8rem; } .route-tabs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; } .route-tabs button { flex: 0 0 8.4rem; scroll-snap-align: start; } .route-line { grid-template-columns: 1fr; } .route-fact:not(:last-child)::after { left: .83rem; right: auto; top: 1.3rem; width: 1px; height: calc(100% + .35rem); background: linear-gradient(#6b7fe5,#d5dbea); } .route-next { grid-template-columns: auto 1fr; } .route-next a { grid-column: 2; } .route-sources ul { grid-template-columns: 1fr; } .passport-legend a { width: 100%; margin-left: 0; } }
+  @media (max-width: 540px) { .passport { border-radius: 1rem; } .passport-head,.route-picker,.route-panels { padding-inline: .8rem; } .route-tabs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; } .route-tabs button { flex: 0 0 8.4rem; scroll-snap-align: start; } .route-line { grid-template-columns: 1fr; } .route-fact:not(:last-child)::after { left: .83rem; right: auto; top: 1.3rem; width: 1px; height: calc(100% + .35rem); background: linear-gradient(#6b7fe5,var(--line)); } .route-next { grid-template-columns: auto 1fr; } .route-next a { grid-column: 2; } .route-sources ul { grid-template-columns: 1fr; } .passport-legend a { width: 100%; margin-left: 0; } }
 </style>

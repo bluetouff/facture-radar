@@ -46,7 +46,10 @@ const verifierSources = invoiceVerifierSourceIds.map((id) => {
 
   <div class="verifier-result" data-result data-status="usable" hidden>
     <header class="result-head">
-      <span class="result-symbol" aria-hidden="true"><InterfaceIcon name="check" /></span>
+      <span class="result-symbol" aria-hidden="true">
+        <InterfaceIcon name="check" />
+        <InterfaceIcon name="alert" />
+      </span>
       <div>
         <p class="result-kicker" data-result-kicker>Contrôle terminé</p>
         <h3 data-result-title></h3>
@@ -420,6 +423,8 @@ const verifierSources = invoiceVerifierSourceIds.map((id) => {
   .verifier-result { padding: clamp(1rem, 3.5vw, 2rem); }
   .result-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .9rem; align-items: center; }
   .result-symbol { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: .85rem; background: var(--success); color: #fff; }
+  .verifier-result[data-status="usable"] .result-symbol :global(svg:last-child),
+  .verifier-result:not([data-status="usable"]) .result-symbol :global(svg:first-child) { display: none; }
   .verifier-result[data-status="action"] .result-symbol { background: var(--danger); }
   .verifier-result[data-status="unsupported"] .result-symbol { background: var(--amber); }
   .result-kicker { margin: 0; color: var(--success); font-size: .76rem; font-weight: 760; letter-spacing: .045em; text-transform: uppercase; }
@@ -427,7 +432,7 @@ const verifierSources = invoiceVerifierSourceIds.map((id) => {
   .verifier-result[data-status="unsupported"] .result-kicker { color: var(--amber); }
   .result-head h3 { margin: .18rem 0 0; color: var(--bright); font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.1; letter-spacing: -.035em; }
   .result-head p:last-child { margin: .35rem 0 0; color: var(--muted); font-size: .84rem; }
-  .file-chip { overflow: hidden; max-width: 13rem; border-radius: 999px; padding: .42rem .6rem; background: var(--surface-2); color: var(--muted); font: .72rem/1.2 var(--font-mono); text-overflow: ellipsis; white-space: nowrap; }
+  .file-chip { overflow: hidden; max-width: 13rem; border-radius: 999px; padding: .42rem .6rem; background: var(--surface-2); color: var(--muted); font: .78rem/1.2 var(--font-mono); text-overflow: ellipsis; white-space: nowrap; }
   .scope-note { display: flex; gap: .65rem; align-items: flex-start; margin-top: 1rem; border: 1px solid color-mix(in srgb, var(--amber) 18%, var(--line)); border-radius: .75rem; padding: .75rem .85rem; background: var(--amber-soft); }
   .scope-note :global(svg) { flex: 0 0 auto; width: 1rem; height: 1rem; margin-top: .12rem; color: var(--amber); }
   .scope-note p { margin: 0; color: var(--paper); font-size: .8rem; }
@@ -438,32 +443,32 @@ const verifierSources = invoiceVerifierSourceIds.map((id) => {
   .result-columns { display: grid; grid-template-columns: 1.18fr .82fr; gap: .8rem; margin-top: .8rem; }
   .check-panel, .action-panel { border: 1px solid var(--line); border-radius: .9rem; padding: 1rem; background: rgba(255,255,255,.82); }
   .panel-heading { display: flex; gap: .6rem; align-items: center; }
-  .panel-heading > span { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: .55rem; background: var(--signal-soft); color: var(--signal); font: 740 .7rem/1 var(--font-mono); }
+  .panel-heading > span { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: var(--radius-md); background: var(--signal-soft); color: var(--signal); font: 740 .78rem/1 var(--font-mono); }
   .panel-heading small { display: block; color: var(--signal); font-size: .76rem; font-weight: 730; letter-spacing: .04em; text-transform: uppercase; }
   .panel-heading h4 { margin: .1rem 0 0; color: var(--bright); font-size: .95rem; }
   .check-list, .invoice-actions { display: grid; gap: .42rem; margin: .85rem 0 0; padding: 0; list-style: none; }
   .check-list :global(li) { display: grid; grid-template-columns: auto 1fr; gap: .55rem; align-items: start; border-radius: .62rem; padding: .55rem; background: var(--surface); }
   .check-list :global(li > span:last-child) { display: grid; }
-  .check-symbol { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--success-soft); color: var(--success); font-size: .7rem; font-weight: 800; }
+  .check-symbol { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--success-soft); color: var(--success); font-size: .78rem; font-weight: 800; }
   .check-list :global(li[data-status="warning"] .check-symbol) { background: var(--amber-soft); color: var(--amber); }
   .check-list :global(li[data-status="fail"] .check-symbol) { background: var(--danger-soft); color: var(--danger); }
   .check-list :global(strong) { color: var(--bright); font-size: .82rem; }
-  .check-list :global(small) { margin-top: .08rem; color: var(--muted); font-size: .75rem; }
+  .check-list :global(small) { margin-top: .08rem; color: var(--muted); font-size: .78rem; }
   .invoice-actions { counter-reset: invoice-action; }
   .invoice-actions :global(li) { display: grid; grid-template-columns: auto 1fr; gap: .55rem; border-radius: .65rem; padding: .65rem; background: var(--surface); counter-increment: invoice-action; }
-  .invoice-actions :global(li)::before { display: grid; place-items: center; width: 1.55rem; height: 1.55rem; border-radius: 50%; background: var(--bright); color: #fff; content: counter(invoice-action); font-size: .7rem; font-weight: 780; }
+  .invoice-actions :global(li)::before { display: grid; place-items: center; width: 1.55rem; height: 1.55rem; border-radius: 50%; background: var(--bright); color: #fff; content: counter(invoice-action); font-size: .78rem; font-weight: 780; }
   .invoice-actions :global(li > span) { display: grid; }
   .invoice-actions :global(strong) { color: var(--bright); font-size: .82rem; }
-  .invoice-actions :global(small) { margin-top: .12rem; color: var(--muted); font-size: .75rem; }
-  .action-limit { margin: .65rem 0 0; color: var(--muted); font-size: .75rem; }
+  .invoice-actions :global(small) { margin-top: .12rem; color: var(--muted); font-size: .78rem; }
+  .action-limit { margin: .65rem 0 0; color: var(--muted); font-size: .78rem; }
   .result-tools { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin-top: 1rem; }
   .result-tools .button { min-height: 2.7rem; cursor: pointer; }
   .result-tools :global(svg) { width: 1rem; height: 1rem; margin-right: .35rem; }
-  .result-tools > span { color: var(--success); font-size: .75rem; }
+  .result-tools > span { color: var(--success); font-size: .78rem; }
   .verifier-foot { border-top: 1px solid var(--line); padding: .85rem 1rem; background: color-mix(in srgb, var(--surface-2) 60%, #fff); }
   .verifier-foot details { margin: 0; border: 0; padding: 0; }
   .verifier-foot summary { color: var(--signal); cursor: pointer; font-size: .76rem; font-weight: 710; }
-  .verifier-foot p { max-width: 70rem; color: var(--muted); font-size: .75rem; }
+  .verifier-foot p { max-width: 70rem; color: var(--muted); font-size: .78rem; }
   .verifier-foot ul { display: grid; gap: .4rem; margin: .7rem 0 0; padding: 0; list-style: none; }
   .verifier-foot li { display: grid; }
   .verifier-foot a { color: var(--paper); font-size: .76rem; text-decoration: underline; text-underline-offset: .16em; }

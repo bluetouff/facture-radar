@@ -11,7 +11,7 @@ const pages = Math.ceil(total / pageSize);
 </nav>
 <style>
   .pagination { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-  button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 2.75rem; min-height: 2.75rem; padding: .6rem .8rem; border: 1px solid transparent; border-radius: .5rem; background: transparent; color: var(--bright); font-size: .8rem; cursor: pointer; }
+  button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 2.75rem; min-height: 2.75rem; padding: .6rem .8rem; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--bright); font-size: .8rem; cursor: pointer; }
   button:hover:not(:disabled) { background: var(--surface-2); border-color: var(--line); }
   button[aria-current="page"] { background: var(--bright); color: var(--ink); }
   button[aria-current="page"]:hover { background: var(--bright); }

@@ -12,7 +12,7 @@ import InterfaceIcon from "../components/InterfaceIcon.astro";
     <div class="shell page-hero invoice-hero">
       <div>
         <span class="eyebrow">votre fichier reste sur cet appareil</span>
-        <h1>Votre facture est-elle prête à partir&nbsp;?</h1>
+        <h1>Votre facture est‑elle prête à partir&nbsp;?</h1>
         <p>Ajoutez un PDF Factur-X ou un XML. PA Check vérifie la structure, relève les corrections nécessaires et présente les plateformes qui documentent une option d'envoi compatible.</p>
       </div>
       <div class="hero-seal" aria-label="Contrôle effectué localement">
@@ -47,13 +47,13 @@ import InterfaceIcon from "../components/InterfaceIcon.astro";
 </BaseLayout>
 
 <style>
-  .invoice-stage { position: relative; overflow: hidden; background: #23251f; }
+  .invoice-stage { position: relative; overflow: hidden; background: var(--bright); }
   .invoice-stage::before { position: absolute; inset: 0; background-image: radial-gradient(circle,rgba(202,214,255,.12) 1px,transparent 1.2px); background-size: 26px 26px; mask-image: linear-gradient(90deg,#000,transparent 58%); content: ""; }
-  .invoice-hero { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; padding-block: clamp(2.8rem,5vw,4.6rem); }
+  .invoice-hero { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; padding-block: clamp(1.75rem,4vw,3rem); }
   .invoice-hero h1 { max-width: 21ch; }
-  .invoice-hero h1 { color: #f7f9ff; }
-  .invoice-hero > div > p { color: #cccbbf; }
-  .invoice-hero .eyebrow { border-color: rgba(174,186,255,.3); background: rgba(255,255,255,.07); color: #ffaf89; }
+  .invoice-hero h1 { color: #fff; }
+  .invoice-hero > div > p { color: #cceadf; }
+  .invoice-hero .eyebrow { border-color: rgba(174,186,255,.3); background: rgba(255,255,255,.07); color: var(--lime); }
   .hero-seal { position: relative; display: grid; grid-template-rows: auto auto auto; place-items: center; align-content: center; gap: .35rem; width: 10rem; height: 10rem; border: 1px solid rgba(177,191,255,.28); border-radius: 50%; background: radial-gradient(circle,rgba(255,255,255,.96) 52%,rgba(132,151,240,.16) 53%); color: var(--signal); box-shadow: 0 1rem 3rem rgba(0,0,0,.22),inset 0 0 0 .7rem rgba(255,255,255,.08); }
   .hero-seal::before, .hero-seal::after { position: absolute; border: 1px solid color-mix(in srgb, var(--signal) 18%, transparent); border-radius: 50%; content: ""; }
   .hero-seal::before { inset: -.55rem; }
@@ -61,11 +61,11 @@ import InterfaceIcon from "../components/InterfaceIcon.astro";
   .hero-seal > * { position: relative; z-index: 1; }
   .hero-seal span { display: grid; color: var(--success); }
   .hero-seal strong { color: var(--bright); font-size: 1.2rem; line-height: 1; }
-  .hero-seal small { color: var(--muted); font-size: .75rem; line-height: 1.2; }
+  .hero-seal small { color: var(--muted); font-size: .78rem; line-height: 1.2; }
   .verifier-section { position: relative; z-index: 2; margin-top: -1.4rem; padding-bottom: clamp(2.5rem, 6vw, 5rem); }
   .invoice-explainer { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; padding-bottom: clamp(3.5rem, 7vw, 6rem); }
   .invoice-explainer article { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; padding: 1.1rem; background: rgba(255,255,255,.72); }
-  .invoice-explainer article > span { color: var(--signal); font: 730 .66rem/1 var(--font-mono); }
+  .invoice-explainer article > span { color: var(--signal); font: 730 .78rem/1 var(--font-mono); }
   .invoice-explainer h2 { margin: 1.3rem 0 .4rem; color: var(--bright); font-size: 1.05rem; }
   .invoice-explainer p { margin: 0; color: var(--muted); font-size: .79rem; }
   @media (max-width: 700px) { .invoice-hero { grid-template-columns: 1fr; } .hero-seal { display: none; } .invoice-explainer { grid-template-columns: 1fr; } }

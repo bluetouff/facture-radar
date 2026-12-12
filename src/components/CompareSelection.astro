@@ -15,9 +15,12 @@ const catalog = platforms.map(({ slug, displayName }) => ({ slug, name: displayN
   const names = new Map(catalog.map(item => [item.slug, item.name]));
   const message = document.querySelector<HTMLElement>("[data-selection-message]");
   let announcementTimer: ReturnType<typeof setTimeout>;
-  const announce = (value: string) => {
+  const announce = (value: string, warning = false) => {
     clearTimeout(announcementTimer);
-    if (message) message.textContent = value;
+    if (message) {
+      message.classList.toggle("visually-hidden", !warning);
+      message.textContent = value;
+    }
     announcementTimer = setTimeout(() => { if (message) message.textContent = ""; }, 6000);
   };
   const render = () => {
@@ -62,7 +65,7 @@ const catalog = platforms.map(({ slug, displayName }) => ({ slug, name: displayN
       const current = selectionIds();
       if (!current.includes(openId) && current.length === 3) {
         event.preventDefault();
-        announce("Trois plateformes maximum. Retirez une plateforme pour comparer celle-ci.");
+        announce("Trois plateformes maximum. Retirez une plateforme pour comparer celle-ci.", true);
       }
       return;
     }
@@ -77,7 +80,7 @@ const catalog = platforms.map(({ slug, displayName }) => ({ slug, name: displayN
       setSelection([...ids, id]);
       announce(`${names.get(id)} ajoutée au comparateur.`);
     } else {
-      announce("Trois plateformes maximum. Retirez une plateforme pour en ajouter une autre.");
+      announce("Trois plateformes maximum. Retirez une plateforme pour en ajouter une autre.", true);
     }
   });
   tray?.querySelector("[data-selection-clear]")?.addEventListener("click", () => {
@@ -93,20 +96,24 @@ const catalog = platforms.map(({ slug, displayName }) => ({ slug, name: displayN
   render();
 </script>
 <style is:global>
-  .selection-tray { position: fixed; z-index: 30; left: 50%; translate: -50% 0; bottom: max(1rem, env(safe-area-inset-bottom)); width: min(42rem, calc(100% - 2rem)); border: 1px solid #56584b; border-radius: .7rem; padding: 1rem 1.25rem; background: #23251f; box-shadow: 0 10px 45px #23251f26; }
+  .selection-tray { position: fixed; z-index: 30; left: 50%; translate: -50% 0; bottom: max(1rem, env(safe-area-inset-bottom)); width: min(42rem, calc(100% - 2rem)); border: 1px solid #246652; border-radius: var(--radius-md); padding: 1rem 1.25rem; background: var(--bright); box-shadow: 0 10px 45px #23251f26; }
   .selection-top, .selection-bottom { display: flex; justify-content: space-between; gap: .7rem; align-items: center; }
-  .selection-top strong { color: #fffaf0; font-size: .84rem; }
-  .selection-top button { border: 0; padding: .4rem 0; background: transparent; color: #d4d4c8; font-size: .73rem; text-decoration: underline; cursor: pointer; }
+  .selection-top strong { color: #fff; font-size: .84rem; }
+  .selection-top button { border: 0; padding: .4rem 0; background: transparent; color: #cceadf; font-size: .78rem; text-decoration: underline; cursor: pointer; }
   .selection-items { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .65rem; }
-  .selection-items button { max-width: 100%; border: 1px solid #66695a; border-radius: .35rem; background: #393c31; color: #fffaf0; padding: .3rem .5rem; font-size: .74rem; overflow-wrap: anywhere; cursor: pointer; }
-  .selection-bottom small { color: #c6c8b9; font-size: .7rem; }
-  .selection-bottom .button { min-height: 2.5rem; padding: .5rem .7rem; font-size: .76rem; }
-  .selection-items button:hover { border-color: #ffad86; background: #4a493a; }
-  .selection-tray :focus-visible { outline-color: #ffad86; }
-  .selection-announcement { position: fixed; z-index: 35; left: 50%; bottom: 1rem; translate: -50% 0; max-width: min(32rem, calc(100% - 2rem)); margin: 0; border-radius: .65rem; background: var(--navy); color: #fff; padding: .65rem .9rem; font-size: .8rem; pointer-events: none; }
-  .selection-announcement:empty { display: none; }
+  .selection-items button { max-width: 100%; border: 1px solid #73a696; border-radius: .35rem; background: #105b4a; color: #fff; padding: .3rem .5rem; font-size: .78rem; overflow-wrap: anywhere; cursor: pointer; }
+  .selection-bottom small { color: #cceadf; font-size: .78rem; }
+  .selection-bottom .button { min-height: 2.75rem; padding: .5rem .8rem; font-size: .85rem; background: var(--lime); color: var(--bright); }
+  .selection-bottom .button:hover { background: white; }
+  .selection-items button:hover { border-color: var(--lime); background: #176f57; }
+  .selection-tray :focus-visible { outline-color: var(--lime); }
+  .selection-announcement:not(.visually-hidden) { position: fixed; z-index: 35; left: 50%; top: 5.65rem; translate: -50% 0; width: min(32rem, calc(100% - 2rem)); margin: 0; border-radius: .65rem; background: var(--navy); color: #fff; padding: .65rem .9rem; font-size: .8rem; pointer-events: none; }
+  .selection-announcement:empty { padding: 0; }
   .has-selection { padding-bottom: var(--selection-height, 13rem); }
   html:has(.has-selection) { scroll-padding-bottom: var(--selection-height, 13rem); }
-  .has-selection .selection-announcement { bottom: var(--selection-height, 13rem); }
-  @media (max-width: 600px) { .selection-top { align-items: baseline; } .selection-bottom small { max-width: 8rem; } .selection-tray { padding: .7rem .8rem; } }
+  @media (max-width: 600px) { .selection-top { align-items: baseline; } .selection-bottom small { max-width: 8rem; } .selection-tray { padding: .6rem .8rem; bottom: max(.5rem, env(safe-area-inset-bottom)); width: calc(100% - 1rem); }
+    .selection-items { flex-wrap: nowrap; overflow-x: auto; margin-block: .35rem; padding: 3px; }
+    .selection-items button { flex-shrink: 0; min-height: 2.4rem; }
+    .selection-bottom { gap: .45rem; }
+  }
 </style>

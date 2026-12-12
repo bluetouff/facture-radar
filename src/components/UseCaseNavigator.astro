@@ -1,232 +1,214 @@
 ---
 import InterfaceIcon from "./InterfaceIcon.astro";
-import { practicalQuestions } from "../data/practical-questions";
+import { platforms } from "../data/platforms";
 
-const useCases = [
-  { href: "/verifier-mon-outil/#verifier-logiciel", label: "Garder mon outil", detail: "Entrez son nom et obtenez la prochaine action", icon: "search", tone: "violet" },
-  { href: "/diagnostic/", label: "Choisir ma plateforme", detail: "Trois questions, puis toutes les options pertinentes", icon: "target", tone: "green" },
-  { href: "/verifier-une-facture/", label: "Contrôler une facture", detail: "Contrôlez un Factur-X ou un XML sur votre appareil", icon: "invoice", tone: "blue" },
+const paths = [
+  { href: "/verifier-mon-outil/", label: "Garder mon logiciel", detail: "Identifier la plateforme associée", icon: "monitor" },
+  { href: "/diagnostic/", label: "Choisir une plateforme", detail: "Me guider en trois questions", icon: "compass" },
+  { href: "/verifier-une-facture/", label: "Contrôler une facture", detail: "Factur-X ou XML, sur mon appareil", icon: "file" },
 ] as const;
 ---
 
-<section class="usecase-navigator" aria-labelledby="usecase-title">
-  <div class="finder-console">
-  <header>
-    <div><small>01 / Une question, un point de départ</small><h2 id="usecase-title">On commence par vous.</h2></div>
-    <span><i></i> Sans compte · recherche locale</span>
-  </header>
-  <div class="answer-finder" id="answer-finder" role="search" hidden>
-    <label for="answer-query">Écrivez quelques mots ou le nom de votre outil</label>
-    <div class="answer-search-row">
-      <span class="answer-search-icon"><InterfaceIcon name="search" /></span>
-      <input
-        id="answer-query"
-        name="question"
-        type="search"
-        role="combobox"
-        aria-autocomplete="list"
-        maxlength="120"
-        autocomplete="off"
-        spellcheck="false"
-        aria-controls="answer-suggestions"
-        aria-expanded="false"
-        placeholder="Un outil, une question… Ex. Tiime, offre gratuite"
-      />
-      <button type="button" id="answer-submit">Trouver la réponse <InterfaceIcon name="arrow" /></button>
+<section class="opening" aria-labelledby="opening-title">
+  <div class="shell opening-grid">
+    <div class="opening-copy">
+      <h1 id="opening-title">
+        <span class="overline"><span aria-hidden="true">✳</span> Choisir sa plateforme agréée</span>
+        Facturation électronique,<br /><em>par où commencer&nbsp;?</em>
+      </h1>
+      <p>Découvrez les {platforms.length} plateformes agréées et comparez leurs offres selon vos besoins.</p>
+
+      <div id="answer-finder" role="search" hidden>
+        <div class="answer-search-row">
+          <InterfaceIcon name="search" />
+          <label class="visually-hidden" for="answer-query">Chercher un logiciel ou une question</label>
+          <input id="answer-query" type="search" maxlength="120" autocomplete="off" spellcheck="false"
+            aria-controls="answer-suggestions" placeholder="Un outil, une question…" />
+          <button type="button" id="answer-submit" aria-label="Ouvrir le premier résultat"><InterfaceIcon name="arrow" /></button>
+        </div>
+        <span class="visually-hidden" role="status" id="answer-status"></span>
+        <nav id="answer-suggestions" aria-label="Résultats de la recherche" hidden></nav>
+        <p id="answer-hint" hidden>Saisissez au moins deux caractères.</p>
+        <p id="answer-empty" hidden>Aucune réponse directe. Essayez un autre mot ou <a href="/questions/">parcourez les questions</a>.</p>
+      </div>
     </div>
-    <div class="answer-examples" aria-label="Exemples de recherches">
-      <span>Réponses rapides</span>
-      <button type="button" data-answer-example="quand dois-je être prêt">Mes échéances</button>
-      <button type="button" data-answer-example="plateforme vraiment agréée">Vérifier un agrément</button>
-      <button type="button" data-answer-example="factur-x sans intermédiaire">Factur-X déjà prêt</button>
-      <button type="button" data-answer-example="garder mon logiciel">Garder mon outil</button>
-      <button type="button" data-answer-example="pdf envoyé par email">PDF par email</button>
-      <button type="button" data-answer-example="facture électronique e-reporting">Comprendre l'e-reporting</button>
-    </div>
-    <div class="answer-suggestions" id="answer-suggestions" role="listbox" aria-label="Réponses proposées" hidden></div>
-    <p class="answer-empty" id="answer-empty" hidden>Cette formulation ne correspond pas encore à une réponse directe. Consultez les questions pratiques ou utilisez l'un des trois parcours ci-dessous.</p>
+
+    <nav class="choices" aria-label="Vos démarches">
+      {paths.map(({ href, label, detail, icon }) => (
+        <a class="choice" href={href}>
+          <span class="choice-icon"><InterfaceIcon name={icon} /></span>
+          <span><strong>{label}</strong><small>{detail}</small></span>
+          <span class="go"><InterfaceIcon name="arrow" /></span>
+        </a>
+      ))}
+      <a class="all" href="/annuaire/">Voir les {platforms.length} plateformes <InterfaceIcon name="arrow" /></a>
+    </nav>
   </div>
-  </div>
-  <p class="shortcut-label">02 / Ou avancez directement</p>
-  <div class="usecase-grid">
-    {useCases.map(({ href, label, detail, icon, tone }, index) => (
-      <a class={`usecase tone-${tone}`} href={href}>
-        <span class="case-number">{String(index + 1).padStart(2, "0")}</span>
-        <span class="case-icon"><InterfaceIcon name={icon} /></span>
-        <span class="case-copy"><strong>{label}</strong><small>{detail}</small></span>
-        <InterfaceIcon name="arrow" />
-      </a>
-    ))}
-  </div>
-  <a class="question-library-link" href="/questions/"><span>Voir les {practicalQuestions.length} questions pratiques</span><InterfaceIcon name="arrow" /></a>
 </section>
 
 <script>
-  import { findAnswers, type FinderEntry } from "../lib/answer-finder";
+  import { findAnswers } from "../lib/answer-finder";
 
-  const finder = document.querySelector<HTMLElement>("#answer-finder");
-  if (finder) finder.hidden = false;
-  const input = document.querySelector<HTMLInputElement>("#answer-query");
-  const submit = document.querySelector<HTMLButtonElement>("#answer-submit");
-  const suggestions = document.querySelector<HTMLElement>("#answer-suggestions");
-  const empty = document.querySelector<HTMLElement>("#answer-empty");
-  const exampleButtons = document.querySelectorAll<HTMLButtonElement>("[data-answer-example]");
-  let visibleEntries: FinderEntry[] = [];
+  const finder = document.getElementById("answer-finder")!;
+  const input = document.querySelector<HTMLInputElement>("#answer-query")!;
+  const submit = document.getElementById("answer-submit")!;
+  const suggestions = document.getElementById("answer-suggestions")!;
+  const hint = document.getElementById("answer-hint")!;
+  const empty = document.getElementById("answer-empty")!;
+  const status = document.getElementById("answer-status")!;
 
-  const closeSuggestions = () => {
-    if (!suggestions || !input) return;
+  const close = () => {
     suggestions.hidden = true;
-    input.setAttribute("aria-expanded", "false");
+    hint.hidden = true;
+    empty.hidden = true;
+    status.textContent = "";
   };
 
-  const render = () => {
-    if (!input || !suggestions || !empty) return;
+  function render() {
+    close();
     suggestions.replaceChildren();
-    empty.hidden = true;
-    if (input.value.trim().length < 2) {
-      visibleEntries = [];
-      closeSuggestions();
-      return;
-    }
-    visibleEntries = findAnswers(input.value);
-    if (!visibleEntries.length) {
-      closeSuggestions();
-      empty.hidden = false;
-      return;
-    }
-    suggestions.replaceChildren(...visibleEntries.map((entry, index) => {
+    if (input.value.trim().length < 2) return;
+    const entries = findAnswers(input.value);
+    empty.hidden = entries.length > 0;
+    status.textContent = entries.length ? `${entries.length} résultat${entries.length > 1 ? "s" : ""}` : "Aucune réponse directe.";
+    suggestions.replaceChildren(...entries.map(entry => {
       const link = document.createElement("a");
       link.href = entry.href;
-      link.setAttribute("role", "option");
-      link.dataset.index = String(index);
-      const copy = document.createElement("span");
       const kind = document.createElement("small");
       const label = document.createElement("strong");
-      const detail = document.createElement("p");
       kind.textContent = entry.kind;
       label.textContent = entry.label;
-      detail.textContent = entry.detail;
-      copy.append(kind, label, detail);
-      const arrow = document.createElement("b");
-      arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "→";
-      link.append(copy, arrow);
+      link.append(kind, label);
       return link;
     }));
-    suggestions.hidden = false;
-    input.setAttribute("aria-expanded", "true");
-  };
+    suggestions.hidden = !entries.length;
+  }
 
-  document.querySelectorAll<HTMLAnchorElement>("[data-answer-open]").forEach(link => link.addEventListener("click", event => {
-    if (!finder || !input) return;
-    event.preventDefault();
-    input.focus({ preventScroll: true });
-    finder.scrollIntoView({ block: "start" });
-  }));
-  input?.addEventListener("input", render);
-  input?.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeSuggestions();
-    if (event.key === "Enter") {
-      event.preventDefault();
-      if (visibleEntries[0]) location.assign(visibleEntries[0].href);
-      else render();
-    }
-    if (event.key === "ArrowDown" && !suggestions?.hidden) {
-      event.preventDefault();
-      suggestions?.querySelector<HTMLAnchorElement>("a")?.focus();
-    }
-  });
-  suggestions?.addEventListener("keydown", (event) => {
-    const links = [...suggestions.querySelectorAll<HTMLAnchorElement>("a")];
-    const current = links.indexOf(document.activeElement as HTMLAnchorElement);
-    if (event.key === "ArrowDown" && current < links.length - 1) {
-      event.preventDefault();
-      links[current + 1]?.focus();
-    }
-    if (event.key === "ArrowUp") {
-      event.preventDefault();
-      if (current <= 0) input?.focus();
-      else links[current - 1]?.focus();
-    }
-    if (event.key === "Escape") {
-      closeSuggestions();
-      input?.focus();
-    }
-  });
-  submit?.addEventListener("click", () => {
-    if (visibleEntries[0]) location.assign(visibleEntries[0].href);
-    else render();
-  });
-  exampleButtons.forEach((button) => button.addEventListener("click", () => {
-    if (!input) return;
-    input.value = button.dataset.answerExample ?? "";
-    input.focus();
+  function openFirst() {
     render();
-  }));
+    const first = suggestions.querySelector("a");
+    if (first) first.click();
+    else {
+      input.focus();
+      if (input.value.trim().length < 2) {
+        hint.hidden = false;
+        status.textContent = hint.textContent;
+      }
+    }
+  }
+
+  input.addEventListener("input", render);
+  input.addEventListener("focus", render);
+  submit.addEventListener("click", openFirst);
+  finder.addEventListener("keydown", event => {
+    if (event.isComposing) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      input.focus();
+      close();
+    } else if (event.target === input && event.key === "Enter") {
+      event.preventDefault();
+      openFirst();
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (suggestions.hidden) render();
+      const links = [...suggestions.querySelectorAll("a")];
+      if (!links.length) return;
+      const index = links.findIndex(link => link === event.target);
+      event.preventDefault();
+      if (event.key === "ArrowDown") links[Math.min(index + 1, links.length - 1)]?.focus();
+      else if (index <= 0) input.focus();
+      else links[index - 1]?.focus();
+    }
+  });
+  const dismiss = (event: Event) => { if (!event.composedPath().includes(finder)) close(); };
+  document.addEventListener("click", dismiss);
+  document.addEventListener("focusin", dismiss);
+  finder.hidden = false;
 </script>
 
 <style>
-  .usecase-navigator { min-width: 0; }
-  .finder-console { border-radius: .9rem; background: var(--bright); color: #eeeae0; padding: clamp(1.25rem,3vw,2.5rem); }
-  header { display: flex; justify-content: space-between; gap: 1rem; align-items: center; margin-bottom: 1.7rem; }
-  header small, .shortcut-label { font: .68rem/1.5 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
-  header small { color: #c1c0b5; }
-  header h2 { margin: .65rem 0 0; color: #fffaf0; font: 520 clamp(1.8rem,3.2vw,2.7rem)/1.1 var(--font-sans); letter-spacing: -.055em; }
-  header > span { display: inline-flex; gap: .5rem; align-items: center; color: #cbc9bd; font-size: .72rem; white-space: nowrap; }
-  header i { width: .35rem; height: .35rem; border-radius: 50%; background: #f6a078; }
-  .answer-finder { scroll-margin-top: 7rem; }
-  .answer-finder > label { display: block; margin-bottom: .65rem; color: #d0cec3; font-size: .8rem; }
-  .answer-search-row { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; border: 1px solid #ece9dd; border-radius: .5rem; background: #fffdf8; }
-  .answer-search-row:focus-within { outline: 2px solid #ffab87; outline-offset: 4px; }
-  .answer-search-icon { display: grid; place-items: center; width: 3.4rem; color: var(--signal); }
-  .answer-search-icon :global(svg) { width: 1.3rem; height: 1.3rem; }
-  .answer-search-row input { min-width: 0; min-height: 4.2rem; border: 0; outline: 0; background: transparent; color: var(--bright); font: 450 1rem/1.3 var(--font-sans); }
-  .answer-search-row input::placeholder { color: #76766c; }
-  .answer-search-row button { display: inline-flex; justify-content: center; gap: .7rem; align-items: center; min-height: 3.25rem; margin: .4rem; border: 0; border-radius: .3rem; padding: .8rem 1.2rem; background: var(--signal); color: #fff; cursor: pointer; font: 550 .85rem/1.3 var(--font-sans); }
-  .answer-search-row button:hover { background: #972d16; }
-  .answer-search-row button :global(svg) { width: 1rem; }
-  .answer-examples { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: 1.1rem; }
-  .answer-examples span { color: #c6c5ba; font-size: .72rem; margin-right: .2rem; }
-  .answer-examples button { border: 1px solid #626357; border-radius: .3rem; min-height: 2.25rem; padding: .45rem .65rem; background: transparent; color: #e9e6dd; cursor: pointer; font: 450 .73rem/1.2 var(--font-sans); transition: background 160ms; }
-  .answer-examples button:hover { background: #414337; border-color: #9a9d8b; }
-  .answer-suggestions { margin-top: 1rem; border-radius: .5rem; overflow: hidden; background: #fffdf8; }
-  .answer-suggestions :global(a) { display: grid; grid-template-columns: 1fr auto; gap: .8rem; align-items: center; border-top: 1px solid var(--line); padding: 1rem 1.2rem; color: var(--paper); }
-  .answer-suggestions :global(a:first-child) { border-top: 0; }
-  .answer-suggestions :global(a:hover), .answer-suggestions :global(a:focus-visible) { background: var(--signal-soft); outline: 2px solid var(--signal); outline-offset: -2px; }
-  .answer-suggestions :global(small) { display: block; color: var(--signal); font: .65rem/1.4 var(--font-mono); text-transform: uppercase; }
-  .answer-suggestions :global(strong) { display: block; margin-top: .3rem; color: var(--bright); font-size: 1rem; }
-  .answer-suggestions :global(p) { margin: .25rem 0 0; color: var(--muted); font-size: .82rem; line-height: 1.5; }
-  .answer-suggestions :global(b) { color: var(--signal); }
-  .answer-empty { margin: 1rem 0 0; border-left: 2px solid #ffa279; padding-left: .8rem; font-size: .88rem; }
-  .shortcut-label { margin: 2rem 0 1rem; color: var(--muted); }
-  .usecase-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
-  .usecase { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; min-width: 0; padding: 1.5rem; border: 1px solid var(--line); border-radius: .5rem; background: #fffcf6; transition: border-color 180ms ease, translate 180ms ease, box-shadow 180ms ease; }
-  .usecase:hover { translate: 0 -4px; box-shadow: 0 10px 20px #23251f08; border-color: #c47150; color: inherit; }
-  .case-number { grid-column: 2; grid-row: 1; color: #c6c3b6; font: 420 2.7rem/1 var(--font-sans); letter-spacing: -.06em; }
-  .case-icon { display: grid; place-items: center; grid-column: 1; grid-row: 1; width: 2.7rem; height: 2.7rem; border: 1px solid #dedbd2; border-radius: .6rem; color: var(--signal); }
-  .case-icon :global(svg) { width: 1.3rem; height: 1.3rem; }
-  .case-copy { grid-column: 1 / -1; display: grid; gap: .55rem; min-width: 0; }
-  .case-copy strong { color: var(--bright); font-size: 1.15rem; font-weight: 580; line-height: 1.3; letter-spacing: -.025em; }
-  .case-copy small { color: var(--muted); font-size: .84rem; line-height: 1.65; max-width: 28ch; }
-  .usecase > :global(svg) { grid-column: 2; grid-row: 3; justify-self: end; color: var(--signal); width: 1.2rem; transition: translate 160ms; }
-  .usecase:hover > :global(svg) { translate: 3px 0; }
-  .question-library-link { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 0; margin-top: .7rem; border-bottom: 1px solid var(--line); color: var(--bright); font-size: .8rem; }
-  .question-library-link :global(svg) { width: 1rem; }
-  .finder-console button:focus-visible { outline-color: #ffa279; }
-  @media (max-width: 700px) {
-    .usecase-grid { grid-template-columns: 1fr; gap: .6rem; }
-    .usecase { grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; padding: 1.2rem 1rem; }
-    .case-number { display: none; }
-    .case-icon { grid-column: 1; grid-row: 1; width: 2.6rem; }
-    .case-copy { grid-column: 2; grid-row: 1; }
-    .case-copy strong { font-size: 1rem; }
-    .case-copy small { max-width: none; font-size: .8rem; }
-    .usecase > :global(svg) { grid-column: 3; grid-row: 1; }
-    header > span { display: none; }
-    .answer-search-row { grid-template-columns: auto minmax(0,1fr); }
-    .answer-search-icon { width: 2.5rem; }
-    .answer-search-row input { min-height: 3.5rem; }
-    .answer-search-row button { grid-column: 1 / -1; margin: .2rem .4rem .4rem; }
-    .answer-examples span { flex-basis: 100%; }
+  .opening { position: relative; background: linear-gradient(177deg,#ebfcf5 4%,#daf9eb 39%,#c2f4e3 71%,#b9ecd9); }
+  .opening::after { content: ""; position: absolute; inset: auto 0 0; height: clamp(165px,17vw,326px); background: url("/paysage.svg") left bottom / 100% 100% no-repeat; pointer-events: none; }
+  .opening-grid { display: grid; grid-template-columns: minmax(0,1.28fr) minmax(0,1fr); gap: 6.25%; padding-block: clamp(3rem,4.55vw,4.25rem) clamp(7.5rem,12.25vw,250px); }
+  .opening-copy { position: relative; z-index: 2; padding-bottom: 3.85rem; }
+  .overline { display: flex; align-items: center; gap: .72rem; color: var(--signal); font: 650 .77rem/1.5 var(--font-sans); letter-spacing: .13em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .overline span { font-size: 1.58rem; line-height: 1; color: #078460; }
+  h1 { margin: 0; color: var(--bright); font: 500 clamp(2.15rem,4.4vw,4.05rem)/1.045 var(--font-title); letter-spacing: -.055em; }
+  h1 em { font-weight: 445; color: #006e53; }
+  .opening-copy > p { max-width: 28.5rem; margin: 1.05rem 0 0; font-size: 1.14rem; letter-spacing: -.015em; line-height: 1.55; text-wrap: pretty; }
+  #answer-finder { position: relative; max-width: 31.5rem; margin-top: 1.6rem; }
+  .answer-search-row { display: flex; align-items: center; gap: .78rem; padding: .44rem .44rem .44rem 1.4rem; border: 1px solid var(--line-strong); border-radius: 100px; background: white; box-shadow: 0 4px 0 #347b6412; }
+  .answer-search-row:focus-within { outline: 3px solid var(--signal); outline-offset: 2px; }
+  .answer-search-row > :global(svg) { width: 1.65rem; height: 1.65rem; color: var(--muted); }
+  input { flex: 1; min-height: 44px; min-width: 0; width: 100%; padding: 0; border: 0; appearance: none; background: transparent; letter-spacing: -.018em; color: var(--bright); }
+  input:focus-visible { outline: 0; box-shadow: none; }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  #answer-submit { display: grid; place-items: center; flex: none; width: 49px; height: 49px; border: 0; border-radius: 50%; color: white; background: var(--signal); }
+  #answer-submit:hover { background: var(--bright); }
+  #answer-suggestions, #answer-empty, #answer-hint { position: absolute; top: calc(100% + .55rem); width: 100%; border: 1px solid var(--line); background: white; border-radius: var(--radius-md); box-shadow: 0 14px 40px #063c3221; margin: 0; padding: .6rem; max-height: min(45dvh,23rem); overflow: auto; }
+  #answer-empty, #answer-hint { padding: 1rem; }
+  #answer-empty a { color: var(--signal); text-decoration: underline; }
+  #answer-suggestions :global(a) { display: grid; padding: .65rem .9rem; border-radius: .75rem; }
+  #answer-suggestions :global(a:hover), #answer-suggestions :global(a:focus-visible) { background: var(--surface-2); }
+  #answer-suggestions :global(small) { color: var(--muted); font-size: .79rem; }
+  #answer-suggestions :global(strong) { color: var(--bright); font-size: .96rem; font-weight: 610; }
+  .choices { position: relative; z-index: 1; align-self: start; padding: 1.18rem 2rem 0; background: white; border-radius: 1.65rem; box-shadow: 0 8px 0 #094c3710,0 30px 60px #09372714; }
+  .choice, .all { display: flex; align-items: center; }
+  .choice { gap: 1.1rem; padding-block: 1.45rem; color: var(--bright); border-bottom: 1px solid var(--line); }
+  .choice strong { display: block; font-size: 1.18rem; font-weight: 630; line-height: 1.35; letter-spacing: -.035em; }
+  .choice small { display: block; color: var(--paper); font-size: .91rem; line-height: 1.5; letter-spacing: -.015em; margin-top: .23rem; }
+  .choice-icon, .go { display: grid; place-items: center; flex: none; border-radius: 50%; }
+  .choice-icon { width: 54px; height: 54px; background: #c9f7de; color: var(--signal); }
+  .choice-icon :global(svg) { width: 26px; height: 26px; }
+  .choice:nth-child(2) .choice-icon { background: var(--lilac); color: var(--accent); }
+  .choice:nth-child(3) .choice-icon { background: #fff1b2; color: #70510a; }
+  .go { width: 38px; height: 38px; margin-left: auto; border: 1px solid #b5cdbe; transition: background .16s ease, color .16s ease; }
+  .choice:is(:focus-visible,:hover) .go { background: var(--signal); color: white; }
+  .all { justify-content: center; gap: .65rem; min-height: 4.45rem; font-weight: 620; font-size: .94rem; color: var(--signal); }
+  .all:hover { text-decoration: underline; text-underline-offset: .22em; }
+  @media (max-width: 1140px) {
+    .opening-grid { gap: 4%; padding-bottom: 143px; }
+    .choices { padding: .8rem 1.15rem 0; }
+    .choice { gap: .7rem; }
+    .choice-icon { width: 45px; height: 45px; }
+    .choice strong { font-size: 1.06rem; }
+    .choice small { font-size: .86rem; }
+    .go { width: 32px; height: 32px; }
+    .opening-copy { padding-bottom: 2.4rem; }
+    .opening-copy > p { font-size: 1rem; }
+    .answer-search-row { gap: .5rem; padding-left: .95rem; }
+    #answer-submit { width: 44px; height: 44px; }
+  }
+  @media (max-width: 950px) {
+    .opening-grid { grid-template-columns: 1.08fr 1fr; }
+    .choice-icon { width: 38px; height: 38px; }
+    .choice-icon :global(svg) { width: 21px; height: 21px; }
+    .go { width: auto; border: none; }
+    .overline { font-size: .7rem; }
+  }
+  @media (max-width: 760px) {
+    .opening-grid { display: block; padding-block: 1.7rem 0; }
+    .opening::after { display: block; position: relative; height: 35.55vw; background-size: 182% 100%; margin-top: 1rem; }
+    .opening-copy { padding: 0; }
+    .overline { margin-bottom: 1.05rem; font-size: .68rem; gap: .5rem; letter-spacing: .1em; }
+    .overline span { font-size: 1.12rem; }
+    h1 { font-size: min(8.65vw,3.55rem); line-height: 1.03; }
+    .opening-copy > p { font-size: .99rem; line-height: 1.45; max-width: 36ch; margin-top: .76rem; }
+    #answer-finder { max-width: none; margin-top: 1.04rem; }
+    .answer-search-row { padding-block: .36rem; }
+    .choices { padding: .2rem 1rem 0; border-radius: 1.2rem; margin-top: 1.2rem; }
+    .choice { padding-block: .98rem; gap: .8rem; }
+    .choice-icon { width: 43px; height: 43px; }
+    .choice strong { font-size: 1rem; }
+    .choice small { font-size: .85rem; line-height: 1.38; }
+    .go { width: 30px; height: 30px; border: 1px solid var(--line); }
+    .all { min-height: 56px; font-size: .91rem; }
+  }
+  @media (max-width: 385px) {
+    .go { display: none; }
+    .choice-icon { width: 36px; height: 36px; }
+    .choice { gap: .6rem; }
+    .answer-search-row { gap: .35rem; padding-left: .6rem; }
+    .answer-search-row > :global(svg) { width: 1.25rem; }
   }
 </style>

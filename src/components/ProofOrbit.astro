@@ -27,7 +27,7 @@
 </div>
 
 <style>
-  .proof-orbit { position: absolute; top: 50%; right: max(-10rem, -8vw); width: min(54vw, 690px); translate: 0 -50%; color: #aebaff; opacity: .72; pointer-events: none; }
+  .proof-orbit { position: absolute; top: 50%; right: max(-10rem, -8vw); width: min(54vw, 690px); translate: 0 -50%; color: var(--lime); opacity: .72; pointer-events: none; }
   svg { width: 100%; height: auto; filter: drop-shadow(0 0 2.8rem rgba(64,91,216,.2)); }
   .ring { stroke: currentColor; stroke-width: 1; }
   .ring-outer { stroke-dasharray: 2 11; opacity: .42; }
@@ -37,7 +37,7 @@
   .document, .document-lines { stroke: url(#orbit-stroke); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .document { fill: rgba(255,255,255,.025); }
   .core-check { stroke: #53d9b5; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-  .node circle:first-child { fill: #111f42; stroke: url(#orbit-stroke); stroke-width: 2; }
+  .node circle:first-child { fill: var(--bright); stroke: url(#orbit-stroke); stroke-width: 2; }
   .node circle:last-child { fill: #fff; }
   .node-one, .node-three { animation: orbit-pulse 3.8s ease-in-out infinite; transform-origin: center; }
   .node-two, .node-four { animation: orbit-pulse 3.8s 1.4s ease-in-out infinite; transform-origin: center; }

@@ -60,7 +60,7 @@ const filter = () => {
   if (selectedStatus !== "all") params.set("status", selectedStatus);
   if (selectedLetter !== "all") params.set("letter", selectedLetter);
   for (const facet of active) params.set(facet.dataset.directoryFacet, facet.value);
-  if (section?.dataset.view === "list") params.set("view", "list");
+  if (section?.dataset.view === "cards") params.set("view", "cards");
   history.replaceState(null, "", `${location.pathname}${params.size ? `#${params}` : ""}`);
 };
 const restore = () => {
@@ -69,7 +69,7 @@ const restore = () => {
   if (statusSelect) statusSelect.value = ["approved", "pending"].includes(params.get("status")) ? params.get("status") : "all";
   selectedLetter = letters.some(button => button.dataset.directoryLetter === params.get("letter") && !button.disabled) ? params.get("letter") : "all";
   for (const facet of facets) facet.value = [...facet.options].some(option => option.value === params.get(facet.dataset.directoryFacet)) ? params.get(facet.dataset.directoryFacet) : "all";
-  if (section) section.dataset.view = params.get("view") === "list" ? "list" : "cards";
+  if (section) section.dataset.view = params.get("view") === "cards" ? "cards" : "list";
   views.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.directoryView === section?.dataset.view)));
   if (facets.some(facet => facet.value !== "all")) document.querySelector(".directory-facets").open = true;
   filter();
