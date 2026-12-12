@@ -33,6 +33,13 @@ test("Ponsot : contrat annuel et fonctions annoncées ne deviennent pas une PA g
   assert.equal(result.eligible, false);
   assert.ok(Math.abs(platform.pricing.value!.monthlyFrom! * 12 - 100) < 1e-10);
   assert.equal(platform.commitmentMonths.value, 12);
+  assert.equal(platform.exportDocumented.checkedAt, "2026-12-12");
+  assert.equal(platform.registeredAt.checkedAt, "2026-11-24");
+  const research = researchForPlatform(platform.slug);
+  assert.ok(research.exitTerms.sourceIds.includes("ponsot-cgu-20261210"));
+  assert.match(research.exitTerms.value!.fees!, /gratuité/);
+  assert.equal(research.exitTerms.value!.bulkExport, null);
+  assert.match(research.terminationTerms.value!, /période en cours/);
   assert.equal(platform.sendsInvoices.value, null);
   assert.equal(platform.receivesInvoices.value, null);
   assert.equal(researchForPlatform(platform.slug).availability.sendsInvoices.value!.stage, "announced");

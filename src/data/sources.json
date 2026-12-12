@@ -3443,7 +3443,7 @@
     "id": "cegedim-release-20260918",
     "title": "SY : notes de version 2026, affectation e-reporting et facture non émise",
     "publisher": "Cegedim",
-    "url": "https://help.sybycegedim.com/en_US/release-note-sy/releasenote-2026",
+    "url": "https://help.sybycegedim.com/fr_FR/nouveautes-portail-sy/nouveautes-2026",
     "type": "documentation",
     "accessedAt": "2026-10-10"
   },
@@ -3649,9 +3649,9 @@
   },
   {
     "id": "cegedim-release-index-20261014",
-    "title": "Cegedim : notes de version 2026 mises à jour le12octobre",
+    "title": "Cegedim, notes de version 2026 mises à jour le 12 octobre",
     "publisher": "Cegedim Business Services",
-    "url": "https://help.sybycegedim.com/en_US/release-note-sy/releasenote-2026",
+    "url": "https://help.sybycegedim.com/fr_FR/nouveautes-portail-sy/nouveautes-2026",
     "type": "documentation",
     "accessedAt": "2026-10-14"
   },
@@ -3995,7 +3995,7 @@
     "id": "cegedim-index-20261022",
     "title": "Cegedim : notes de version datées du 21 octobre, calendrier indicatif",
     "publisher": "Cegedim Business Services",
-    "url": "https://help.sybycegedim.com/en_US/release-note-sy/releasenote-2026",
+    "url": "https://help.sybycegedim.com/fr_FR/nouveautes-portail-sy/nouveautes-2026",
     "type": "documentation",
     "accessedAt": "2026-10-22"
   },
@@ -6222,5 +6222,149 @@
     "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1691/",
     "type": "security",
     "accessedAt": "2026-12-09"
+  },
+  {
+    "id": "dgfip-list-20261212",
+    "title": "Listes des plateformes agréées et des dossiers en attente du 10 décembre",
+    "publisher": "DGFiP",
+    "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+    "type": "official-list",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "moselis-maileva-20261211",
+    "title": "Moselis, notification du 11 décembre sur l’accès à des données chez Maileva",
+    "publisher": "Moselis",
+    "url": "https://www.moselis.fr/mieux-nous-connaitre/nos-actualites/2026/12/11/information-relative-a-un-incident-de-securite-chez-notre-prestataire-maileva/",
+    "type": "security",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "macompta-notification-20261209",
+    "title": "macompta.fr, données citées dans le courriel aux abonnés du 8 décembre",
+    "publisher": "Zero Bullshit",
+    "url": "https://fr.zero-bullshit.fr/actualites/piratage-macompta-fr-des-iban-et-des-factures-sont-dehors/",
+    "type": "press",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "esker-maintenance-20261211",
+    "title": "TrustEsker, correctifs de sécurité préventifs annoncés le 11 décembre",
+    "publisher": "Esker",
+    "url": "https://www.trustesker.com/?env=K",
+    "type": "security",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "spendesk-09y3xq0gmxmw-20261212",
+    "title": "Clôture le 10 décembre du premier avis sur les retards de livraison",
+    "publisher": "Spendesk",
+    "url": "https://status.spendesk.com/incidents/09y3xq0gmxmw",
+    "type": "documentation",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "welyb-status-20261209",
+    "title": "Welyb, montant TTC des factures eFacture et téléchargement depuis le cockpit",
+    "publisher": "Welyb",
+    "url": "https://support.welyb.fr/statut-plateforme",
+    "type": "documentation",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "ponsot-cgu-20261210",
+    "title": "Contrat du 10 décembre, tarifs, portabilité et liste des sous-traitants",
+    "publisher": "PONSOT CONSEIL GESTION",
+    "url": "https://www.ponsotconseilgestion.com/cgu",
+    "type": "documentation",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "flowie-api-20261211",
+    "title": "Flowie Exchange, contrôle de l’adresse de routage et traitement des dépôts en attente",
+    "publisher": "Flowie",
+    "url": "https://back.flowie.ink/exchange/docs-public/changelog.html",
+    "type": "documentation",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "sellsy-api-20261211",
+    "title": "API v2.335.0, validation des documents et calcul des montants",
+    "publisher": "Sellsy",
+    "url": "https://docs.sellsy.com/api/v2/changelog.html",
+    "type": "documentation",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "cegedim-sy-20261209",
+    "title": "SY, droits du tiers facturant dans la version 1.37.8",
+    "publisher": "Cegedim",
+    "url": "https://help.sybycegedim.com/fr_FR/nouveautes-portail-sy/nouveautes-2026",
+    "type": "documentation",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "pennylane-api-pdf-20261204",
+    "title": "API, génération d’un PDF lisible pour les factures fournisseurs UBL et CII",
+    "publisher": "Pennylane",
+    "url": "https://pennylane.readme.io/changelog/ubl-and-cii-supplier-invoices-imported-through-the-api-now-get-a-readable-pdf",
+    "type": "documentation",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "pennylane-api-send-20261207",
+    "title": "API, réponses 409 et 422 lors de l’envoi à la PA",
+    "publisher": "Pennylane",
+    "url": "https://pennylane.readme.io/changelog/send-to-pa-returns-409-while-the-invoice-pdf-is-being-generated",
+    "type": "documentation",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "pennylane-api-quote-20261210",
+    "title": "API, gestion des sections dans les devis existants",
+    "publisher": "Pennylane",
+    "url": "https://pennylane.readme.io/changelog/new-invoice_line_sections-field-on-the-quote-update",
+    "type": "documentation",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "fulll-1150970-20261212",
+    "title": "fulll signale le rétablissement de Production Fiscale",
+    "publisher": "fulll",
+    "url": "https://status.fulll.io/en/incident/1150970",
+    "type": "documentation",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "weproc-1151481-20261212",
+    "title": "WeInvoice signale des échecs de livraison de courriels",
+    "publisher": "WeInvoice",
+    "url": "https://status.weinvoice.fr/incident/1151481",
+    "type": "documentation",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "spendesk-c0jwhlngm5hm-20261212",
+    "title": "Spendesk reprend la réception des factures électroniques en France",
+    "publisher": "Spendesk",
+    "url": "https://status.spendesk.com/incidents/c0jwhlngm5hm",
+    "type": "documentation",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "sage-tj09vfyq8stm-20261212",
+    "title": "Sage Paie annonce le retour à la normale du dépôt des bulletins",
+    "publisher": "Sage",
+    "url": "https://status.sage.com/incidents/tj09vfyq8stm",
+    "type": "documentation",
+    "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "qonto-status-20261212",
+    "title": "Qonto, historique des avis de décembre au 12 décembre",
+    "publisher": "Qonto",
+    "url": "https://status.qonto.com/incidents/December-2026",
+    "type": "documentation",
+    "accessedAt": "2026-12-12"
   }
 ]

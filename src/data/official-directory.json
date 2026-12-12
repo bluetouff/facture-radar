@@ -1,9 +1,9 @@
 {
-  "snapshotDate": "2026-12-09",
+  "snapshotDate": "2026-12-12",
   "sourcePage": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
   "approvedSource": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_rapport_audit.xlsx",
   "pendingSource": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_test_interop.ods",
-  "approvedSha256": "674f8c99a17757fa209e19d8b58652e3c13f398d399c37ba70c3a697a5fd05d3",
+  "approvedSha256": "c1e993d640520258c66f28ed3e5fd1d4f17e3fb576250fcab3cd5734bfc38227",
   "pendingSha256": "0df7fb47a64d9db34e08f8c72e17462c2f940749a8b5c9f8bd1448036b623062",
   "approved": [
     {
@@ -993,7 +993,7 @@
       "postalCode": "2132",
       "city": "Pays-Bas",
       "website": "https://www.opentext.fr/",
-      "contact": "pdp.nl@opentext.com",
+      "contact": "France.pa.sales@opentext.com",
       "registeredAt": "2025-12-12"
     },
     {

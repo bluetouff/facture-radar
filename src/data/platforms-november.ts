@@ -38,17 +38,17 @@ export const november12Platforms: Platform[] = [
   expand({
     slug: "ponsot-conseil-gestion", displayName: "Ponsot Conseil Gestion", officialName: "Ponsot Conseil Gestion", registeredAt: "En attente",
     summary: "Suite de gestion réservée aux avocats et structures inscrits à un barreau français, avec facturation Factur-X et raccordement API seul sur devis.",
-    targets: [], ecosystem: [], importantUnknowns: ["E-reporting opérationnel","Volumes de factures inclus","Accès expert-comptable","Formats de restitution complète","Conditions de l’API","Périmètre du certificat contrôlé auprès d’AFNOR"],
+    targets: [], ecosystem: [], importantUnknowns: ["E-reporting opérationnel","Volumes de factures inclus","Accès expert-comptable","Formats des journaux et export en masse","Conditions de l’API","Périmètre du certificat contrôlé auprès d’AFNOR"],
 
-"pricing": {"value":{"kind":"paid","monthlyFrom":8.333333333333334,"unit":"subscription","freeFor":[],"promotionalPriceExcluded":true,"label":"Standard : 100 € HT/an pour une licence, soit 8,33 € HT/mois en équivalent annuel ; ou 9,90 € HT/mois. Essai 90 jours exclu."},"status":"documented","sourceIds":["ponsot-cgu-20261112"],"checkedAt":"2026-11-12","note":"Le tarif annuel est payé sur une période d’un an. Premium : 49,90 € HT/mois ou 500 € HT/an pour trois licences. Licence additionnelle : 9,90 € HT/mois ou 100 € HT/an. Certains modules sur devis ont un engagement annuel distinct."},
+"pricing": {"value":{"kind":"paid","monthlyFrom":8.333333333333334,"unit":"subscription","freeFor":[],"promotionalPriceExcluded":true,"label":"Standard : 100 € HT/an pour une licence, soit 8,33 € HT/mois en équivalent annuel ; ou 9,90 € HT/mois. Essai 90 jours exclu."},"status":"documented","sourceIds":["ponsot-cgu-20261210"],"checkedAt":"2026-12-12","note":"Le tarif annuel est payé sur une période d’un an. Premium : 49,90 € HT/mois ou 500 € HT/an pour trois licences. Licence additionnelle : 9,90 € HT/mois ou 100 € HT/an. Certains modules sur devis ont un engagement annuel distinct."},
 "sendsInvoices": {"value":null,"status":"non_documented","sourceIds":[],"checkedAt":"2026-11-12","note":"Le contrat décrit cette fonction après vérification du cabinet et mandat PA. Le parcours de mise en service et sa disponibilité en production restent à confirmer."},
 "receivesInvoices": {"value":null,"status":"non_documented","sourceIds":[],"checkedAt":"2026-11-12","note":"Le contrat décrit cette fonction après vérification du cabinet et mandat PA. Le parcours de mise en service et sa disponibilité en production restent à confirmer."},
 "publicApi": {"value":{"available":true,"includedInFree":false},"status":"documented","sourceIds":["ponsot-home-20261112"],"checkedAt":"2026-11-12","note":"La FAQ décrit un raccordement du logiciel de cabinet en API sur devis. Documentation technique, conditions d’accès et fonctions ouvertes en production à confirmer."},
-"exportDocumented": {"value":true,"status":"documented","sourceIds":["ponsot-cgu-20261112"],"checkedAt":"2026-11-12","note":"Restitution en format structuré prévue à l’annexe 1, point 9. Les formats précis, le périmètre exhaustif et les frais éventuels restent à confirmer."},
+"exportDocumented": {"value":true,"status":"documented","sourceIds":["ponsot-cgu-20261210"],"checkedAt":"2026-12-12","note":"L’article 15 prévoit à tout moment la restitution des factures au format d’origine, des statuts, journaux d’audit et preuves d’archivage. L’extraction et le transfert sont gratuits."},
 "formats": {"value":["Factur-X"],"status":"documented","sourceIds":["ponsot-home-20261112"],"checkedAt":"2026-11-12","note":"Format de génération des factures de la suite ; la matrice de réception et de l’API reste à préciser."},
-"hostingCountries": {"value":["France"],"status":"declared","sourceIds":["ponsot-cgu-20261112"],"checkedAt":"2026-11-12","note":"Le contrat nomme Scalingo pour la production, sur une région 3DS Outscale annoncée qualifiée SecNumCloud. Le déploiement exact reste une déclaration de l’éditeur."},
+"hostingCountries": {"value":["France"],"status":"declared","sourceIds":["ponsot-cgu-20261210"],"checkedAt":"2026-12-12","note":"Le contrat nomme Scalingo pour la production, sur une région 3DS Outscale annoncée qualifiée SecNumCloud. Le déploiement exact reste une déclaration de l’éditeur."},
 "iso27001": {"value":true,"status":"declared","sourceIds":["ponsot-security-20261112"],"checkedAt":"2026-11-12","note":"Certificat AFAQ 2026/118813.1 annoncé par l’éditeur jusqu’au 22 juillet 2029. Le lien AFNOR répond HTTP 200 avec une erreur Report Viewer : le certificat de l’organisme n’a pas pu être vérifié."},
-"commitmentMonths": {"value":12,"status":"documented","sourceIds":["ponsot-cgu-20261112"],"checkedAt":"2026-11-12","note":"Valeur pour l’option annuelle au prix de 100 € HT. Une formule mensuelle est aussi proposée. Résiliation à tout moment, effective au terme payé, sans remboursement partiel."}
+"commitmentMonths": {"value":12,"status":"documented","sourceIds":["ponsot-cgu-20261210"],"checkedAt":"2026-12-12","note":"Valeur pour l’option annuelle au prix de 100 € HT. Une formule mensuelle est aussi proposée. Résiliation à tout moment, effective au terme payé, sans remboursement partiel."},
 }),
   expand({
     slug: "zefyr", displayName: "Zefyr", officialName: "ZEFYR", registeredAt: "En attente",
@@ -63,7 +63,9 @@ export const november12Platforms: Platform[] = [
 }),
 ].map(platform => {
   for (const value of Object.values(platform)) {
-    if (value && typeof value === "object" && "checkedAt" in value) value.checkedAt = "2026-11-12";
+    if (value && typeof value === "object" && "checkedAt" in value && value.checkedAt < "2026-11-12") {
+      value.checkedAt = "2026-11-12";
+    }
   }
   platform.officialStatus.sourceIds = ["dgfip-list-20261112"];
   platform.registeredAt.sourceIds = ["dgfip-list-20261112"];

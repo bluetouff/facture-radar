@@ -7,7 +7,7 @@ import rawResearch from "./incident-research.json" with { type: "json" };
 import { incidentDateAfter } from "../lib/incident-dates.ts";
 
 export const INCIDENT_WATCH_SINCE = "2026-09-01";
-export const INCIDENT_WATCH_CHECKED_AT = "2026-12-09";
+export const INCIDENT_WATCH_CHECKED_AT = "2026-12-12";
 const timestamp = z.union([z.iso.datetime({ offset: true }), z.iso.date()]);
 export const incidentSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -17,7 +17,7 @@ export const incidentSchema = z.object({
   verification: z.enum(["primary_notice", "relayed_notice", "reported_claim"]).default("primary_notice"),
   affectedService: z.string().min(1).optional(),
   relationship: z.object({ note: z.string().min(1), sourceIds: z.array(z.string()).min(1) }).strict().optional(),
-  unconfirmedReport: z.object({ note: z.string().min(1), sourceIds: z.tuple([z.string().min(1)]) }).strict().optional(),
+  unconfirmedReport: z.object({ note: z.string().min(1), sourceIds: z.tuple([z.string().min(1)]).rest(z.string().min(1)) }).strict().optional(),
   title: z.string().min(1),
   summary: z.string().min(1),
   status: z.enum(["investigating", "identified", "monitoring", "resolved", "unknown"]),
@@ -69,9 +69,8 @@ export function validateIncidents(input: unknown): PlatformIncident[] {
       const source = sources.find(candidate => candidate.id === id);
       if (!source || source.accessedAt > event.checkedAt || !["documentation", "institutional"].includes(source.type)) throw new Error("Lien avec la PA sans source primaire");
     }
-    const report = event.unconfirmedReport;
-    if (report) {
-      const source = sources.find(candidate => candidate.id === report.sourceIds[0]);
+    for (const id of event.unconfirmedReport?.sourceIds ?? []) {
+      const source = sources.find(candidate => candidate.id === id);
       if (event.kind !== "security" || event.verification !== "primary_notice" || source?.type !== "press" || source.accessedAt > event.checkedAt) {
         throw new Error("Signalement distinct sans source de presse qualifiée");
       }
@@ -1416,18 +1415,20 @@ const november24Coverage: Record<string, {platformSlug: string; sourceIds: strin
   }
 };
 const decemberCoverage: Record<string, { platformSlug: string; sourceIds: string[]; checkedAt: string; status: "partial"; note: string }> = {
-  "macompta": {"platformSlug": "macompta", "sourceIds": ["macompta-security-20261202", "macompta-security-pdf-20261202", "macompta-reprise-20261204"], "checkedAt": "2026-12-09", "status": "partial", "note": "Le communiqué du 4 décembre confirme la reprise du logiciel de gestion le 3. L’éditeur indique que les échanges de la PA avec le PPF, Chorus Pro et Peppol ont continué. L’enquête sur le logiciel se poursuit."},
-  "fulll": {"platformSlug": "fulll", "sourceIds": ["fulll-1136563-20261202"], "checkedAt": "2026-12-02", "status": "partial", "note": "La page d’état désigne le composant Plateforme agréée dans l’avis du 26 novembre, annoncé rétabli à 8 h 53 UTC. La coupure programmée des synchronisations de décembre concerne d’autres modules."},
-  "spendesk": {"platformSlug": "spendesk", "sourceIds": ["spendesk-09y3xq0gmxmw-20261202", "spendesk-09y3xq0gmxmw-20261209", "spendesk-39dnzzxx01yc-20261209"], "checkedAt": "2026-12-09", "status": "partial", "note": "Le journal reprend le retour des retards de livraison des factures électroniques et le rétablissement des exports comptables vers Xero, NetSuite et DATEV le 3 décembre."},
+  "macompta": {"platformSlug": "macompta", "sourceIds": ["macompta-security-20261202", "macompta-security-pdf-20261202", "macompta-reprise-20261204", "macompta-notification-20261209"], "checkedAt": "2026-12-12", "status": "partial", "note": "L’éditeur confirme la reprise du logiciel de gestion le 3 décembre et la continuité des échanges de la PA. Le 9 décembre, Zero Bullshit rapporte un courriel aux abonnés sur les données potentiellement accessibles."},
+  "fulll": {"platformSlug": "fulll", "sourceIds": ["fulll-1136563-20261202", "fulll-1150970-20261212"], "checkedAt": "2026-12-12", "status": "partial", "note": "Le 9 décembre, fulll signale une indisponibilité puis un retour à la normale de Production Fiscale, un service distinct de sa PA."},
+  "spendesk": {"platformSlug": "spendesk", "sourceIds": ["spendesk-09y3xq0gmxmw-20261202", "spendesk-09y3xq0gmxmw-20261209", "spendesk-39dnzzxx01yc-20261209", "spendesk-09y3xq0gmxmw-20261212", "spendesk-c0jwhlngm5hm-20261212"], "checkedAt": "2026-12-12", "status": "partial", "note": "Spendesk a clos l’avis du 2 décembre. L’avis du 10 concerne la réception en France, rétablie le soir même et sous surveillance le 11."},
   "storecove": {"platformSlug": "storecove", "sourceIds": ["storecove-kzwhxgxb9zsf-20261202"], "checkedAt": "2026-12-02", "status": "partial", "note": "Le 1er décembre, l’éditeur annonce le rétablissement des envois de factures par API et Peppol. Il indique que le traitement des factures entrantes a continué."},
   "myunisoft": {"platformSlug": "myunisoft", "sourceIds": ["myunisoft-46923de4-6a70-4d72-a7df-ba80f392f5b7-20261202", "myunisoft-6e4e7b8c-01bf-43eb-987a-abc43ebae4ba-20261202", "myunisoft-2f34ffa7-2501-411a-8162-a6e9b0dc3de5-20261209"], "checkedAt": "2026-12-09", "status": "partial", "note": "MyUnisoft Gestion interne signale un blocage de la création de préfactures et de factures, déclaré résolu le 4 décembre."},
-  "esker": {"platformSlug": "esker", "sourceIds": ["esker-k-processing-20261202", "esker-k-status-20261209", "esker-e-reporting-20261209"], "checkedAt": "2026-12-09", "status": "partial", "note": "L’avis du 1er décembre de l’environnement K a été retiré. Le message du 9 décembre sur l’environnement L concerne le calendrier de l’e-reporting."},
+  "esker": {"platformSlug": "esker", "sourceIds": ["esker-k-processing-20261202", "esker-k-status-20261209", "esker-e-reporting-20261209", "esker-maintenance-20261211"], "checkedAt": "2026-12-12", "status": "partial", "note": "Le 11 décembre, Esker annonce une maintenance préventive. La clôture de l’ancien avis de lenteurs sur l’environnement K reste à dater."},
   "sps-commerce": {"platformSlug": "sps-commerce", "sourceIds": ["sps-commerce-6vnw675ykxkt-20261202"], "checkedAt": "2026-12-02", "status": "partial", "note": "L’éditeur annonce le 30 novembre la fin des retards d’une partie des documents. Le flux ne précise pas les types de documents ou les pays."},
-  "cecurity": {"platformSlug": "cecurity", "sourceIds": ["welyb-status-20261202"], "checkedAt": "2026-12-09", "status": "partial", "note": "La dernière communication Welyb relue, datée du 30 novembre, indique le rétablissement des échanges avec eFacture et le rattrapage des données en attente."},
+  "cecurity": {"platformSlug": "cecurity", "sourceIds": ["welyb-status-20261202", "welyb-status-20261209"], "checkedAt": "2026-12-12", "status": "partial", "note": "Le 9 décembre, Welyb indique avoir corrigé le total TTC affiché dans son cockpit pour les factures eFacture. La réception avait repris le 30 novembre."},
   "docoon": {"platformSlug": "docoon", "sourceIds": ["divalto-erp-status-20261202", "divalto-rfe-guide-20261120"], "checkedAt": "2026-12-02", "status": "partial", "note": "Le guide Divalto décrit la reprise des échanges avec Docoon. Le bandeau d’état Divalto met à jour son planning ERP le 2 décembre. Les sources ne documentent pas de panne de la PA Docoon."},
   "veryswing": {"platformSlug": "veryswing", "sourceIds": ["veryswing-watch-2026-09"], "checkedAt": "2026-12-02", "status": "partial", "note": "La page publique Veryswing affiche un historique glissant vide lors du relevé du 2 décembre. Les avis déjà documentés restent consultables."},
   "axway": {"platformSlug": "axway", "sourceIds": ["axway-marketplace-vulnerability-20261130"], "checkedAt": "2026-12-02", "status": "partial", "note": "Axway a arrêté temporairement Marketplace pour corriger une vulnérabilité le 30 novembre. Cet avis vise Marketplace, sans effet documenté sur le service eInvoicing France."},
-  "sage": {"platformSlug": "sage", "sourceIds": ["sage-status-2026-09", "sage-77w7nvdk7zfh-20261209"], "checkedAt": "2026-12-09", "status": "partial", "note": "Sage EDI France a signalé un problème d’accès le 5 décembre et l’a déclaré clos le 7. Le signalement porte sur l’accès au site."},
+  "sage": {"platformSlug": "sage", "sourceIds": ["sage-status-2026-09", "sage-77w7nvdk7zfh-20261209", "sage-tj09vfyq8stm-20261212"], "checkedAt": "2026-12-12", "status": "partial", "note": "Le 11 décembre, Sage annonce un retour à la normale sous surveillance pour le dépôt des bulletins de salaire en France."},
+  "weproc": {"platformSlug": "weproc", "sourceIds": ["weproc-1151481-20261212"], "checkedAt": "2026-12-12", "status": "partial", "note": "WeInvoice a signalé puis clos une alerte sur la livraison des courriels transactionnels le 10 décembre."},
+  "qonto": {"platformSlug": "qonto", "sourceIds": ["qonto-status-20261212"], "checkedAt": "2026-12-12", "status": "partial", "note": "Au 12 décembre, l’historique public de Qonto affiche une liste vide pour le mois en cours. La disponibilité de la PA et des services bancaires reste à vérifier séparément."},
 };
 export const incidentCoverage = [
   ...initialIncidentCoverage,
@@ -1466,12 +1467,13 @@ for (const item of incidentCoverage) {
 }
 export const incidentWatchLimit = "Ce journal réunit les avis des éditeurs, les notifications relayées et les revendications à confirmer. Chaque signalement précise son niveau de confirmation et le service concerné. Certains avis se recoupent. La couverture reste partielle ; l’évaluation de la disponibilité et de la sécurité exige aussi des mesures techniques et des audits.";
 export const securityReview = {
-  checkedAt: "2026-12-09",
+  checkedAt: INCIDENT_WATCH_CHECKED_AT,
   status: "public_search_completed" as const,
   platformCount: incidentResearch.length,
-  note: "La recherche du 9 décembre couvre les 159 PA et les cinq dossiers en attente. macompta.fr confirme le rétablissement de son logiciel de gestion et poursuit son enquête. Oxatis confirme à la presse une intrusion dans son service e-commerce. Le CERT-FR publie les correctifs SAP de décembre.",
-  sourceIds: ["tradeshift-php-notice-20261022","tradeshift-php-review-20261118","axway-php-response-20261023","axonaut-claim-20260629","fiducial-security-20261001","aife-vosfactures-reprise-20261004","aife-vosfactures-20261002","factuali-notification-relayed-20261001","fuitesinfos-vosfactures-20261001","fakturownia-security-20260929","cert-fr-sap-20260908","cert-fr-sap-20261013","sap-patch-day-20261013","blg-security-20260810","frenchbreaches-welyb-20260915","welyb-cecurity-integration","frenchbreaches-zenfirst-20260917","zenfirst-integration-20260920","frenchbreaches-altagem-20260921","altagem-iopole-integration-20260923","frenchbreaches-faktus-20260919","faktus-financement-20260923","cert-fr-sap-20261110","tradeshift-java-notice-20261124", "macompta-security-20261202", "sia-habitat-maileva-20261127", "axway-marketplace-vulnerability-20261130", "macompta-reprise-20261204", "oxatis-security-20261207", "cert-fr-sap-20261208"],
+  note: "La recherche du 12 décembre couvre les 159 PA et les cinq dossiers en attente. Moselis précise les données concernées chez Maileva. Pour macompta.fr, la presse rapporte un courriel aux abonnés. Ces deux éléments complètent des avis existants. Esker annonce une maintenance préventive.",
+  sourceIds: ["tradeshift-php-notice-20261022","tradeshift-php-review-20261118","axway-php-response-20261023","axonaut-claim-20260629","fiducial-security-20261001","aife-vosfactures-reprise-20261004","aife-vosfactures-20261002","factuali-notification-relayed-20261001","fuitesinfos-vosfactures-20261001","fakturownia-security-20260929","cert-fr-sap-20260908","cert-fr-sap-20261013","sap-patch-day-20261013","blg-security-20260810","frenchbreaches-welyb-20260915","welyb-cecurity-integration","frenchbreaches-zenfirst-20260917","zenfirst-integration-20260920","frenchbreaches-altagem-20260921","altagem-iopole-integration-20260923","frenchbreaches-faktus-20260919","faktus-financement-20260923","cert-fr-sap-20261110","tradeshift-java-notice-20261124","macompta-security-20261202","sia-habitat-maileva-20261127","axway-marketplace-vulnerability-20261130","macompta-reprise-20261204","oxatis-security-20261207","cert-fr-sap-20261208","moselis-maileva-20261211","esker-maintenance-20261211","macompta-notification-20261209"],
   findings: [
+    {"platformSlug":"esker","type":"vulnerability_advisory","title":"Esker déploie des correctifs Microsoft à titre préventif","note":"Le 11 décembre, Esker annonce une intervention sur ses environnements de production. Il prévient les utilisateurs de possibles déconnexions, difficultés de connexion et ralentissements temporaires. Cette annonce décrit un risque de perturbation pendant la maintenance.","sourceIds":["esker-maintenance-20261211"]},
     {"platformSlug":"sap","type":"vulnerability_advisory","title":"SAP : bulletin de correctifs du 8 décembre","note":"Le CERT-FR recense des vulnérabilités affectant plusieurs produits SAP, dont Business One, HANA et NetWeaver, et renvoie vers les correctifs de l’éditeur. Le bulletin ne décrit pas d’incident affectant la PA française.","sourceIds":["cert-fr-sap-20261208"]},
     {"platformSlug": "axway", "type": "vulnerability_advisory", "title": "Axway : Marketplace rétabli après un correctif de sécurité", "note": "Axway a mis hors ligne Marketplace le 30 novembre pour corriger une vulnérabilité. À 21 h 42 UTC, il annonce les régions États-Unis, Europe et Asie-Pacifique rétablies et déclare les données clients épargnées. L’avis vise Marketplace, sans impact établi sur l’offre française de facturation électronique.", "sourceIds": ["axway-marketplace-vulnerability-20261130"]},
     {"platformSlug":"tradeshift","type":"vulnerability_advisory","title":"Tradeshift : revue PHP clôturée, prestataires confirmés","note":"L’avis du 18 novembre clôt la revue préventive : dernière confirmation prestataire reçue le 10. Tradeshift déclare sa plateforme, Babelway et la PA non affectés ; les applications web auxiliaires ont été corrigées le 21 octobre. Son investigation n’identifie pas d’exploitation réussie ou d’accès aux données clients.","sourceIds":["tradeshift-php-notice-20261022","tradeshift-php-review-20261118"]},

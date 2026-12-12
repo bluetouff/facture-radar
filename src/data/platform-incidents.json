@@ -1600,12 +1600,13 @@
     "firstReportedAt": null,
     "resolutionReportedAt": null,
     "updatedAt": null,
-    "checkedAt": "2026-11-24",
+    "checkedAt": "2026-12-12",
     "sourceIds": [
       "welyb-status-20261101",
       "welyb-status-20261112",
       "welyb-status-20261118",
-      "welyb-status-20261124"
+      "welyb-status-20261124",
+      "welyb-status-20261209"
     ],
     "limitations": "La rubrique reste sans date propre. La première copie conservée le 14 octobre portait une date générale de mise à jour du 13. La relecture du 20 confirme la présence de l’avis, sans nouvel horaire de début ni notification de résolution. L’attribution vient de Welyb et aucun opérateur PA particulier n’est désigné.",
     "affectedService": "Connecteur Welyb vers Ami Compta",
@@ -2239,12 +2240,13 @@
     "firstObservedAt": "2026-11-01",
     "resolutionReportedAt": null,
     "updatedAt": null,
-    "checkedAt": "2026-11-24",
+    "checkedAt": "2026-12-12",
     "sourceIds": [
       "welyb-status-20261101",
       "welyb-status-20261112",
       "welyb-status-20261118",
-      "welyb-status-20261124"
+      "welyb-status-20261124",
+      "welyb-status-20261209"
     ],
     "limitations": "La page d’ensemble est datée du 30 octobre, sans date propre de début ou de première publication pour cette rubrique. Le service Welyb est concerné ; aucun impact sur les infrastructures d’une PA n’est établi."
   },
@@ -2263,12 +2265,13 @@
     "firstObservedAt": "2026-11-01",
     "resolutionReportedAt": null,
     "updatedAt": null,
-    "checkedAt": "2026-11-24",
+    "checkedAt": "2026-12-12",
     "sourceIds": [
       "welyb-status-20261101",
       "welyb-status-20261112",
       "welyb-status-20261118",
-      "welyb-status-20261124"
+      "welyb-status-20261124",
+      "welyb-status-20261209"
     ],
     "limitations": "La page d’ensemble est datée du 30 octobre, sans date propre de début ou de première publication pour cette rubrique. Le service Welyb est concerné ; aucun impact sur les infrastructures d’une PA n’est établi."
   },
@@ -3371,23 +3374,24 @@
     "scope": "ecosystem_service",
     "verification": "primary_notice",
     "affectedService": "Envoi de documents et de courriers par Maileva",
-    "title": "Maileva : Sia Habitat publie sa notification aux personnes concernées",
-    "summary": "Le 27 novembre, Sia Habitat cite parmi les données concernées les noms, prénoms, genres, adresses postales et données personnelles contenues dans les courriers touchés. Le bailleur indique avoir notifié la CNIL. La Poste situe la cyberattaque à la mi-septembre. Dans son communiqué modifié le 19 novembre, elle indique une plainte déposée le 18 septembre et l’information de 20 000 clients entreprises, de la CNIL et de l’ANSSI. La version antérieure mentionnait 22 millions de destinataires. Flandre Opale Habitat avait signalé une exposition possible du contenu de courriers, dont des montants de factures.",
+    "title": "Moselis précise les données concernées par l’intrusion chez Maileva",
+    "summary": "Le 11 décembre, Moselis indique avoir constaté le 6 octobre un accès non autorisé à la base de Maileva. Le bailleur cite l’identité, l’adresse postale et des informations sur les envois de courrier. Le 27 novembre, Sia Habitat cite parmi les données concernées les noms, prénoms, genres, adresses postales et données personnelles contenues dans les courriers touchés. Le bailleur indique avoir notifié la CNIL. La Poste situe la cyberattaque à la mi-septembre. Dans son communiqué modifié le 19 novembre, elle indique une plainte déposée le 18 septembre et l’information de 20 000 clients entreprises, de la CNIL et de l’ANSSI. La version antérieure mentionnait 22 millions de destinataires. Flandre Opale Habitat avait signalé une exposition possible du contenu de courriers, dont des montants de factures.",
     "status": "unknown",
     "startedAt": null,
     "detectedAt": null,
     "firstReportedAt": null,
     "firstObservedAt": "2026-11-16",
     "resolutionReportedAt": null,
-    "updatedAt": "2026-11-27",
-    "checkedAt": "2026-12-02",
+    "updatedAt": "2026-12-11",
+    "checkedAt": "2026-12-12",
     "sourceIds": [
       "laposte-maileva-20261115",
       "foh-maileva-20261103",
       "laposte-maileva-update-20261124",
-      "sia-habitat-maileva-20261127"
+      "sia-habitat-maileva-20261127",
+      "moselis-maileva-20261211"
     ],
-    "limitations": "La notification du 27 novembre décrit le périmètre propre à Sia Habitat et ne chiffre pas ses destinataires touchés. Les 20 000 entreprises clientes et les 22 millions de destinataires de la version antérieure désignent des populations différentes. La Poste a publié son communiqué le 15 novembre à 18 h 17 UTC et l’a modifié le 19 à 20 h 01 min 24 s UTC, selon les métadonnées éditoriales. Le début précis, le premier signalement et la clôture restent à dater. Maileva est suivie ici pour son activité de courrier, hors annuaire PA."
+    "limitations": "Le 6 octobre correspond au constat de Moselis. Chaque bailleur décrit les données de ses propres destinataires. Les 20 000 entreprises clientes et les 22 millions de destinataires de la version antérieure désignent des populations différentes. La Poste a publié son communiqué le 15 novembre à 18 h 17 UTC et l’a modifié le 19 à 20 h 01 min 24 s UTC, selon les métadonnées éditoriales. Le début précis, le premier signalement et la clôture restent à dater. Maileva est suivie ici pour son activité de courrier, hors annuaire PA."
   },
   {
     "id": "agena-edi-network-20261005",
@@ -3901,17 +3905,18 @@
     "firstObservedAt": "2026-12-02T21:10:36.255975Z",
     "resolutionReportedAt": null,
     "updatedAt": "2026-12-04T11:00:00Z",
-    "checkedAt": "2026-12-09",
+    "checkedAt": "2026-12-12",
     "sourceIds": [
       "macompta-security-20261202",
       "macompta-security-pdf-20261202",
       "macompta-reprise-20261204"
     ],
-    "limitations": "Selon l’éditeur, l’attaquant est resté hors de la PA et de son administration. L’enquête sur les logiciels de gestion se poursuit. L’heure de reprise, le début de l’attaque et l’étendue d’une éventuelle exposition des données restent à préciser.",
+    "limitations": "L’éditeur déclare que l’attaquant est resté hors de la PA et de son administration. Le 4 décembre est la date du dernier communiqué officiel consulté. L’article publié le 9 décembre concerne le logiciel de gestion. L’étendue de l’exposition reste à préciser.",
     "unconfirmedReport": {
-      "note": "Le 2 décembre, FrenchBreaches évoque 25 Go de données, près de 60 000 comptes et 1,2 million de factures. Le média cite aussi des IBAN et des documents de paie parmi les données qui auraient été dérobées. Le volume et les catégories de données restent à confirmer.",
+      "note": "Le 9 décembre, Zero Bullshit rapporte un courriel du 8 aux abonnés. Des coordonnées, des IBAN, des mandats SEPA, des fiches clients et fournisseurs ainsi que les en-têtes et totaux de devis et factures auraient pu être consultés ou copiés. Les volumes relayés le 2 décembre par FrenchBreaches, dont 1,2 million de factures, restent des revendications. Le courriel original reste à vérifier.",
       "sourceIds": [
-        "frenchbreaches-macompta-20261202"
+        "frenchbreaches-macompta-20261202",
+        "macompta-notification-20261209"
       ]
     }
   },
@@ -3948,21 +3953,22 @@
     "scope": "publisher_service",
     "verification": "primary_notice",
     "affectedService": "Livraison des factures électroniques Spendesk, pays non précisés",
-    "title": "Spendesk : livraison intermittente des factures électroniques",
-    "summary": "Après une reprise annoncée le 2 décembre à 17 h 06 CET, Spendesk signale le 3 à 15 h 14 que la livraison est de nouveau intermittente. Des factures restent en attente et peuvent apparaître en retard dans Spendesk. L’éditeur suit le problème avec son prestataire de facturation électronique.",
-    "status": "investigating",
+    "title": "Spendesk clôt le premier avis sur les retards de factures électroniques",
+    "summary": "Après une première reprise le 2 décembre, Spendesk signalait le lendemain une livraison intermittente. L’éditeur a clos cet avis le 10 décembre à 10 h 40, heure de Paris. Deux minutes plus tard, il a ouvert un avis distinct sur la réception en France.",
+    "status": "resolved",
     "startedAt": null,
     "detectedAt": null,
     "firstReportedAt": "2026-12-02T14:00:00Z",
     "firstObservedAt": "2026-12-02T21:06:08.106Z",
-    "resolutionReportedAt": null,
-    "updatedAt": "2026-12-03T14:14:54Z",
-    "checkedAt": "2026-12-09",
+    "resolutionReportedAt": "2026-12-10T09:40:25Z",
+    "updatedAt": "2026-12-10T09:40:25Z",
+    "checkedAt": "2026-12-12",
     "sourceIds": [
       "spendesk-09y3xq0gmxmw-20261202",
-      "spendesk-09y3xq0gmxmw-20261209"
+      "spendesk-09y3xq0gmxmw-20261209",
+      "spendesk-09y3xq0gmxmw-20261212"
     ],
-    "limitations": "Le prestataire et les pays concernés restent à préciser. Le dernier message indique des retards persistants. La clôture de cet avis reste à confirmer."
+    "limitations": "Le premier avis laisse les pays concernés et l’heure exacte de reprise à préciser. Les horaires indiqués correspondent aux publications de Spendesk."
   },
   {
     "id": "storecove-kzwhxgxb9zsf",
@@ -4184,5 +4190,101 @@
       "oxatis-security-20261207"
     ],
     "limitations": "Le 7 décembre date la publication de la confirmation attribuée à Oxatis. Le premier accès, le nombre de boutiques concernées et la clôture du suivi restent à préciser."
+  },
+  {
+    "id": "fulll-1150970",
+    "platformSlugs": [
+      "fulll"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Production Fiscale",
+    "title": "fulll signale le rétablissement de Production Fiscale",
+    "summary": "Le 9 décembre, fulll a signalé une indisponibilité de Production Fiscale à 21 h 10, heure de Paris, puis annoncé le retour du service à 21 h 13.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-09T20:10:33Z",
+    "firstObservedAt": "2026-12-09T21:15:08.915Z",
+    "resolutionReportedAt": "2026-12-09T20:13:33Z",
+    "updatedAt": "2026-12-09T20:13:33Z",
+    "checkedAt": "2026-12-12",
+    "sourceIds": [
+      "fulll-1150970-20261212"
+    ],
+    "limitations": "Les horaires correspondent aux alertes du service fiscal. Le fonctionnement des échanges de factures reste hors du périmètre de cet avis."
+  },
+  {
+    "id": "weproc-1151481",
+    "platformSlugs": [
+      "weproc"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "WeInvoice, courriels transactionnels",
+    "title": "WeInvoice signale des échecs de livraison de courriels",
+    "summary": "Le 10 décembre, le service de messagerie de WeInvoice a signalé des échecs d’envoi et de distribution de courriels transactionnels. La page d’état affiche une résolution à 9 h 33, heure de Paris.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-10T07:54:21Z",
+    "firstObservedAt": "2026-12-10T22:59:10.168Z",
+    "resolutionReportedAt": "2026-12-10T08:33:25Z",
+    "updatedAt": "2026-12-10T08:33:25Z",
+    "checkedAt": "2026-12-12",
+    "sourceIds": [
+      "weproc-1151481-20261212"
+    ],
+    "limitations": "L’alerte porte sur les courriels. La cause et le nombre de destinataires concernés restent inconnus."
+  },
+  {
+    "id": "spendesk-c0jwhlngm5hm",
+    "platformSlugs": [
+      "spendesk"
+    ],
+    "kind": "availability",
+    "scope": "pa",
+    "verification": "primary_notice",
+    "affectedService": "Réception de factures électroniques en France",
+    "title": "Spendesk reprend la réception des factures électroniques en France",
+    "summary": "Le 10 décembre, Spendesk signale des retards pendant une maintenance. À 17 h 36, l’éditeur indique que la dernière facture reçue remonte à 8 h 13. Le lendemain, il confirme une reprise le 10 à 18 h 47, heure de Paris, et maintient la surveillance.",
+    "status": "monitoring",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-10T09:42:00Z",
+    "firstObservedAt": "2026-12-10T22:59:10.168Z",
+    "resolutionReportedAt": null,
+    "updatedAt": "2026-12-11T08:29:44Z",
+    "checkedAt": "2026-12-12",
+    "sourceIds": [
+      "spendesk-c0jwhlngm5hm-20261212"
+    ],
+    "limitations": "L’avis vise les clients inscrits en France. L’heure de la dernière facture reçue ne permet pas de dater le début de la perturbation. Spendesk conserve un avis distinct pour les retards signalés le 2 décembre."
+  },
+  {
+    "id": "sage-tj09vfyq8stm",
+    "platformSlugs": [
+      "sage"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Sage Business Cloud Paie en France",
+    "title": "Sage Paie annonce le retour à la normale du dépôt des bulletins",
+    "summary": "Le 11 décembre, Sage signale des difficultés possibles pour déposer les bulletins de salaire dans les coffres numériques Docaposte en France. À 23 h, heure de Paris, Sage annonce un fonctionnement normal sous surveillance.",
+    "status": "monitoring",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-11T15:18:00Z",
+    "firstObservedAt": "2026-12-11T23:40:46.062Z",
+    "resolutionReportedAt": null,
+    "updatedAt": "2026-12-11T22:00:04Z",
+    "checkedAt": "2026-12-12",
+    "sourceIds": [
+      "sage-tj09vfyq8stm-20261212"
+    ],
+    "limitations": "Sage limite son avis au dépôt des bulletins de paie. La cause technique reste à préciser."
   }
 ]

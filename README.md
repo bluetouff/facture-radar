@@ -4,15 +4,16 @@ PA Check est un service public d'aide au choix pour la facturation électronique
 
 L'URL publique est `https://pa.l0g.fr`. Le service fonctionne sans compte et sans classement sponsorisé. Le vérificateur de facture traite les fichiers localement dans le navigateur, sans téléversement ni conservation.
 
-## Ce que propose le site
+## Services disponibles
 
-- 155 parcours détaillés, avec circuit, échéances, coût minimum connu, actions et sources consultables ;
+- 159 parcours détaillés, avec circuit, échéances, coût minimum connu, actions et sources consultables ;
 - un prévol local des PDF Factur-X et XML CII, avec contrôles structurés et trois actions maximum ;
 - un traitement distinct des offres sur devis, sans faux zéro ni projection lorsque le minimum public manque ;
 - trois questions pour trouver jusqu'à trois plateformes adaptées à l'activité et à la priorité indiquées ;
-- 155 fiches détaillées, chacune reliée à des sources publiques et datées ;
+- 159 fiches détaillées, chacune reliée à des sources publiques et datées ;
 - une sélection explicite couvrant les indépendants, TPE, PME, cabinets comptables, ETI et grandes entreprises ;
-- l'annuaire officiel complet, soit 155 plateformes approuvées et 10 en attente dans les fichiers DGFiP relus le 1er novembre 2026 ;
+- l’[annuaire](https://pa.l0g.fr/annuaire/) des 159 plateformes agréées et des cinq dossiers en attente dans les [listes de la DGFiP](https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees) relues le 12 décembre 2026 ;
+- un [journal des incidents](https://pa.l0g.fr/incidents/) qui distingue les flux de facturation, les applications et les services tiers ;
 - un comparateur point par point ;
 - des exports JSON publics et un corpus consolidé pour permettre la vérification et la réutilisation ;
 - un serveur MCP public en lecture seule, pour donner les mêmes réponses aux agents sans compte ni clé d'API ;
@@ -75,7 +76,7 @@ Un critère impératif inconnu est bloquant. Un oui n'est utilisable que s'il po
 
 Les données enrichies vivent dans `src/data/platforms.ts`. Les sources sont dans `src/data/sources.json`. La méthode de sélection et les indicateurs de portée sont dans `src/data/corpus-selection.json`. L'import de l'annuaire DGFiP conserve l'URL, la date de publication et le SHA-256 du fichier source dans `src/data/official-directory.json`.
 
-Le validateur vérifie notamment que les 155 fiches correspondent exactement à la sélection, que chaque information référence une source existante, que les dates d'immatriculation concordent avec la liste DGFiP et qu'aucune fonction réglementaire positive ne repose sur une déclaration faible ou une source absente.
+Le validateur compare les fiches à la liste de la DGFiP, contrôle les dates d’immatriculation et vérifie les références des sources. Il exige une preuve suffisante pour présenter une fonction réglementaire comme disponible.
 
 ## Vérificateur Factur-X
 
