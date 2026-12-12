@@ -61,10 +61,15 @@ const score = (entry: FinderEntry, query: string): number => {
   return 20 + Math.round(20 * matched.length / terms.length) + matched.reduce((total, term) => total + (label.includes(term) ? 4 : 1), 0);
 };
 
-export function findAnswers(value: string, limit = 6): FinderEntry[] {
-  const query = normalize(value);
+export function findAnswers(value: string, limit = 6, translate?: (text: string) => string): FinderEntry[] {
+  const query = translate ? normalize(value).replace(/\b(when|how|can|what|my|the|is|are|to|do|need|i|a|an)\b/g, " ").replace(/\s+/g, " ").trim() : normalize(value);
+  const local = translate ? entries.map(entry => ({
+    ...entry,
+    search: normalize([entry.search, translate(entry.label), translate(entry.detail),
+      entry.aliases ? "keep my software tool change" : ""].join(" ")),
+  })) : entries;
   if (query.length < 2) return [];
-  return entries
+  return local
     .map((entry) => ({ entry, score: score(entry, query) }))
     .filter((candidate) => candidate.score > 0)
     .sort((left, right) => right.score - left.score || left.entry.label.localeCompare(right.entry.label, "fr"))

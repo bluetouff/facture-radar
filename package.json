@@ -36,6 +36,7 @@
     "@modelcontextprotocol/server": "^2.4.0",
     "@types/node": "^24.3.0",
     "esbuild": "^0.25.9",
+    "parse5": "8.1.1",
     "typescript": "^5.9.2"
   },
   "overrides": {

@@ -47,6 +47,7 @@ const paths = [
 </section>
 
 <script>
+  import { english, localPath, localText } from "../scripts/localize";
   import { findAnswers } from "../lib/answer-finder";
 
   const finder = document.getElementById("answer-finder")!;
@@ -68,16 +69,18 @@ const paths = [
     close();
     suggestions.replaceChildren();
     if (input.value.trim().length < 2) return;
-    const entries = findAnswers(input.value);
+    const entries = findAnswers(input.value, 6, english ? localText : undefined);
     empty.hidden = entries.length > 0;
-    status.textContent = entries.length ? `${entries.length} résultat${entries.length > 1 ? "s" : ""}` : "Aucune réponse directe.";
+    status.textContent = english
+      ? (entries.length ? `${entries.length} result${entries.length === 1 ? "" : "s"}` : "No results found.")
+      : entries.length ? `${entries.length} résultat${entries.length > 1 ? "s" : ""}` : "Aucune réponse directe.";
     suggestions.replaceChildren(...entries.map(entry => {
       const link = document.createElement("a");
-      link.href = entry.href;
+      link.href = localPath(entry.href);
       const kind = document.createElement("small");
       const label = document.createElement("strong");
-      kind.textContent = entry.kind;
-      label.textContent = entry.label;
+      kind.textContent = localText(entry.kind);
+      label.textContent = localText(entry.label);
       link.append(kind, label);
       return link;
     }));

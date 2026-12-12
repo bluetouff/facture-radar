@@ -1,3 +1,4 @@
+const english = document.documentElement.lang === "en";
 const searchInput = /** @type {HTMLInputElement | null} */ (document.querySelector("#directory-search"));
 const statusSelect = /** @type {HTMLSelectElement | null} */ (document.querySelector("#directory-status"));
 const count = document.querySelector("#directory-count");
@@ -28,23 +29,23 @@ const filter = () => {
     const candidates = rows.filter(item => matches(item, facet));
     for (const option of facet.options) {
       const n = option.value === "all" ? candidates.length : candidates.filter(({ row }) => row.dataset.status === "approved" && (row.dataset[facet.dataset.directoryFacet] || "").split(" ").includes(option.value)).length;
-      option.textContent = `${option.dataset.label || "Tous"} (${n})`;
+      option.textContent = `${option.dataset.label || (english ? "All" : "Tous")} (${n})`;
       option.disabled = n === 0 && option.value !== facet.value && option.value !== "all";
     }
   }
   const active = facets.filter(facet => facet.value !== "all");
-  if (count) count.textContent = `${visible} résultat${visible > 1 ? "s" : ""}`;
+  if (count) count.textContent = english ? `${visible} result${visible === 1 ? "" : "s"}` : `${visible} résultat${visible > 1 ? "s" : ""}`;
   if (empty) empty.hidden = visible !== 0;
   if (reset) reset.hidden = !query && selectedStatus === "all" && selectedLetter === "all" && !active.length;
   const total = document.querySelector("[data-facet-total]");
-  if (total) total.textContent = active.length ? `· ${active.length} actif${active.length > 1 ? "s" : ""}` : "";
+  if (total) total.textContent = active.length && english ? `· ${active.length} active` : active.length ? `· ${active.length} actif${active.length > 1 ? "s" : ""}` : "";
   letters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.directoryLetter === selectedLetter)));
   if (chips) {
     const button = (label, action) => {
       const item = document.createElement("button");
       item.type = "button";
       item.textContent = `${label} ×`;
-      item.setAttribute("aria-label", `Retirer le filtre ${label}`);
+      item.setAttribute("aria-label", english ? `Remove filter ${label}` : `Retirer le filtre ${label}`);
       item.addEventListener("click", action);
       return item;
     };

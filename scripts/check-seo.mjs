@@ -69,11 +69,17 @@ for (const file of htmlFiles) {
   if (!description) failures.push(`${publicPath} : meta description absente`);
   if (canonical !== `https://pa.l0g.fr${publicPath}`) failures.push(`${publicPath} : canonical différente de l’URL publique`);
   if (h1Count !== 1) failures.push(`${publicPath} : ${h1Count} H1`);
-  for (const label of ["Actions principales", "Menu principal mobile"]) {
-    const navigation = capture(html, new RegExp(`<nav\\b[^>]*aria-label="${label}"[^>]*>([\\s\\S]*?)<\\/nav>`));
-    if (!navigation.includes('href="/annuaire/"')) failures.push(`${publicPath} : annuaire absent du menu ${label}`);
+  const english = publicPath.startsWith("/en/");
+  const original = english ? publicPath.slice(3) : publicPath;
+  for (const lang of ["fr", "en"]) {
+    if (!html.includes(`hreflang="${lang}" href="https://pa.l0g.fr${lang === "en" ? "/en" : ""}${original}"`)) failures.push(`${publicPath}: hreflang ${lang}`);
   }
-  if ((publicPath.startsWith("/plateformes/") && publicPath !== "/plateformes/") || (publicPath.startsWith("/questions/") && publicPath !== "/questions/")) {
+  if (!html.includes(`<html lang="${english ? "en" : "fr"}"`)) failures.push(`${publicPath}: langue incorrecte`);
+  for (const label of english ? ["Main actions", "Mobile main menu"] : ["Actions principales", "Menu principal mobile"]) {
+    const navigation = capture(html, new RegExp(`<nav\\b[^>]*aria-label="${label}"[^>]*>([\\s\\S]*?)<\\/nav>`));
+    if (!navigation.includes(`href="${english ? "/en" : ""}/annuaire/"`)) failures.push(`${publicPath} : annuaire absent du menu ${label}`);
+  }
+  if ((original.startsWith("/plateformes/") && original !== "/plateformes/") || (original.startsWith("/questions/") && original !== "/questions/")) {
     if (!/itemtype="https:\/\/schema\.org\/BreadcrumbList"/.test(html)) failures.push(`${publicPath} : fil d’Ariane structuré absent`);
   }
   for (const required of ["og:site_name", "og:title", "og:description", "og:url", "og:image", "og:image:type", "twitter:card", "twitter:title", "twitter:description", "twitter:image"]) {
@@ -140,21 +146,27 @@ for (const url of indexablePages.keys()) {
   if (!reachable.has(new URL(url).pathname)) failures.push(`${url} : page indexable inaccessible par les liens HTML depuis l’accueil`);
 }
 
-const directory = await readFile(new URL("annuaire/index.html", distUrl), "utf8");
 const corpus = JSON.parse(await readFile(new URL("api/corpus.json", distUrl), "utf8"));
-const directoryRows = [...directory.matchAll(/<article\b[^>]*class="[^"]*\bdirectory-row\b[^"]*"[^>]*>[\s\S]*?<\/article>/gi)].map((match) => match[0]);
-const approvedRows = directoryRows.filter((row) => row.includes('data-status="approved"'));
-const pendingRows = directoryRows.filter((row) => row.includes('data-status="pending"'));
-if (approvedRows.length !== corpus.manifest.counts.approvedPlatforms || pendingRows.length !== corpus.manifest.counts.pendingPlatforms) failures.push("Annuaire : nombre d’entrées affichées incohérent avec le corpus");
-const linkedProfiles = new Set(approvedRows.flatMap((row) => [...row.matchAll(/href="(\/plateformes\/[a-z0-9-]+\/)"/g)].map((match) => match[1])));
-for (const platform of corpus.platforms.platforms) {
-  if (!linkedProfiles.has(`/plateformes/${platform.slug}/`)) failures.push(`Annuaire : fiche ${platform.slug} non reliée par un lien HTML`);
+for (const path of pageLinks.keys()) {
+  const alternate = path.startsWith("/en/") ? path.slice(3) : `/en${path}`;
+  if (!pageLinks.get(path).has(alternate) || !pageLinks.has(alternate)) failures.push(`${path} : version parallèle absente ou inaccessible`);
 }
-if (pendingRows.some((row) => /href="\/plateformes\//.test(row))) failures.push("Annuaire : un opérateur en attente reçoit une fiche de plateforme approuvée");
-for (const type of ["CollectionPage", "ItemList", "BreadcrumbList"]) {
-  if (!directory.includes(`itemtype="https://schema.org/${type}"`)) failures.push(`Annuaire : balisage ${type} absent`);
+for (const prefix of ["", "/en"]) {
+  const directory = await readFile(new URL(prefix ? "en/annuaire/index.html" : "annuaire/index.html", distUrl), "utf8");
+  const directoryRows = [...directory.matchAll(/<article\b[^>]*class="[^"]*\bdirectory-row\b[^"]*"[^>]*>[\s\S]*?<\/article>/gi)].map((match) => match[0]);
+  const approvedRows = directoryRows.filter((row) => row.includes('data-status="approved"'));
+  const pendingRows = directoryRows.filter((row) => row.includes('data-status="pending"'));
+  if (approvedRows.length !== corpus.manifest.counts.approvedPlatforms || pendingRows.length !== corpus.manifest.counts.pendingPlatforms) failures.push("Annuaire : nombre d’entrées affichées incohérent avec le corpus");
+  const linkedProfiles = new Set(approvedRows.flatMap((row) => [...row.matchAll(/href="(\/(?:en\/)?plateformes\/[a-z0-9-]+\/)"/g)].map((match) => match[1])));
+  for (const platform of corpus.platforms.platforms) {
+    if (!linkedProfiles.has(`${prefix}/plateformes/${platform.slug}/`)) failures.push(`Annuaire : fiche ${platform.slug} non reliée par un lien HTML`);
+  }
+  if (pendingRows.some((row) => /href="\/(?:en\/)?plateformes\//.test(row))) failures.push("Annuaire : un opérateur en attente reçoit une fiche de plateforme approuvée");
+  for (const type of ["CollectionPage", "ItemList", "BreadcrumbList"]) {
+    if (!directory.includes(`itemtype="https://schema.org/${type}"`)) failures.push(`Annuaire : balisage ${type} absent`);
+  }
+  if (!directory.includes(`itemprop="numberOfItems" content="${directoryRows.length}"`)) failures.push("Annuaire : nombre d’éléments structurés incohérent");
 }
-if (!directory.includes(`itemprop="numberOfItems" content="${directoryRows.length}"`)) failures.push("Annuaire : nombre d’éléments structurés incohérent");
 
 const home = await readFile(new URL("index.html", distUrl), "utf8");
 const homeH1 = textOnly(capture(home, /<h1(?:\s[^>]*)?>([\s\S]*?)<\/h1>/i)).toLocaleLowerCase("fr");
@@ -187,4 +199,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`SEO_OK ${htmlFiles.length} pages titres=${seenTitles.size} descriptions=${seenDescriptions.size} canonicals=${seenCanonicals.size} sitemap=${indexablePages.size} fiches_reliees=${linkedProfiles.size} pages_orphelines=0 og=1200x630 liens=valides`);
+console.log(`SEO_OK ${htmlFiles.length} pages titres=${seenTitles.size} descriptions=${seenDescriptions.size} canonicals=${seenCanonicals.size} sitemap=${indexablePages.size} fiches_reliees=${corpus.platforms.platforms.length} pages_orphelines=0 og=1200x630 liens=valides`);

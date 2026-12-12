@@ -150,6 +150,7 @@ const quickTools = journeyProfiles.slice(0, 7).map((profile) => profile.toolLabe
 </div>
 
 <script>
+  import { english, localPath, localText } from "../scripts/localize";
   import { platforms } from "../data/platforms";
   import sources from "../data/sources.json";
   import { buildInvoiceJourney, findJourneyProfile, type ActivationAnswer, type InvoiceJourney, type JourneyAudience } from "../lib/journey";
@@ -175,12 +176,12 @@ const quickTools = journeyProfiles.slice(0, 7).map((profile) => profile.toolLabe
   const byId = <T extends HTMLElement>(id: string) => document.querySelector<T>(`#${id}`);
   const element = (tag: string, value: string, className?: string) => {
     const node = document.createElement(tag);
-    node.textContent = value;
+    node.textContent = localText(value);
     if (className) node.className = className;
     return node;
   };
   const formatDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) ? value.split("-").reverse().join("/") : value;
-  const formatEuro = (value: number) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(value);
+  const formatEuro = (value: number) => new Intl.NumberFormat(english ? "en-GB" : "fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(value);
   const scrollTo = (node: HTMLElement) => node.scrollIntoView({
     behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     block: "nearest",
@@ -217,19 +218,19 @@ const quickTools = journeyProfiles.slice(0, 7).map((profile) => profile.toolLabe
     if (!verdictLabel || !platformName || !verdictTitle || !verdictExplanation || !verdictLines || !nextAction || !profileLink || !sourceDetails || !sourceList) return;
 
     genericResult.dataset.verdict = verification.verdict;
-    verdictLabel.textContent = verdictLabels[verification.verdict];
-    platformName.textContent = verification.tool?.label ?? "Outil absent de notre sélection actuelle";
-    verdictTitle.textContent = verification.headline;
-    verdictExplanation.textContent = verification.explanation;
-    nextAction.textContent = verification.action;
+    verdictLabel.textContent = localText(verdictLabels[verification.verdict]);
+    platformName.textContent = verification.tool?.label ?? localText("Outil absent de notre sélection actuelle");
+    verdictTitle.textContent = localText(verification.headline);
+    verdictExplanation.textContent = localText(verification.explanation);
+    nextAction.textContent = localText(verification.action);
     verdictLines.replaceChildren(...verification.lines.map((line) => {
       const row = document.createElement("div");
       row.dataset.state = line.state;
       row.append(element("span", line.label), element("strong", line.value));
       return row;
     }));
-    profileLink.href = verification.platform ? `/plateformes/${verification.platform.slug}/` : "/diagnostic/";
-    profileLink.textContent = verification.platform ? "Voir la fiche complète" : "Voir les plateformes étudiées";
+    profileLink.href = localPath(verification.platform ? `/plateformes/${verification.platform.slug}/` : "/diagnostic/");
+    profileLink.textContent = localText(verification.platform ? "Voir la fiche complète" : "Voir les plateformes étudiées");
     if (refineJourney) refineJourney.hidden = findJourneyProfile(input.value) === null;
 
     const sourceIds = verification.lines.flatMap((line) => line.evidence?.sourceIds ?? []);
@@ -246,6 +247,11 @@ const quickTools = journeyProfiles.slice(0, 7).map((profile) => profile.toolLabe
       checkedAt ? `Informations vérifiées le ${formatDate(checkedAt)}` : "",
       ...linkedSources(sourceIds).map((source) => source.url),
     ].filter(Boolean).join("\n");
+    if (english) copyText = [
+      "PA Check · Software check", platformName.textContent, verdictLabel.textContent, verdictExplanation.textContent,
+      nextAction.textContent, ...verification.lines.map(line => `${localText(line.label)}: ${localText(line.value)}`),
+      checkedAt ? `Checked on ${formatDate(checkedAt)}` : "", ...linkedSources(sourceIds).map(source => source.url),
+    ].filter(Boolean).join("\n");
     context.hidden = true;
     journeyResult.hidden = true;
     genericResult.hidden = false;
@@ -257,7 +263,7 @@ const quickTools = journeyProfiles.slice(0, 7).map((profile) => profile.toolLabe
     if (!input || !context || !activationQuestion || !journeyResult || !genericResult) return;
     const draft = buildInvoiceJourney(platforms, { tool: input.value, audience: "micro", activation: "unknown" });
     if (!draft) return renderGeneric();
-    activationQuestion.textContent = draft.activationQuestion;
+    activationQuestion.textContent = localText(draft.activationQuestion);
     genericResult.hidden = true;
     journeyResult.hidden = true;
     context.hidden = false;
@@ -284,10 +290,10 @@ const quickTools = journeyProfiles.slice(0, 7).map((profile) => profile.toolLabe
     if (!status || !tool || !title || !summary || !rail || !deadlines || !paCost || !costLabel || !costHorizons || !costCaveat || !actions || !profileLink || !sourceList) return;
 
     journeyResult.dataset.status = journey.status;
-    status.textContent = journeyStatusLabels[journey.status];
+    status.textContent = localText(journeyStatusLabels[journey.status]);
     tool.textContent = journey.toolLabel;
-    title.textContent = journey.headline;
-    summary.textContent = journey.summary;
+    title.textContent = localText(journey.headline);
+    summary.textContent = localText(journey.summary);
     const usefulNodes = [journey.nodes[0], journey.nodes[1], journey.nodes[3]].filter((node): node is InvoiceJourney["nodes"][number] => Boolean(node));
     rail.replaceChildren(...usefulNodes.map((node, index) => {
       const item = document.createElement("li");
@@ -301,15 +307,17 @@ const quickTools = journeyProfiles.slice(0, 7).map((profile) => profile.toolLabe
       return card;
     }));
     paCost.textContent = journey.cost.paMonthlySurcharge === null
-      ? "À confirmer"
-      : `${formatEuro(journey.cost.paMonthlySurcharge)} HT`;
+      ? localText("À confirmer")
+      : `${formatEuro(journey.cost.paMonthlySurcharge)} ${english ? "excluding VAT" : "HT"}`;
     paCost.dataset.known = journey.cost.paMonthlySurcharge === null ? "false" : "true";
-    costLabel.textContent = journey.cost.label;
+    costLabel.textContent = localText(journey.cost.label);
     costHorizons.dataset.known = journey.cost.baseMonthlyFrom === null ? "false" : "true";
     costHorizons.replaceChildren(...(journey.cost.horizons.length > 0
       ? journey.cost.horizons.map((horizon) => {
           const card = document.createElement("div");
-          const amount = journey.cost.baseMonthlyFrom === 0 ? `${formatEuro(horizon.minimum)} HT` : `dès ${formatEuro(horizon.minimum)} HT`;
+          const amount = english
+            ? `${journey.cost.baseMonthlyFrom === 0 ? "" : "from "}${formatEuro(horizon.minimum)} excluding VAT`
+            : journey.cost.baseMonthlyFrom === 0 ? `${formatEuro(horizon.minimum)} HT` : `dès ${formatEuro(horizon.minimum)} HT`;
           card.append(element("span", `${horizon.months} mois`), element("strong", amount));
           return card;
         })
@@ -318,13 +326,13 @@ const quickTools = journeyProfiles.slice(0, 7).map((profile) => profile.toolLabe
           card.append(element("span", "Projection 12, 24 et 36 mois"), element("strong", "Impossible sans minimum public"));
           return card;
         })()]));
-    costCaveat.textContent = journey.cost.caveat;
+    costCaveat.textContent = localText(journey.cost.caveat);
     actions.replaceChildren(...journey.actions.map((action) => {
       const item = document.createElement("li");
       item.append(element("strong", action.title), element("p", action.detail));
       return item;
     }));
-    profileLink.href = `/plateformes/${journey.platformSlug}/`;
+    profileLink.href = localPath(`/plateformes/${journey.platformSlug}/`);
 
     const sourceIds = new Set([
       ...journey.nodes.flatMap((node) => node.sourceIds),
@@ -355,6 +363,14 @@ const quickTools = journeyProfiles.slice(0, 7).map((profile) => profile.toolLabe
       "", "Prochaines étapes",
       ...journey.actions.map((action, index) => `${index + 1}. ${action.title} : ${action.detail}`),
       "", ...linkedSources(sourceIds).map((source) => source.url),
+    ].join("\n");
+    if (english) copyText = [
+      "PA Check · My invoicing setup", journey.toolLabel, localText(audience), status.textContent, summary.textContent,
+      ...usefulNodes.map(node => `${localText(node.label)}: ${localText(node.value)}`),
+      ...journey.deadlines.map(deadline => `${localText(deadline.label)}: ${localText(deadline.date)}`),
+      `PA surcharge: ${paCost.textContent}`, costHorizons.innerText, costCaveat.textContent, "Next steps",
+      ...journey.actions.map(action => `${localText(action.title)}: ${localText(action.detail)}`),
+      ...linkedSources(sourceIds).map(source => source.url),
     ].join("\n");
     genericResult.hidden = true;
     context.hidden = true;
@@ -388,13 +404,13 @@ const quickTools = journeyProfiles.slice(0, 7).map((profile) => profile.toolLabe
   });
   byId<HTMLButtonElement>("copy-tool-answer")?.addEventListener("click", async (event) => {
     const button = event.currentTarget as HTMLButtonElement;
-    try { await navigator.clipboard.writeText(copyText); button.textContent = "Résumé copié"; }
-    catch { button.textContent = "Copie refusée par le navigateur"; }
+    try { await navigator.clipboard.writeText(copyText); button.textContent = localText("Résumé copié"); }
+    catch { button.textContent = localText("Copie refusée par le navigateur"); }
   });
   byId<HTMLButtonElement>("copy-journey")?.addEventListener("click", async (event) => {
     const button = event.currentTarget as HTMLButtonElement;
-    try { await navigator.clipboard.writeText(copyText); button.textContent = "Actions copiées"; }
-    catch { button.textContent = "Copie refusée par le navigateur"; }
+    try { await navigator.clipboard.writeText(copyText); button.textContent = localText("Actions copiées"); }
+    catch { button.textContent = localText("Copie refusée par le navigateur"); }
   });
   byId<HTMLButtonElement>("edit-journey")?.addEventListener("click", () => {
     if (!context || !journeyResult) return;

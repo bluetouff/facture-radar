@@ -105,6 +105,7 @@ const verifierSources = invoiceVerifierSourceIds.map((id) => {
 </section>
 
 <script>
+  import { english, localText } from "../scripts/localize";
   import { analyzeFacturXXml, INVOICE_RULESET_VERSION, MAX_FACTURX_XML_BYTES, MAX_INVOICE_FILE_BYTES, type InvoiceAnalysis } from "../lib/invoice-verifier.ts";
 
   const input = document.querySelector<HTMLInputElement>("#invoice-file");
@@ -125,15 +126,17 @@ const verifierSources = invoiceVerifierSourceIds.map((id) => {
   const passportRouteIds = new Set(passportButtons.map((button) => button.dataset.routeButton));
   let currentAnalysis: InvoiceAnalysis | null = null;
 
-  if (ruleset) ruleset.textContent = `Règles utilisées : ${INVOICE_RULESET_VERSION}, vérifiées le 25/08/2026.`;
+  if (ruleset) ruleset.textContent = english ? `Rules ${INVOICE_RULESET_VERSION}, checked on 25 August 2026.` : `Règles utilisées : ${INVOICE_RULESET_VERSION}, vérifiées le 25/08/2026.`;
 
   function setText(selector: string, value: string): void {
     const element = document.querySelector<HTMLElement>(selector);
+    if (selector.startsWith("[data-result-")) value = localText(value);
     if (element) element.textContent = value;
   }
 
   function setPassportText(selector: string, value: string): void {
     const element = passport?.querySelector<HTMLElement>(selector);
+    if (selector !== "[data-passport-profile]") value = localText(value);
     if (element) element.textContent = value;
   }
 
@@ -152,7 +155,7 @@ const verifierSources = invoiceVerifierSourceIds.map((id) => {
     if (!passport) return;
     passport.dataset.analysisStatus = analysis.status;
     setPassportText("[data-passport-container]", analysis.metadata.container === "pdf" ? "PDF/A-3 Factur-X" : "XML CII");
-    setPassportText("[data-passport-profile]", analysis.metadata.profile?.slice(0, 40) ?? "Non identifié");
+    setPassportText("[data-passport-profile]", analysis.metadata.profile?.slice(0, 40) ?? localText("Non identifié"));
     if (analysis.status === "usable") {
       setPassportText("[data-passport-kicker]", "Fichier exploitable");
       setPassportText("[data-passport-title]", "Le fichier est prêt pour un essai d'envoi.");
@@ -183,21 +186,21 @@ const verifierSources = invoiceVerifierSourceIds.map((id) => {
     if (inputPanel) inputPanel.hidden = true;
     if (result) result.hidden = true;
     if (progress) progress.hidden = false;
-    if (progressText) progressText.textContent = message;
+    if (progressText) progressText.textContent = localText(message);
   }
 
   function formatDate(raw: string | null): string {
-    if (!raw) return "Non trouvé";
+    if (!raw) return localText("Non trouvé");
     if (/^\d{8}$/.test(raw)) return `${raw.slice(6, 8)}/${raw.slice(4, 6)}/${raw.slice(0, 4)}`;
     return raw;
   }
 
   function formatAmount(value: number | null, currency: string | null): string {
-    if (value === null) return "Non trouvé";
+    if (value === null) return localText("Non trouvé");
     try {
-      return new Intl.NumberFormat("fr-FR", { style: "currency", currency: currency ?? "EUR" }).format(value);
+      return new Intl.NumberFormat(english ? "en-GB" : "fr-FR", { style: "currency", currency: currency ?? "EUR" }).format(value);
     } catch {
-      return `${value.toLocaleString("fr-FR")} ${currency ?? ""}`.trim();
+      return `${value.toLocaleString(english ? "en-GB" : "fr-FR")} ${currency ?? ""}`.trim();
     }
   }
 
@@ -211,8 +214,12 @@ const verifierSources = invoiceVerifierSourceIds.map((id) => {
     const copy = document.createElement("span");
     const label = document.createElement("strong");
     const detail = document.createElement("small");
-    label.textContent = check.label;
-    detail.textContent = check.detail;
+    label.textContent = localText(check.label);
+    const raw = ["profile", "invoice-number", "issue-date", "currency"].includes(check.id);
+    detail.textContent = raw && check.status === "pass" ? check.detail
+      : english && ["seller", "buyer"].includes(check.id) && check.status === "pass"
+        ? check.detail.replace(/, identifiant trouvé$/, ", identifier found")
+        : localText(check.detail);
     copy.append(label, detail);
     item.append(symbol, copy);
     checks.append(item);
@@ -224,8 +231,8 @@ const verifierSources = invoiceVerifierSourceIds.map((id) => {
     const copy = document.createElement("span");
     const label = document.createElement("strong");
     const detail = document.createElement("small");
-    label.textContent = action;
-    detail.textContent = "À vérifier dans votre outil ou auprès de votre plateforme.";
+    label.textContent = localText(action);
+    detail.textContent = localText("À vérifier dans votre outil ou auprès de votre plateforme.");
     copy.append(label, detail);
     item.append(copy);
     actions.append(item);
@@ -244,11 +251,11 @@ const verifierSources = invoiceVerifierSourceIds.map((id) => {
     setText("[data-result-summary]", analysis.summary);
     setText("[data-file-name]", filename.slice(0, 90));
     setText('[data-meta="format"]', analysis.metadata.container === "pdf" ? "PDF Factur-X" : "XML CII");
-    setText('[data-meta="profile"]', analysis.metadata.profile ?? "Non trouvé");
-    setText('[data-meta="number"]', analysis.metadata.invoiceNumber ?? "Non trouvé");
+    setText('[data-meta="profile"]', analysis.metadata.profile ?? localText("Non trouvé"));
+    setText('[data-meta="number"]', analysis.metadata.invoiceNumber ?? localText("Non trouvé"));
     setText('[data-meta="date"]', formatDate(analysis.metadata.issueDate));
-    setText('[data-meta="seller"]', analysis.metadata.seller ?? "Non trouvé");
-    setText('[data-meta="buyer"]', analysis.metadata.buyer ?? "Non trouvé");
+    setText('[data-meta="seller"]', analysis.metadata.seller ?? localText("Non trouvé"));
+    setText('[data-meta="buyer"]', analysis.metadata.buyer ?? localText("Non trouvé"));
     setText('[data-meta="total"]', formatAmount(analysis.metadata.grandTotal, analysis.metadata.currency));
     setText('[data-meta="lines"]', String(analysis.metadata.lineCount));
     checks?.replaceChildren();
@@ -288,7 +295,7 @@ const verifierSources = invoiceVerifierSourceIds.map((id) => {
     const isPdf = bytes.length >= 5 && String.fromCharCode(...bytes.slice(0, 5)) === "%PDF-";
 
     if (isPdf) {
-      if (progressText) progressText.textContent = "Recherche du XML Factur-X embarqué…";
+      if (progressText) progressText.textContent = localText("Recherche du XML Factur-X embarqué…");
       try {
         const { extractFacturXFromPdf } = await import("../lib/pdf-facturx.ts");
         const embedded = await extractFacturXFromPdf(bytes);
@@ -363,7 +370,15 @@ const verifierSources = invoiceVerifierSourceIds.map((id) => {
     const routeName = activeRoute?.querySelector<HTMLElement>("[data-passport-route-name]")?.textContent?.trim();
     const routeTest = activeRoute?.querySelector<HTMLElement>("[data-passport-route-test]")?.textContent?.trim();
     const routeNext = activeRoute?.querySelector<HTMLElement>("[data-passport-route-next]")?.textContent?.trim();
-    const report = [
+    const report = english ? [
+      `PA Check: ${localText(analysis.headline)}`, localText(analysis.summary),
+      `Format: ${analysis.metadata.container === "pdf" ? "PDF Factur-X" : "XML CII"}`,
+      `Profile: ${analysis.metadata.profile ?? "not found"}`,
+      `Invoice: ${analysis.metadata.invoiceNumber ?? "not found"}`,
+      "", "Actions", ...analysis.actions.slice(0, 3).map((action, index) => `${index + 1}. ${localText(action)}`),
+      ...(routeName && routeTest && routeNext ? ["", `Platform: ${routeName}`, `Check: ${routeTest}`, `Next: ${routeNext}`] : []),
+      `Rules: ${analysis.ruleVersion} · Local structural checks do not certify legal compliance.`,
+    ].join("\n") : [
       `PA Check : ${analysis.headline}`,
       analysis.summary,
       `Format : ${analysis.metadata.container === "pdf" ? "PDF Factur-X" : "XML CII"}`,
@@ -383,9 +398,9 @@ const verifierSources = invoiceVerifierSourceIds.map((id) => {
     ].join("\n");
     try {
       await navigator.clipboard.writeText(report);
-      if (copyStatus) copyStatus.textContent = "Résultat copié pour votre support.";
+      if (copyStatus) copyStatus.textContent = localText("Résultat copié pour votre support.");
     } catch {
-      if (copyStatus) copyStatus.textContent = "La copie n'est pas disponible dans ce navigateur.";
+      if (copyStatus) copyStatus.textContent = localText("La copie n'est pas disponible dans ce navigateur.");
     }
   });
 </script>

@@ -71,6 +71,7 @@
 </section>
 
 <script>
+  import { english, localPath, localText } from "../scripts/localize";
   import { platforms } from "../data/platforms";
   import { partitionDiagnosticResults, runDiagnostic } from "../lib/matcher";
 
@@ -88,7 +89,7 @@
 
   const text = (tag: string, value: string, className?: string) => {
     const element = document.createElement(tag);
-    element.textContent = value;
+    element.textContent = localText(value);
     if (className) element.className = className;
     return element;
   };
@@ -184,9 +185,9 @@
     article.append(facts);
 
     const link = document.createElement("a");
-    link.href = `/plateformes/${result.platform.slug}/`;
+    link.href = localPath(`/plateformes/${result.platform.slug}/`);
     link.className = "result-link";
-    link.textContent = "Voir la fiche";
+    link.textContent = localText("Voir la fiche");
     article.append(link);
     return article;
   };
@@ -200,9 +201,9 @@
     const list = document.createElement("ul");
     for (const detail of result.blockers.slice(0, 2)) list.append(text("li", detail));
     const link = document.createElement("a");
-    link.href = `/plateformes/${result.platform.slug}/`;
+    link.href = localPath(`/plateformes/${result.platform.slug}/`);
     link.className = "excluded-link";
-    link.textContent = "Voir la fiche";
+    link.textContent = localText("Voir la fiche");
     heading.append(link);
     row.append(heading, list);
     return row;
@@ -219,25 +220,25 @@
     const sizeLabel = sizeLabels[input.size] ?? "votre entreprise";
     const priorityLabel = priorityLabels[input.constraint] ?? "critère choisi";
     if (eligibleCount) {
-      resultTitle.textContent = `${eligibleCount} plateforme${eligibleCount > 1 ? "s" : ""} confirme${eligibleCount > 1 ? "nt" : ""} ce critère`;
+      resultTitle.textContent = english ? `${eligibleCount} platform${eligibleCount === 1 ? " meets" : "s meet"} this criterion` : `${eligibleCount} plateforme${eligibleCount > 1 ? "s" : ""} confirme${eligibleCount > 1 ? "nt" : ""} ce critère`;
       const volumeDetail = input.constraint === "free"
         ? "Le volume a été comparé aux plafonds gratuits publiés."
         : "Le volume signale les dépassements documentés mais ne crée aucun classement.";
-      resultContext.textContent = `Pour ${sizeLabel} et votre besoin « ${priorityLabel} ». ${volumeDetail} Toutes les réponses confirmées sont présentées par ordre alphabétique.`;
+      resultContext.textContent = english ? `For ${localText(sizeLabel)} looking for ${localText(priorityLabel)}. ${localText(volumeDetail)} Matching platforms appear in alphabetical order.` : `Pour ${sizeLabel} et votre besoin « ${priorityLabel} ». ${volumeDetail} Toutes les réponses confirmées sont présentées par ordre alphabétique.`;
     }
     else {
-      resultTitle.textContent = `Aucune des ${platforms.length} fiches ne confirme ce critère`;
-      resultContext.textContent = `Pour ${sizeLabel}, le critère « ${priorityLabel} » comporte un blocage ou une information manquante dans chaque fiche étudiée.`;
+      resultTitle.textContent = english ? `None of the ${platforms.length} profiles confirms this criterion` : `Aucune des ${platforms.length} fiches ne confirme ce critère`;
+      resultContext.textContent = english ? `For ${localText(sizeLabel)}, each profile either rules out or lacks information about ${localText(priorityLabel)}.` : `Pour ${sizeLabel}, le critère « ${priorityLabel} » comporte un blocage ou une information manquante dans chaque fiche étudiée.`;
       eligibleContainer.append(text("p", "Essayez une autre priorité ou consultez les informations manquantes ci-dessous.", "no-result"));
     }
     if (eligibleDetails && eligibleSummaryTitle) {
       eligibleDetails.hidden = eligibleCount === 0;
       eligibleDetails.open = eligibleCount <= 12;
-      eligibleSummaryTitle.textContent = `${eligibleCount} plateforme${eligibleCount > 1 ? "s" : ""} à consulter, sans classement`;
+      eligibleSummaryTitle.textContent = english ? `${eligibleCount} matching platform${eligibleCount === 1 ? "" : "s"}, in alphabetical order` : `${eligibleCount} plateforme${eligibleCount > 1 ? "s" : ""} à consulter, sans classement`;
     }
     if (otherResults && unconfirmedSummaryTitle) {
       otherResults.hidden = unconfirmed.length === 0;
-      unconfirmedSummaryTitle.textContent = `${unconfirmed.length} fiche${unconfirmed.length > 1 ? "s" : ""} à vérifier`;
+      unconfirmedSummaryTitle.textContent = english ? `${unconfirmed.length} profile${unconfirmed.length === 1 ? "" : "s"} to check` : `${unconfirmed.length} fiche${unconfirmed.length > 1 ? "s" : ""} à vérifier`;
     }
     resultsSection.hidden = false;
     const params = inputToParams(input);
@@ -273,9 +274,9 @@
   shareButton?.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(location.href);
-      shareButton.textContent = "Lien copié";
+      shareButton.textContent = localText("Lien copié");
     } catch {
-      shareButton.textContent = "Copie refusée par le navigateur";
+      shareButton.textContent = localText("Copie refusée par le navigateur");
     }
   });
   if (loadParams()) render();

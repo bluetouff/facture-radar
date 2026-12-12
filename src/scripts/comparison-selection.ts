@@ -16,7 +16,7 @@ export function selectionIds(): string[] {
     if (raw && raw.length < 2000) stored = JSON.parse(raw);
   } catch { /* The comparison also works when browser storage is disabled. */ }
   const query = new URLSearchParams(location.search);
-  if (location.pathname === "/comparer/" && query.has("ids")) stored = (query.get("ids") || "").slice(0, 2000).split(",");
+  if (["/comparer/", "/en/comparer/"].includes(location.pathname) && query.has("ids")) stored = (query.get("ids") || "").slice(0, 2000).split(",");
   ids = sanitizeSelection(stored, allowed);
   try { sessionStorage.setItem(storageKey, JSON.stringify(ids)); } catch { /* In-memory fallback. */ }
   return [...ids];
@@ -39,5 +39,5 @@ export function setSelection(value: string[]): void {
 }
 
 export function comparisonHref(value = selectionIds()): string {
-  return `/comparer/${value.length ? `?${new URLSearchParams({ ids: value.join(",") })}` : ""}`;
+  return `${document.documentElement.lang === "en" ? "/en" : ""}/comparer/${value.length ? `?${new URLSearchParams({ ids: value.join(",") })}` : ""}`;
 }

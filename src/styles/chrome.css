@@ -99,3 +99,4 @@
   .footer-support { width: 100%; }
   .site-footer { padding-top: 1.5rem; }
 }
+.lang-switch { font-size: .82rem; font-weight: 650; color: var(--signal); text-decoration: underline; text-underline-offset: .2em; display: inline-flex; min-height: 44px; align-items: center; }

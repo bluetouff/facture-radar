@@ -18,6 +18,7 @@ const sorted = [...platforms].sort((a, b) => a.displayName.localeCompare(b.displ
   <noscript><p>Activez JavaScript pour comparer les critères côte à côte. Les <a href="/annuaire/">{platforms.length} fiches et leurs sources</a> restent consultables.</p></noscript>
 </section>
 <script>
+  import { english, localPath, localText } from "../scripts/localize";
   import { platforms } from "../data/platforms";
   import { researchForPlatform } from "../data/platform-research";
   import sources from "../data/sources.json";
@@ -35,7 +36,7 @@ const sorted = [...platforms].sort((a, b) => a.displayName.localeCompare(b.displ
   const platformMap = new Map(platforms.map(platform => [platform.slug, platform]));
   const make = <K extends keyof HTMLElementTagNameMap>(tag: K, text: string, className?: string) => {
     const element = document.createElement(tag);
-    element.textContent = text;
+    element.textContent = localText(text);
     if (className) element.className = className;
     return element;
   };
@@ -51,17 +52,17 @@ const sorted = [...platforms].sort((a, b) => a.displayName.localeCompare(b.displ
     actions.hidden = !ready;
     links.hidden = !ready;
     output.hidden = !ready;
-    if (!ready) { output.replaceChildren(); status.textContent = "Choisissez au moins deux plateformes distinctes."; return; }
+    if (!ready) { output.replaceChildren(); status.textContent = localText("Choisissez au moins deux plateformes distinctes."); return; }
     links.replaceChildren(...selected.map(platform => {
-      const link = make("a", `Fiche ${platform.displayName} ↗`);
-      link.href = `/plateformes/${platform.slug}/`;
+      const link = make("a", english ? `${platform.displayName} profile ↗` : `Fiche ${platform.displayName} ↗`);
+      link.href = localPath(`/plateformes/${platform.slug}/`);
       return link;
     }));
     const columns = selected.map(platform => comparisonFacts(platform, researchForPlatform(platform.slug)));
     const firstColumn = columns[0];
     if (!firstColumn) return;
     let omitted = 0;
-    jump.replaceChildren(new Option("Choisir un critère", ""));
+    jump.replaceChildren(new Option(localText("Choisir un critère"), ""));
     const rows = firstColumn.flatMap((first, index) => {
       const facts = columns.map(column => {
         const fact = column[index];
@@ -69,7 +70,7 @@ const sorted = [...platforms].sort((a, b) => a.displayName.localeCompare(b.displ
         return fact;
       });
       if (differences.checked && sameComparisonFact(facts)) { omitted++; return []; }
-      jump.append(new Option(first.label, `criterion-${first.key}`));
+      jump.append(new Option(localText(first.label), `criterion-${first.key}`));
       const section = make("section", "", "compare-criterion");
       const title = make("h2", first.label);
       title.id = `criterion-${first.key}`;
@@ -88,11 +89,12 @@ const sorted = [...platforms].sort((a, b) => a.displayName.localeCompare(b.displ
         const records = fact.evidence.sourceIds.map(id => sourceMap.get(id)).filter(source => source !== undefined);
         if (records.length) {
           const details = make("details", "", "compare-sources");
-          details.append(make("summary", `${records.length} source${records.length > 1 ? "s" : ""}${fact.evidence.checkedAt ? ` · vérifié le ${fact.evidence.checkedAt.split("-").reverse().join("/")}` : ""}`));
+          details.append(make("summary", `${records.length} source${records.length > 1 ? "s" : ""}${fact.evidence.checkedAt ? ` · ${english ? "checked on" : "vérifié le"} ${fact.evidence.checkedAt.split("-").reverse().join("/")}` : ""}`));
           const list = make("ul", "");
           records.forEach(source => {
             const item = make("li", "");
-            const link = make("a", source.title);
+            const link = document.createElement("a");
+            link.textContent = source.title;
             link.href = source.url;
             link.rel = "noopener noreferrer";
             item.append(link);
@@ -107,7 +109,9 @@ const sorted = [...platforms].sort((a, b) => a.displayName.localeCompare(b.displ
       return [section];
     });
     output.replaceChildren(...rows);
-    status.textContent = `${selected.length} plateformes · ${rows.length} critères affichés${omitted ? ` · ${omitted} critères identiques masqués` : ""}. Les tarifs et conditions dépendent de l’offre étudiée.`;
+    status.textContent = english
+      ? `${selected.length} platforms · ${rows.length} criteria shown${omitted ? ` · ${omitted} identical criteria hidden` : ""}. Prices and terms depend on the plan reviewed.`
+      : `${selected.length} plateformes · ${rows.length} critères affichés${omitted ? ` · ${omitted} critères identiques masqués` : ""}. Les tarifs et conditions dépendent de l’offre étudiée.`;
   };
   selects.forEach(select => select.addEventListener("change", () => setSelection(selects.map(item => item.value).filter(Boolean))));
   differences.addEventListener("change", () => {
@@ -134,8 +138,8 @@ const sorted = [...platforms].sort((a, b) => a.displayName.localeCompare(b.displ
   document.addEventListener(selectionEvent, render);
   document.querySelector("#compare-share")?.addEventListener("click", async () => {
     const result = document.querySelector<HTMLElement>(".compare-share-status")!;
-    try { await navigator.clipboard.writeText(new URL(comparisonHref(), location.origin).href); result.textContent = "Lien de comparaison copié."; }
-    catch { result.textContent = "Copie indisponible. Vous pouvez copier l’adresse de cette page."; }
+    try { await navigator.clipboard.writeText(new URL(comparisonHref(), location.origin).href); result.textContent = localText("Lien de comparaison copié."); }
+    catch { result.textContent = localText("Copie indisponible. Vous pouvez copier l’adresse de cette page."); }
   });
   render();
 </script>

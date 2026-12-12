@@ -133,6 +133,7 @@ const stateLabels = {
 
 {!compact && (
   <script>
+  import { localText } from "../scripts/localize";
     import { buildDirectFacturXAnswer, type DirectRoutingVolume } from "../lib/direct-routing";
 
     const form = document.querySelector<HTMLFormElement>("#direct-volume-form");
@@ -143,7 +144,7 @@ const stateLabels = {
       for (const option of updated.options) {
         const card = document.querySelector<HTMLElement>(`[data-option-id="${option.id}"]`);
         const price = card?.querySelector<HTMLElement>(".route-price");
-        if (price) price.textContent = option.price;
+        if (price) price.textContent = localText(option.price);
       }
     });
 
@@ -154,14 +155,14 @@ const stateLabels = {
       if (!question || !status) return;
       try {
         await navigator.clipboard.writeText(question.textContent ?? "");
-        status.textContent = "Question copiée.";
+        status.textContent = localText("Question copiée.");
       } catch {
         const range = document.createRange();
         range.selectNodeContents(question);
         const selection = window.getSelection();
         selection?.removeAllRanges();
         selection?.addRange(range);
-        status.textContent = "Question sélectionnée. Utilisez maintenant la commande Copier de votre appareil.";
+        status.textContent = localText("Question sélectionnée. Utilisez maintenant la commande Copier de votre appareil.");
       }
     });
   </script>

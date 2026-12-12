@@ -60,11 +60,16 @@ function render() {
   const visibleSources = new Set(publications.items);
   cards.forEach(card => card.hidden = !visibleCards.has(card));
   sources.forEach(source => source.hidden = !visibleSources.has(source));
-  document.querySelector("#incident-count")!.textContent = incidents.total
+  const english = document.documentElement.lang === "en";
+  document.querySelector("#incident-count")!.textContent = english
+    ? (incidents.total ? `Notices ${incidents.start + 1} to ${incidents.start + incidents.items.length} of ${incidents.total} · page ${incidents.page} of ${incidents.totalPages} · latest update or review first` : "No matching notices")
+    : incidents.total
     ? `Avis ${incidents.start + 1} à ${incidents.start + incidents.items.length} sur ${incidents.total} · page ${incidents.page} sur ${incidents.totalPages} · mise à jour ou consultation récente en premier`
     : "0 avis pour cette sélection";
   document.querySelector<HTMLElement>("#no-incidents")!.hidden = incidents.total !== 0;
-  document.querySelector("#source-count")!.textContent = publications.total
+  document.querySelector("#source-count")!.textContent = english
+    ? (publications.total ? `Sources ${publications.start + 1} to ${publications.start + publications.items.length} of ${publications.total} · page ${publications.page} of ${publications.totalPages}` : "Sources under review")
+    : publications.total
     ? `Sources ${publications.start + 1} à ${publications.start + publications.items.length} sur ${publications.total} · page ${publications.page} sur ${publications.totalPages}`
     : "Sources en cours de revue";
   coverage.textContent = coverageNotes.find(item => item.dataset.slug === inputs[0]!.value)?.textContent ?? "";

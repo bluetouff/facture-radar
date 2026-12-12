@@ -101,6 +101,8 @@ const resourceIsCurrent = resourceNav.some(({ href }) => isCurrent(href));
       content="default-src 'self'; base-uri 'self'; connect-src 'self'; font-src 'self' data:; form-action 'self'; img-src 'self' data:; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; upgrade-insecure-requests"
     />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="fr" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={new URL(`/en${canonicalUrl.pathname}`, Astro.site)} />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -135,6 +137,7 @@ const resourceIsCurrent = resourceNav.some(({ href }) => isCurrent(href));
           ))}
         </nav>
         <slot name="header-action" />
+        <a class="lang-switch" data-lang-switch lang="en" href={`/en${canonicalUrl.pathname}`}>EN</a>
         <details class="resource-menu">
           <summary class:list={{ current: resourceIsCurrent }}>
             <span class="desktop-label">Outils <InterfaceIcon name="chevron" /></span>

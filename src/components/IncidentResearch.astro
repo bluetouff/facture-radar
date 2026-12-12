@@ -37,7 +37,7 @@ const generalDateLabel = generalDate ? new Date(`${generalDate}T12:00:00Z`).toLo
     const state = paginate(filtered, page, 10);
     page = state.page;
     rows.forEach(row => row.hidden = !state.items.includes(row));
-    document.querySelector("#research-count")!.textContent = `${state.total} plateforme${state.total > 1 ? "s" : ""} · page ${page} sur ${state.totalPages}`;
+    document.querySelector("#research-count")!.textContent = document.documentElement.lang === "en" ? `${state.total} platform${state.total === 1 ? "" : "s"} · page ${page} of ${state.totalPages}` : `${state.total} plateforme${state.total > 1 ? "s" : ""} · page ${page} sur ${state.totalPages}`;
     nav.hidden = state.totalPages <= 1;
     nav.querySelectorAll<HTMLButtonElement>("[data-page]").forEach(button => {
       const value = Number(button.dataset.page);
