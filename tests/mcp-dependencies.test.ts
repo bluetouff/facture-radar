@@ -22,12 +22,13 @@ test("le verrou et le SDK MCP chargé excluent les versions affectées d’octob
   }
 });
 
-test("Astro charge Vite 8.2.4 et toutes les copies suivent le correctif éditeur", () => {
+test("le verrou et Astro utilisent la version de Vite qui corrige GHSA-p4f5-76q4-ffq7", () => {
+  const fixedVite = "8.3.8";
   const copies = Object.entries(lock.packages).filter(([path]) => /(?:^|\/)node_modules\/vite$/.test(path));
   assert.ok(copies.length > 0);
-  for (const [path, entry] of copies) assert.equal(entry.version, "8.2.4", path);
+  for (const [path, entry] of copies) assert.equal(entry.version, fixedVite, path);
   const astroRequire = createRequire(require.resolve("astro/package.json"));
-  assert.equal(astroRequire("vite/package.json").version, "8.2.4");
+  assert.equal(astroRequire("vite/package.json").version, fixedVite);
 });
 
 test("le transport MCP et son adaptateur HTTP excluent les versions vulnérables", () => {

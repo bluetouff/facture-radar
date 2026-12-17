@@ -19,11 +19,12 @@ function assertMinimum(version: string, minimum: readonly number[], name: string
   }
 }
 
-test("le lock exclut les versions affectées d’Astro, Sharp et css-what, copies imbriquées incluses", () => {
-  // AVIF, GHSA-mh32-jxcr-mh9f and GHSA-r3h5-4585-7x3w; include nested/platform copies.
+test("le verrou exclut les versions affectées d’Astro, Sharp, css-what et semver, copies imbriquées incluses", () => {
+  // AVIF, GHSA-mh32-jxcr-mh9f, GHSA-r3h5-4585-7x3w et GHSA-rfgr-cjwv-66j6.
   const requirements = [
     { path: /(?:^|\/)node_modules\/astro$/, minimum: [7, 4, 7] },
     { path: /(?:^|\/)node_modules\/css-what$/, minimum: [8, 1, 0] },
+    { path: /(?:^|\/)node_modules\/semver$/, minimum: [7, 8, 6] },
     { path: /(?:^|\/)node_modules\/sharp$/, minimum: [0, 35, 4] },
     { path: /(?:^|\/)node_modules\/@img\/sharp-(?!libvips-)/, minimum: [0, 35, 4] },
     { path: /(?:^|\/)node_modules\/@img\/sharp-libvips-/, minimum: [1, 3, 3] },
@@ -52,7 +53,9 @@ test("SVGO et css-select chargent le correctif et préservent les styles du SVG"
   assert.match(data, /<path\b[^>]*fill(?::|=")red/);
 });
 
-test("le service image charge Sharp et libheif corrigés", () => {
+test("le service image charge Sharp, semver et libheif corrigés", () => {
+  const sharpRequire = createRequire(astroRequire.resolve("sharp"));
+  assertMinimum(sharpRequire("semver/package.json").version, [7, 8, 6], "semver chargé par Sharp");
   assertMinimum(require("astro/package.json").version, [7, 4, 7], "Astro chargé");
   assertMinimum(sharp.versions.sharp, [0, 35, 4], "Sharp chargé par Astro");
   assertMinimum(sharp.versions.heif, [1, 23, 2], "libheif chargé par Sharp");
