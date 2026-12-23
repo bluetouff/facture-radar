@@ -32,7 +32,7 @@ test("le verrou et Astro utilisent la version de Vite qui corrige GHSA-p4f5-76q4
 });
 
 test("le transport MCP et son adaptateur HTTP excluent les versions vulnérables", () => {
-  for (const [name, minimum] of [["@modelcontextprotocol/node", [2, 1, 2]], ["@hono/node-server", [2, 1, 8]], ["hono", [4, 13, 18]]] as const) {
+  for (const [name, minimum] of [["@modelcontextprotocol/node", [2, 1, 2]], ["@hono/node-server", [2, 1, 8]], ["hono", [4, 13, 26]]] as const) {
     const copies = Object.entries(lock.packages).filter(([path]) => path.endsWith(`node_modules/${name}`));
     assert.ok(copies.length > 0, name);
     const installed = JSON.parse(readFileSync(new URL(`../node_modules/${name}/package.json`, import.meta.url), "utf8"));

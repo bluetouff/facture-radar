@@ -19,11 +19,12 @@ function assertMinimum(version: string, minimum: readonly number[], name: string
   }
 }
 
-test("le verrou exclut les versions affectées d’Astro, Sharp, css-what et semver, copies imbriquées incluses", () => {
+test("le verrou exclut les versions affectées d’Astro, Sharp, css-what, domutils et semver, copies imbriquées incluses", () => {
   // AVIF, GHSA-mh32-jxcr-mh9f, GHSA-r3h5-4585-7x3w et GHSA-rfgr-cjwv-66j6.
   const requirements = [
     { path: /(?:^|\/)node_modules\/astro$/, minimum: [7, 4, 7] },
     { path: /(?:^|\/)node_modules\/css-what$/, minimum: [8, 1, 0] },
+    { path: /(?:^|\/)node_modules\/domutils$/, minimum: [4, 1, 0] },
     { path: /(?:^|\/)node_modules\/semver$/, minimum: [7, 8, 6] },
     { path: /(?:^|\/)node_modules\/sharp$/, minimum: [0, 35, 4] },
     { path: /(?:^|\/)node_modules\/@img\/sharp-(?!libvips-)/, minimum: [0, 35, 4] },
