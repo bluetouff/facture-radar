@@ -29,7 +29,7 @@ test("VosFactures : la notification relayée reste attribuée au prestataire", (
   assert.match(event.summary, /Factuali déclare épargnés les services de facturation électronique/);
   assert.match(event.summary, /invalidation des codes API est annoncée pour le 1er octobre/);
   assert.match(event.limitations, /bornes historiques des données polonaises/);
-  assert.equal(platformIncidents.filter(item => item.scope === "pa").length, 32);
+  assert.equal(platformIncidents.filter(item => item.scope === "pa").length, 36);
   assert.throws(() => validateIncidents([{ ...event, verification: "primary_notice" }]));
   for (const id of event.sourceIds) assert.ok(incidentWatchCorpus().sources.some(source => source.id === id));
   assert.deepEqual(getPlatform("vosfactures")!.incidentWatch.incidents, watch.incidents);
@@ -134,7 +134,7 @@ test("revue du 4 octobre : alertes regroupées et attribution limitée au servic
   assert.equal(fiducial.verification, "primary_notice");
   assert.equal(fiducial.resolutionReportedAt, null);
   assert.equal(welyb.status, "resolved");
-  assert.equal(platformIncidents.filter(event => event.kind === "security").length, 12);
+  assert.equal(platformIncidents.filter(event => event.kind === "security").length, 13);
 });
 
 test("nouvelles précisions de fiches : droits, portabilité et prix sans extrapolation", () => {
@@ -169,10 +169,12 @@ test("dates au jour près, détection et résolution sans date restent fidèles 
 });
 
 test("les avis distinguent PA, application et dépendance sans durée inventée", () => {
-  assert.equal(platformIncidents.length, 186);
-  assert.equal(platformIncidents.filter(event => event.scope === "pa").length, 32);
+  assert.equal(platformIncidents.length, 199);
+  assert.equal(platformIncidents.filter(event => event.scope === "pa").length, 36);
   assert.equal(platformIncidents.find(event => event.id === "esker-french-b2b-20260915")!.status, "unknown");
-  assert.equal(incidentsForPlatform("pennylane").incidents[0]!.scope, "publisher_service");
+  assert.equal(incidentsForPlatform("pennylane").incidents.find(event => event.id === "pennylane-rqvcqnkmj9bl")?.scope, "publisher_service");
+  assert.equal(incidentsForPlatform("pennylane").incidents[0]?.id, "pennylane-89tj6by624nx");
+  assert.equal(incidentsForPlatform("pennylane").incidents[0]?.scope, "pa");
   assert.equal(platformIncidents.find(event => event.id === "welyb-cecurity-consultation-20260904")!.startedAt, "2026-09-04");
   assert.equal(incidentsForPlatform("abby").coverage.status, "partial");
   assert.equal(incidentsForPlatform("qonto").incidents.length, 0);
@@ -200,7 +202,7 @@ test("revue du 10 octobre : avis regroupés, onboarding et connecteur hors PA", 
   const catchup = platformIncidents.find(event => event.id === "welyb-envois-20260925")!;
   assert.equal(catchup.status, "resolved");
   assert.equal(catchup.resolutionReportedAt, "2026-10-08");
-  assert.equal(platformIncidents.filter(event => event.kind === "security").length, 12);
+  assert.equal(platformIncidents.filter(event => event.kind === "security").length, 13);
 });
 
 test("revue du 14 octobre : flux français, dépendance et avis sans date restent distincts", () => {
@@ -301,14 +303,14 @@ test("les nouvelles alertes de service, la notification Moselis et la maintenanc
     const event = platformIncidents.find(item => item.id === id)!;
     assert.equal(event.scope, "publisher_service");
     assert.equal(event.kind, "availability");
-    assert.equal(event.status, id.startsWith("sage-") ? "monitoring" : "resolved");
+    assert.equal(event.status, "resolved");
   }
   const notices = platformIncidents.filter(item => item.sourceIds.includes("moselis-maileva-20261211"));
   assert.equal(notices.length, 1);
   assert.equal(notices[0]!.id, "maileva-security-confirmation-20261115");
   assert.equal(notices[0]!.updatedAt, "2026-12-11");
   assert.equal(notices[0]!.detectedAt, null);
-  assert.equal(platformIncidents.filter(item => item.kind === "security").length, 12);
+  assert.equal(platformIncidents.filter(item => item.kind === "security").length, 13);
   assert.ok(securityReview.findings.some(item => item.sourceIds.includes("esker-maintenance-20261211")));
   assert.ok(!platformIncidents.some(item => item.sourceIds.includes("esker-maintenance-20261211")));
 });
@@ -317,7 +319,7 @@ test("recherche nominative terminée pour les 159 PA, couverture historique cons
   assert.equal(securityReview.status, "public_search_completed");
   assert.equal(securityReview.platformCount, platforms.length);
   assert.equal(incidentResearch.filter(item => item.status === "searched").length, 159);
-  assert.ok(incidentResearch.every(item => item.checkedAt === "2026-12-12"));
+  assert.ok(incidentResearch.every(item => item.checkedAt === (item.platformSlug === "basware" ? "2026-12-24" : "2026-12-12")));
   for (const slug of ["befresh", "factureapp", "insiders-technologies", "kalanda", "my-eddy", "ratioo"]) {
     const research = incidentResearch.find(item => item.platformSlug === slug)!;
     assert.equal(research.status, "searched");
@@ -557,7 +559,7 @@ test("une mise à jour est détectée sans répéter un avis inchangé", () => {
 });
 test("API et MCP présentent incidents, couverture et mêmes sources", () => {
   const result = getResourceByUri("pacheck://corpus/incidents", {revision:"test",builtAt:"2026-09-16"}) as ReturnType<typeof incidentWatchCorpus>;
-  assert.equal(result.incidents.length, 186);
+  assert.equal(result.incidents.length, 199);
   assert.deepEqual(getPlatform("esker")!.incidentWatch.incidents, incidentsForPlatform("esker").incidents);
 });
 
@@ -629,15 +631,32 @@ test("revue du 30 septembre : résolutions sourcées et retraits Esker distincts
   assert.equal(incidentWatchCorpus().schemaVersion, "2.2");
 });
 
+test("Basware conserve la notification relayée et la reprise belge dans le même avis", () => {
+  const { incidents, security } = incidentsForPlatform("basware");
+  assert.equal(incidents.length, 1);
+  const [event] = incidents;
+  assert.ok(event);
+  assert.equal(event.id, "basware-securite-20261218");
+  assert.equal(event.scope, "publisher_service");
+  assert.equal(event.verification, "relayed_notice");
+  assert.equal(event.startedAt, "2026-12-18");
+  assert.equal(event.firstReportedAt, "2026-12-22");
+  assert.equal(event.resolutionReportedAt, null);
+  assert.equal(event.status, "investigating");
+  assert.deepEqual(event.sourceIds, ["ramirent-basware-20261222", "engie-belgique-basware-20261224"]);
+  assert.equal(security.checkedAt, "2026-12-24");
+  assert.match(event.limitations, /échanges réglementaires en France restent à établir/);
+});
+
 test("chaque PA a une recherche datée ; collecte et incidents restent distincts", () => {
   assert.equal(incidentResearch.length, 159);
   assert.deepEqual([...incidentResearch.map(item => item.platformSlug)].sort(), platforms.map(item => item.slug).sort());
   assert.equal(incidentFeeds.length, 32);
   assert.equal(incidentWatchCorpus().collection.intervalMinutes, 1440);
   assert.equal(incidentsForPlatform("abby").security.status, "public_search_completed");
-  assert.equal(incidentsForPlatform("weproc").incidents.length, 7);
+  assert.equal(incidentsForPlatform("weproc").incidents.length, 8);
   assert.equal(incidentsForPlatform("spendesk").incidents.filter(event => event.scope === "pa").length, 3);
-  assert.equal(platformIncidents.filter(event => event.kind === "security").length, 12);
+  assert.equal(platformIncidents.filter(event => event.kind === "security").length, 13);
   assert.ok(incidentWatchCorpus().securityReview.findings.every(finding => ["outside_period", "vulnerability_advisory"].includes(finding.type)));
 });
 

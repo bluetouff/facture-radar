@@ -145,10 +145,10 @@
   },
   {
     "platformSlug": "basware",
-    "checkedAt": "2026-12-12",
+    "checkedAt": "2026-12-24",
     "status": "searched",
     "feedIds": [],
-    "note": "L’historique disponible et les avis retenus figurent dans le journal."
+    "note": "Ramirent relaie la notification de Basware sur un accès non autorisé à des données clients. ENGIE Belgique annonce la reprise de ses envois Peppol à partir du 24 décembre. Le périmètre de la PA française reste à confirmer."
   },
   {
     "platformSlug": "bc-solutions",

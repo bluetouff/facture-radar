@@ -4272,19 +4272,333 @@
     "scope": "publisher_service",
     "verification": "primary_notice",
     "affectedService": "Sage Business Cloud Paie en France",
-    "title": "Sage Paie annonce le retour à la normale du dépôt des bulletins",
-    "summary": "Le 11 décembre, Sage signale des difficultés possibles pour déposer les bulletins de salaire dans les coffres numériques Docaposte en France. À 23 h, heure de Paris, Sage annonce un fonctionnement normal sous surveillance.",
-    "status": "monitoring",
+    "title": "Sage Paie confirme le rétablissement du dépôt des bulletins",
+    "summary": "Le 11 décembre, Sage signale des difficultés pour déposer les bulletins de salaire dans les coffres Docaposte en France. Après une reprise sous surveillance, l’éditeur constate que des difficultés persistent le 14 décembre. Il clôt l’avis le 16 décembre à 10 h 57, heure de Paris.",
+    "status": "resolved",
     "startedAt": null,
     "detectedAt": null,
     "firstReportedAt": "2026-12-11T15:18:00Z",
     "firstObservedAt": "2026-12-11T23:40:46.062Z",
-    "resolutionReportedAt": null,
-    "updatedAt": "2026-12-11T22:00:04Z",
-    "checkedAt": "2026-12-12",
+    "resolutionReportedAt": "2026-12-16T09:57:13Z",
+    "updatedAt": "2026-12-16T09:57:13Z",
+    "checkedAt": "2026-12-24",
     "sourceIds": [
-      "sage-tj09vfyq8stm-20261212"
+      "sage-tj09vfyq8stm-20261212",
+      "sage-tj09vfyq8stm-20261224"
     ],
     "limitations": "Sage limite son avis au dépôt des bulletins de paie. La cause technique reste à préciser."
+  },
+  {
+    "id": "basware-securite-20261218",
+    "platformSlugs": [
+      "basware"
+    ],
+    "kind": "security",
+    "scope": "publisher_service",
+    "verification": "relayed_notice",
+    "affectedService": "Services de traitement et d’envoi de factures Basware",
+    "title": "Basware, accès non autorisé à des données clients",
+    "summary": "Le 22 décembre, Ramirent indique que Basware lui a signalé la veille un accès non autorisé à des données clients. Ramirent cite les informations sur les fournisseurs, les factures et les comptes utilisateurs parmi les données potentiellement concernées. ENGIE Belgique situe le début de l’incident au 18 décembre et annonce la reprise de ses envois de factures par Peppol à partir du 24, après une suspension préventive.",
+    "status": "investigating",
+    "startedAt": "2026-12-18",
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-22",
+    "firstObservedAt": "2026-12-24",
+    "resolutionReportedAt": null,
+    "updatedAt": "2026-12-24",
+    "checkedAt": "2026-12-24",
+    "sourceIds": [
+      "ramirent-basware-20261222",
+      "engie-belgique-basware-20261224"
+    ],
+    "limitations": "Le volume des données concernées, une éventuelle exfiltration et l’impact sur les échanges réglementaires en France restent à établir. La reprise annoncée concerne les factures ENGIE Belgique."
+  },
+  {
+    "id": "pennylane-89tj6by624nx",
+    "platformSlugs": [
+      "pennylane"
+    ],
+    "kind": "availability",
+    "scope": "pa",
+    "verification": "primary_notice",
+    "affectedService": "Émission, réception et statuts des factures électroniques",
+    "title": "Pennylane rétablit le traitement des factures électroniques",
+    "summary": "Le 17 décembre à 9 h 56, heure de Paris, Pennylane signale des retards à l’envoi, à la réception et à la mise à jour des statuts. L’éditeur les attribue à un incident chez son fournisseur d’infrastructure. Il annonce un retour à la normale à 12 h 14 et indique un impact limité pour ses clients.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-17T08:56:00Z",
+    "firstObservedAt": "2026-12-17T13:20:58.163Z",
+    "resolutionReportedAt": "2026-12-17T11:14:07Z",
+    "updatedAt": "2026-12-17T11:14:07Z",
+    "checkedAt": "2026-12-24",
+    "sourceIds": [
+      "pennylane-89tj6by624nx-20261224"
+    ],
+    "limitations": "Le périmètre et les horaires sont ceux de l’avis de l’éditeur."
+  },
+  {
+    "id": "dokapi-4hf14fgczs06",
+    "platformSlugs": [
+      "dokapi"
+    ],
+    "kind": "availability",
+    "scope": "pa",
+    "verification": "primary_notice",
+    "affectedService": "Échanges PPF et Chorus Pro, annuaire et statuts en France",
+    "title": "Dokapi reprend ses échanges avec le PPF et Chorus Pro",
+    "summary": "Le 17 décembre, Dokapi signale une perturbation chez un hébergeur depuis 3 h 50, heure de Paris. Les échanges avec le PPF et Chorus Pro sont suspendus. Les données d’e-reporting et les statuts prennent du retard. Les opérations sur les adresses de l’annuaire français sont temporairement indisponibles. L’éditeur indique que Peppol reste disponible, que les échanges publics reprennent à 11 h 05 et que la file d’attente a été traitée.",
+    "status": "resolved",
+    "startedAt": "2026-12-17T02:50:00Z",
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-17T07:16:00Z",
+    "firstObservedAt": "2026-12-17T13:20:58.163Z",
+    "resolutionReportedAt": "2026-12-17T15:26:29Z",
+    "updatedAt": "2026-12-17T15:26:29Z",
+    "checkedAt": "2026-12-24",
+    "sourceIds": [
+      "dokapi-4hf14fgczs06-20261224"
+    ],
+    "limitations": "Le périmètre et les horaires sont ceux de l’avis de l’éditeur."
+  },
+  {
+    "id": "ecosio-intercom-01ma16tj55862n18z9cqjrka7s",
+    "platformSlugs": [
+      "ecosio-intercom"
+    ],
+    "kind": "availability",
+    "scope": "pa",
+    "verification": "primary_notice",
+    "affectedService": "Facturation électronique en France",
+    "title": "ecosio rétablit son service de facturation électronique français",
+    "summary": "Le 17 décembre, ecosio signale une interruption de son service français et l’attribue à un incident chez son hébergeur S3NS. À 13 h 30, heure de Paris, il indique que les nouveaux messages sont traités et que la file d’attente est en cours de reprise. Il clôt l’avis à 15 h 58.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-17",
+    "firstObservedAt": "2026-12-17T13:20:58.163Z",
+    "resolutionReportedAt": "2026-12-17T14:58:17Z",
+    "updatedAt": "2026-12-17T14:58:17Z",
+    "checkedAt": "2026-12-24",
+    "sourceIds": [
+      "ecosio-intercom-01ma16tj55862n18z9cqjrka7s-20261224"
+    ],
+    "limitations": "Le périmètre et les horaires sont ceux de l’avis de l’éditeur."
+  },
+  {
+    "id": "sage-zp20v7nx2nxj",
+    "platformSlugs": [
+      "sage"
+    ],
+    "kind": "availability",
+    "scope": "pa",
+    "verification": "primary_notice",
+    "affectedService": "Sage E-invoicing France",
+    "title": "Sage clôt un avis de retards sur les factures en France",
+    "summary": "Le 21 décembre, Sage signale des retards possibles dans le traitement des factures électroniques soumises depuis plusieurs de ses produits en France. L’éditeur annonce un retour à la normale à 21 h 32, heure de Paris.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-21T18:31:00Z",
+    "firstObservedAt": "2026-12-22T14:15:29.149Z",
+    "resolutionReportedAt": "2026-12-21T20:32:28Z",
+    "updatedAt": "2026-12-21T20:32:28Z",
+    "checkedAt": "2026-12-24",
+    "sourceIds": [
+      "sage-zp20v7nx2nxj-20261224"
+    ],
+    "limitations": "Le périmètre et les horaires sont ceux de l’avis de l’éditeur."
+  },
+  {
+    "id": "agena3000-edi1-gyf161qs63qv",
+    "platformSlugs": [
+      "agena3000"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Réception A3 EDI AS2",
+    "title": "Agena3000 rétablit la réception A3 EDI AS2",
+    "summary": "Le 17 décembre, Agena3000 signale un incident de réception sur A3 EDI AS2 à 18 h 41, heure de Paris, puis annonce la reprise à 19 h 21.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-17T17:41:00Z",
+    "firstObservedAt": "2026-12-18T12:56:38.260Z",
+    "resolutionReportedAt": "2026-12-17T18:21:19Z",
+    "updatedAt": "2026-12-17T18:21:19Z",
+    "checkedAt": "2026-12-24",
+    "sourceIds": [
+      "agena3000-edi1-gyf161qs63qv-20261224"
+    ],
+    "limitations": "Le périmètre et les horaires sont ceux de l’avis de l’éditeur."
+  },
+  {
+    "id": "superpdp-notice-9922b8a7d8146ec6917ceaf4",
+    "platformSlugs": [
+      "superpdp"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "API SuperPDP",
+    "title": "SuperPDP signale une interruption de son API",
+    "summary": "La page d’état affiche deux avis le 15 décembre, à 11 h 03 puis 11 h 08, heure de Paris. Ils signalent une interruption puis le retour de l’API. L’effet sur les échanges de factures reste à préciser.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-15T10:03:00Z",
+    "firstObservedAt": "2026-12-16T02:26:45.670Z",
+    "resolutionReportedAt": "2026-12-15T10:08:00Z",
+    "updatedAt": "2026-12-15T10:08:00Z",
+    "checkedAt": "2026-12-24",
+    "sourceIds": [
+      "superpdp-notice-9922b8a7d8146ec6917ceaf4-20261224"
+    ],
+    "limitations": "Le périmètre et les horaires sont ceux de l’avis de l’éditeur."
+  },
+  {
+    "id": "fulll-1153883",
+    "platformSlugs": [
+      "fulll"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Production Fiscale de fulll",
+    "title": "fulll rétablit Production Fiscale le 13 décembre",
+    "summary": "fulll a publié plusieurs alertes et reprises successives pour Production Fiscale le 13 décembre. L’éditeur clôt l’avis à 7 h 43, heure de Paris.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-12T23:34:00Z",
+    "firstObservedAt": "2026-12-13T21:51:44.601Z",
+    "resolutionReportedAt": "2026-12-13T06:43:13Z",
+    "updatedAt": "2026-12-13T06:43:13Z",
+    "checkedAt": "2026-12-24",
+    "sourceIds": [
+      "fulll-1153883-20261224"
+    ],
+    "limitations": "Le périmètre et les horaires sont ceux de l’avis de l’éditeur."
+  },
+  {
+    "id": "fulll-1157973",
+    "platformSlugs": [
+      "fulll"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Production Paie, Comptable et Fiscale",
+    "title": "fulll rétablit ses services de production le 16 décembre",
+    "summary": "Le 16 décembre, fulll signale l’indisponibilité des services de paie, de comptabilité et de fiscalité. Les deux premiers reprennent à 21 h 59, heure de Paris. Le service fiscal reprend à 22 h 03.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-16T19:07:00Z",
+    "firstObservedAt": "2026-12-17T13:20:58.163Z",
+    "resolutionReportedAt": "2026-12-16T21:03:29Z",
+    "updatedAt": "2026-12-16T21:03:29Z",
+    "checkedAt": "2026-12-24",
+    "sourceIds": [
+      "fulll-1157973-20261224"
+    ],
+    "limitations": "Le périmètre et les horaires sont ceux de l’avis de l’éditeur."
+  },
+  {
+    "id": "fulll-1159711",
+    "platformSlugs": [
+      "fulll"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Production Comptable et Production Paie",
+    "title": "fulll rétablit l’accès aux dossiers mis en favoris",
+    "summary": "Le 18 décembre, fulll signale que certains dossiers comptables ou de paie sont devenus inaccessibles après leur ajout aux favoris. Le texte de l’avis indique un retour de l’accès à 15 h 45, heure de Paris.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-18T08:35:00Z",
+    "firstObservedAt": "2026-12-18T12:56:38.260Z",
+    "resolutionReportedAt": "2026-12-18T14:45:00Z",
+    "updatedAt": "2026-12-18T14:45:00Z",
+    "checkedAt": "2026-12-24",
+    "sourceIds": [
+      "fulll-1159711-20261224"
+    ],
+    "limitations": "Le périmètre et les horaires sont ceux de l’avis de l’éditeur."
+  },
+  {
+    "id": "fulll-1163693",
+    "platformSlugs": [
+      "fulll"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Accueil Comptabilité de fulll",
+    "title": "fulll rétablit l’accueil Comptabilité",
+    "summary": "Le 22 décembre, fulll signale l’indisponibilité de l’accueil Comptabilité et annonce son rétablissement à 12 h 18, heure de Paris.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-22T09:48:00Z",
+    "firstObservedAt": "2026-12-22T14:15:29.149Z",
+    "resolutionReportedAt": "2026-12-22T11:18:14Z",
+    "updatedAt": "2026-12-22T11:18:14Z",
+    "checkedAt": "2026-12-24",
+    "sourceIds": [
+      "fulll-1163693-20261224"
+    ],
+    "limitations": "Le périmètre et les horaires sont ceux de l’avis de l’éditeur."
+  },
+  {
+    "id": "weproc-1165325",
+    "platformSlugs": [
+      "weproc"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Courriels transactionnels WeInvoice",
+    "title": "WeInvoice clôt une alerte sur ses courriels transactionnels",
+    "summary": "Le 24 décembre, le service de messagerie de WeInvoice signale des échecs d’envoi ou de livraison. La page d’état affiche une résolution à 5 h 37, heure de Paris.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-24T03:08:00Z",
+    "firstObservedAt": "2026-12-24T14:01:09.215Z",
+    "resolutionReportedAt": "2026-12-24T04:37:25Z",
+    "updatedAt": "2026-12-24T04:37:25Z",
+    "checkedAt": "2026-12-24",
+    "sourceIds": [
+      "weproc-1165325-20261224"
+    ],
+    "limitations": "Le périmètre et les horaires sont ceux de l’avis de l’éditeur."
+  },
+  {
+    "id": "sage-lr42bwmxyctb",
+    "platformSlugs": [
+      "sage"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Sage Business Cloud Paie en France",
+    "title": "Sage rétablit la navigation dans Business Cloud Paie",
+    "summary": "Le 21 décembre, Sage signale des lenteurs de navigation dans Business Cloud Paie pour ses clients français et annonce un retour à la normale à 10 h 16, heure de Paris.",
+    "status": "resolved",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-21T08:51:00Z",
+    "firstObservedAt": "2026-12-21T15:40:21.938Z",
+    "resolutionReportedAt": "2026-12-21T09:16:45Z",
+    "updatedAt": "2026-12-21T09:16:45Z",
+    "checkedAt": "2026-12-24",
+    "sourceIds": [
+      "sage-lr42bwmxyctb-20261224"
+    ],
+    "limitations": "Le périmètre et les horaires sont ceux de l’avis de l’éditeur."
   }
 ]

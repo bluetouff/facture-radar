@@ -215,7 +215,7 @@ if counts.get("enrichedPlatforms") != 159:
     raise SystemExit("Nombre de fiches enrichies inattendu")
 if counts.get("questions") != 25:
     raise SystemExit("Nombre de questions inattendu")
-if counts.get("sources") != 796:
+if counts.get("sources") != 811:
     raise SystemExit("Nombre de sources inattendu")
 if len(corpus["incidents"]["incidents"]) != counts.get("incidentNotices"):
     raise SystemExit("Avis d’incident incoherents")
@@ -315,7 +315,7 @@ if counts.get("enrichedPlatforms") != 159:
     raise SystemExit("Nombre de fiches live inattendu")
 if counts.get("questions") != 25:
     raise SystemExit("Nombre de questions live inattendu")
-if counts.get("sources") != 796:
+if counts.get("sources") != 811:
     raise SystemExit("Nombre de sources live inattendu")
 ' <<<"${LIVE_CORPUS}"
 

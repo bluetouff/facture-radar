@@ -6366,5 +6366,125 @@
     "url": "https://status.qonto.com/incidents/December-2026",
     "type": "documentation",
     "accessedAt": "2026-12-12"
+  },
+  {
+    "id": "ramirent-basware-20261222",
+    "publisher": "Ramirent",
+    "title": "Ramirent relaie la notification de Basware le 22 décembre",
+    "url": "https://www.ramirent.com/stories/security-incident-at-our-service-provider-basware/",
+    "type": "security",
+    "accessedAt": "2026-12-24"
+  },
+  {
+    "id": "engie-belgique-basware-20261224",
+    "publisher": "ENGIE Belgique",
+    "title": "ENGIE Belgique annonce la reprise des envois Peppol le 24 décembre",
+    "url": "https://www.engie.be/fr/professionals/support/faq/facture/basware-securite/",
+    "type": "security",
+    "accessedAt": "2026-12-24"
+  },
+  {
+    "id": "pennylane-89tj6by624nx-20261224",
+    "publisher": "Pennylane",
+    "title": "Pennylane rétablit le traitement des factures électroniques",
+    "url": "https://status.pennylane.com/incidents/89tj6by624nx",
+    "type": "documentation",
+    "accessedAt": "2026-12-24"
+  },
+  {
+    "id": "dokapi-4hf14fgczs06-20261224",
+    "publisher": "Dokapi",
+    "title": "Dokapi reprend ses échanges avec le PPF et Chorus Pro",
+    "url": "https://dokapi.statuspage.io/incidents/4hf14fgczs06",
+    "type": "documentation",
+    "accessedAt": "2026-12-24"
+  },
+  {
+    "id": "ecosio-intercom-01ma16tj55862n18z9cqjrka7s-20261224",
+    "publisher": "ecosio",
+    "title": "ecosio rétablit son service de facturation électronique français",
+    "url": "https://www.ecosio-status.com/incidents/01MA16TJ55862N18Z9CQJRKA7S",
+    "type": "documentation",
+    "accessedAt": "2026-12-24"
+  },
+  {
+    "id": "sage-zp20v7nx2nxj-20261224",
+    "publisher": "Sage",
+    "title": "Sage clôt un avis de retards sur les factures en France",
+    "url": "https://status.sage.com/incidents/zp20v7nx2nxj",
+    "type": "documentation",
+    "accessedAt": "2026-12-24"
+  },
+  {
+    "id": "agena3000-edi1-gyf161qs63qv-20261224",
+    "publisher": "Agena3000",
+    "title": "Agena3000 rétablit la réception A3 EDI AS2",
+    "url": "https://a3edi1-status.agena3000.com/incidents/gyf161qs63qv",
+    "type": "documentation",
+    "accessedAt": "2026-12-24"
+  },
+  {
+    "id": "superpdp-notice-9922b8a7d8146ec6917ceaf4-20261224",
+    "publisher": "SuperPDP",
+    "title": "SuperPDP signale une interruption de son API",
+    "url": "https://status.superpdp.tech/",
+    "type": "documentation",
+    "accessedAt": "2026-12-24"
+  },
+  {
+    "id": "fulll-1153883-20261224",
+    "publisher": "fulll",
+    "title": "fulll rétablit Production Fiscale le 13 décembre",
+    "url": "https://status.fulll.io/en/incident/1153883",
+    "type": "documentation",
+    "accessedAt": "2026-12-24"
+  },
+  {
+    "id": "fulll-1157973-20261224",
+    "publisher": "fulll",
+    "title": "fulll rétablit ses services de production le 16 décembre",
+    "url": "https://status.fulll.io/en/incident/1157973",
+    "type": "documentation",
+    "accessedAt": "2026-12-24"
+  },
+  {
+    "id": "fulll-1159711-20261224",
+    "publisher": "fulll",
+    "title": "fulll rétablit l’accès aux dossiers mis en favoris",
+    "url": "https://status.fulll.io/en/incident/1159711",
+    "type": "documentation",
+    "accessedAt": "2026-12-24"
+  },
+  {
+    "id": "fulll-1163693-20261224",
+    "publisher": "fulll",
+    "title": "fulll rétablit l’accueil Comptabilité",
+    "url": "https://status.fulll.io/en/incident/1163693",
+    "type": "documentation",
+    "accessedAt": "2026-12-24"
+  },
+  {
+    "id": "weproc-1165325-20261224",
+    "publisher": "WeInvoice",
+    "title": "WeInvoice clôt une alerte sur ses courriels transactionnels",
+    "url": "https://status.weinvoice.fr/incident/1165325",
+    "type": "documentation",
+    "accessedAt": "2026-12-24"
+  },
+  {
+    "id": "sage-lr42bwmxyctb-20261224",
+    "publisher": "Sage",
+    "title": "Sage rétablit la navigation dans Business Cloud Paie",
+    "url": "https://status.sage.com/incidents/lr42bwmxyctb",
+    "type": "documentation",
+    "accessedAt": "2026-12-24"
+  },
+  {
+    "id": "sage-tj09vfyq8stm-20261224",
+    "publisher": "Sage",
+    "title": "Sage annonce la résolution du dépôt des bulletins le 16 décembre",
+    "url": "https://status.sage.com/incidents/tj09vfyq8stm",
+    "type": "documentation",
+    "accessedAt": "2026-12-24"
   }
 ]

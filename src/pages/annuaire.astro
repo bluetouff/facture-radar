@@ -62,7 +62,7 @@ const facets = [
             <div class="overview-heading"><span>Le point sur l’annuaire</span><InterfaceIcon name="layers" /></div>
             <div class="directory-meta">
               <div><strong>{directory.approved.length}</strong><span>plateformes approuvées</span></div>
-              <div><strong>{directory.pending.length}</strong><span>opérateurs en attente</span></div>
+              <div><strong>{directory.pending.length}</strong><span>dossiers en attente au 12 décembre</span></div>
             </div>
             <p><InterfaceIcon name="proof" /><span>Relevé DGFiP du <strong>{snapshotLabel}</strong></span></p>
           </aside>
@@ -117,11 +117,12 @@ const facets = [
       <div class="directory-empty" hidden><span><InterfaceIcon name="search" /></span><h2>Aucune plateforme ne correspond.</h2><p>Essayez un autre nom ou retirez un filtre pour élargir la recherche.</p><button type="button" class="button secondary" data-directory-reset>Revoir toutes les plateformes</button></div>
       <div class="directory-method"><span><InterfaceIcon name="shield" /></span><p><strong>Un guide indépendant, des sources à portée de clic.</strong> PA Check documente les informations publiques. La <a href={directory.sourcePage}>liste publiée par la DGFiP</a> reste la référence pour le statut officiel. <a href="/questions/">Comprendre la facturation électronique</a>.</p></div>
       <PlatformUpdates limit={3} />
+      <p class="source-note">La page DGFiP du 18 décembre présente une seule liste, celle des opérateurs satisfaisant à toutes les conditions. Ses fichiers étaient indisponibles lors du contrôle du 24 décembre. Les chiffres affichés viennent du relevé vérifié du 12 décembre.</p>
       <details class="integrity-details">
         <summary>Vérifier l'origine des fichiers</summary>
         <div class="hash-grid"><div><span>SHA-256 liste approuvée</span><code>{directory.approvedSha256}</code></div><div><span>SHA-256 liste en attente</span><code>{directory.pendingSha256}</code></div></div>
       </details>
-      <p class="source-note">Source : <a href={directory.sourcePage}>DGFiP, liste des plateformes agréées</a>. Le libellé « en attente » désigne ici les opérateurs dont l'immatriculation définitive reste conditionnée à la réussite des tests d'interopérabilité, selon la page officielle.</p>
+      <p class="source-note">Source : <a href={directory.sourcePage}>DGFiP, liste des plateformes agréées</a>. Le libellé « en attente » désigne ici les opérateurs dont l'immatriculation définitive reste conditionnée à la réussite des tests d'interopérabilité, dans le relevé du {snapshotLabel}.</p>
     </section>
   </div>
   <script is:inline type="module" src="/directory.js"></script>
