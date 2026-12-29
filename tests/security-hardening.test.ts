@@ -15,17 +15,19 @@ import {
 } from "../scripts/lib/public-egress-proxy.mjs";
 
 test("le worker PDF borne la lecture de la pièce jointe avant sa matérialisation", async () => {
-  const generated = await readFile(new URL("../public/assets/pdf.worker.bounded-v1.mjs", import.meta.url), "utf8");
+  const generated = await readFile(new URL("../public/assets/pdf.worker.bounded-v2.mjs", import.meta.url), "utf8");
   const methodStart = generated.indexOf("  static readStreamContent(stream) {");
   const methodEnd = generated.indexOf("\n  }\n", methodStart);
   assert.ok(methodStart >= 0 && methodEnd > methodStart);
   const method = generated.slice(methodStart, methodEnd);
-  assert.match(method, new RegExp(`stream\\.getBytes\\(${MAX_PDF_ATTACHMENT_BYTES + 1}\\)`));
-  assert.match(method, new RegExp(`content\\.byteLength > ${MAX_PDF_ATTACHMENT_BYTES} \\? null`));
+  assert.ok(method.includes(`Math.min(remaining, ${MAX_PDF_ATTACHMENT_BYTES})`));
+  assert.ok(method.includes("stream.getBytes(limit + 1)"));
+  assert.ok(method.includes("content.byteLength > limit ? null"));
   assert.match(method, /allowedStreams/);
   assert.match(method, /currentStream\._paCheckAttachmentLimit/);
   assert.doesNotMatch(method, /return stream\.getBytes\(\);/);
   assert.match(generated, /if \(paCheckLimit && requested > paCheckLimit\)/);
+  assert.ok(generated.includes("Math.min(size, paCheckLimit)"));
   assert.doesNotMatch(method, /BrotliStream/);
   assert.equal(MAX_PDF_ATTACHMENT_BYTES, MAX_FACTURX_XML_BYTES);
 });

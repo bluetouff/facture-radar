@@ -7,11 +7,12 @@ import { buildBoundedPdfWorkerSource, MAX_PDF_ATTACHMENT_BYTES } from "./lib/bou
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sourcePath = resolve(root, "node_modules/pdfjs-dist/build/pdf.worker.mjs");
-const outputPath = resolve(root, "public/assets/pdf.worker.bounded-v1.mjs");
+const outputPath = resolve(root, "public/assets/pdf.worker.bounded-v2.mjs");
 const temporaryPath = `${outputPath}.${process.pid}.tmp`;
 
 if (process.argv.includes("--clean")) {
   await rm(outputPath, { force: true });
+  await rm(resolve(root, "public/assets/pdf.worker.bounded-v1.mjs"), { force: true });
   process.stdout.write("PDF_WORKER_CLEAN\n");
   process.exit(0);
 }
