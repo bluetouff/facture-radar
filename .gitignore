@@ -3,6 +3,7 @@ dist/
 dist-mcp/
 .astro/
 public/assets/pdf.worker.bounded-v1.mjs
+public/assets/pdf.worker.bounded-v2.mjs
 tmp/
 .DS_Store
 *.log

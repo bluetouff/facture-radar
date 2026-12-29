@@ -1,7 +1,7 @@
 import { GlobalWorkerOptions, getDocument } from "pdfjs-dist";
 import { MAX_FACTURX_XML_BYTES } from "./invoice-verifier.ts";
 
-export const BOUNDED_PDF_WORKER_URL = "/assets/pdf.worker.bounded-v1.mjs";
+export const BOUNDED_PDF_WORKER_URL = "/assets/pdf.worker.bounded-v2.mjs";
 const MAX_PDF_ATTACHMENTS_TO_INSPECT = 8;
 const MAX_PDF_ATTACHMENT_BYTES_INSPECTED = 4 * 1024 * 1024;
 
@@ -54,6 +54,7 @@ export async function extractFacturXFromPdf(data: Uint8Array): Promise<EmbeddedF
 
     let inspectedBytes = 0;
     for (const [key, attachment] of ordered.slice(0, MAX_PDF_ATTACHMENTS_TO_INSPECT)) {
+      if (inspectedBytes >= MAX_PDF_ATTACHMENT_BYTES_INSPECTED) break;
       const filename = (attachment.filename ?? key).slice(0, 180);
       const content = await document.getAttachmentContent(key);
       if (!(content instanceof Uint8Array)) continue;

@@ -93,7 +93,7 @@ test("l'extraction PDF désactive les fonctions de rendu inutiles et détruit le
   assert.match(module, /enableXfa: false/);
   assert.match(module, /stopAtErrors: true/);
   assert.match(module, /document\.getAttachmentContent\(key\)/);
-  assert.match(module, /BOUNDED_PDF_WORKER_URL = "\/assets\/pdf\.worker\.bounded-v1\.mjs"/);
+  assert.match(module, /BOUNDED_PDF_WORKER_URL = "\/assets\/pdf\.worker\.bounded-v2\.mjs"/);
   assert.doesNotMatch(module, /pdf\.worker\.mjs\?url/);
   assert.match(module, /loadingTask\.destroy\(\)/);
   assert.doesNotMatch(module, /\.getPage\s*\(/);

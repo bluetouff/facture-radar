@@ -1,8 +1,10 @@
 export const MAX_PDF_ATTACHMENT_BYTES = 2 * 1024 * 1024;
+export const MAX_PDF_DOCUMENT_BYTES = 4 * 1024 * 1024;
 
 const METHOD_MARKER = "  static readStreamContent(stream) {";
 const METHOD_END_MARKER = "\n  }\n";
 const UNBOUNDED_READ = "    return stream.getBytes();";
+const BUFFER_ALLOCATION = "    const buffer2 = new Uint8Array(size);";
 const ENSURE_BUFFER_MARKER = [
   "  ensureBuffer(requested) {",
   "    const buffer = this.buffer;",
@@ -27,7 +29,6 @@ export function buildBoundedPdfWorkerSource(source) {
   if (source.split(ENSURE_BUFFER_MARKER).length !== 2) {
     throw new Error("Point de contrôle mémoire PDF.js absent ou ambigu");
   }
-  const sentinel = MAX_PDF_ATTACHMENT_BYTES + 1;
   const boundedEnsureBuffer = [
     "  ensureBuffer(requested) {",
     "    const paCheckLimit = this._paCheckAttachmentLimit;",
@@ -36,7 +37,16 @@ export function buildBoundedPdfWorkerSource(source) {
     "    }",
     "    const buffer = this.buffer;",
   ].join("\n");
-  const sourceWithBoundedBuffers = source.replace(ENSURE_BUFFER_MARKER, boundedEnsureBuffer);
+  // PDF.js rounds allocations up to a power of two, even for a one-byte probe.
+  const bufferStart = source.indexOf(ENSURE_BUFFER_MARKER);
+  const bufferEnd = source.indexOf(METHOD_END_MARKER, bufferStart);
+  const bufferMethod = source.slice(bufferStart, bufferEnd);
+  if (bufferEnd < 0 || bufferMethod.split(BUFFER_ALLOCATION).length !== 2) {
+    throw new Error("Allocation du tampon PDF.js absente ou ambiguë");
+  }
+  const sourceWithBoundedBuffers = source.replace(bufferMethod, bufferMethod
+    .replace(ENSURE_BUFFER_MARKER, boundedEnsureBuffer)
+    .replace(BUFFER_ALLOCATION, "    const buffer2 = new Uint8Array(paCheckLimit ? Math.min(size, paCheckLimit) : size);"));
 
   const methodStart = sourceWithBoundedBuffers.indexOf(METHOD_MARKER);
   if (methodStart < 0 || source.indexOf(METHOD_MARKER, methodStart + METHOD_MARKER.length) >= 0) {
@@ -51,6 +61,13 @@ export function buildBoundedPdfWorkerSource(source) {
   }
 
   const boundedRead = [
+    // PDF.js shares the same XRef across a document's embedded streams.
+    // Never share an allowance between different documents in the same worker.
+    "    const xref = stream.dict?.xref;",
+    "    if (!xref || typeof xref !== 'object') return null;",
+    `    const remaining = this.#paCheckRemaining.get(xref) ?? ${MAX_PDF_DOCUMENT_BYTES};`,
+    "    if (remaining <= 0) return null;",
+    `    const limit = Math.min(remaining, ${MAX_PDF_ATTACHMENT_BYTES});`,
     `    const allowedStreams = new Set(${JSON.stringify(ALLOWED_ATTACHMENT_STREAMS)});`,
     "    const visitedStreams = new Set();",
     "    let currentStream = stream;",
@@ -59,14 +76,18 @@ export function buildBoundedPdfWorkerSource(source) {
     "        return null;",
     "      }",
     "      visitedStreams.add(currentStream);",
-    `      currentStream._paCheckAttachmentLimit = ${sentinel};`,
+    "      currentStream._paCheckAttachmentLimit = limit + 1;",
     "      currentStream = currentStream.stream;",
     "    }",
-    `    const content = stream.getBytes(${sentinel});`,
-    `    return content.byteLength > ${MAX_PDF_ATTACHMENT_BYTES} ? null : content;`,
+    // The extra byte distinguishes an exact fit from a truncated attachment.
+    // Fail closed on decoder errors. Only return unused bytes after a complete read.
+    "    this.#paCheckRemaining.set(xref, 0);",
+    "    const content = stream.getBytes(limit + 1);",
+    "    this.#paCheckRemaining.set(xref, remaining - content.byteLength);",
+    "    return content.byteLength > limit ? null : content;",
   ].join("\n");
-  const boundedMethod = method.replace(UNBOUNDED_READ, boundedRead);
-  if (!boundedMethod.includes(`stream.getBytes(${sentinel})`) || boundedMethod.includes(UNBOUNDED_READ)) {
+  const boundedMethod = "  static #paCheckRemaining = new WeakMap();\n" + method.replace(UNBOUNDED_READ, boundedRead);
+  if (!boundedMethod.includes("stream.getBytes(limit + 1)") || boundedMethod.includes(UNBOUNDED_READ)) {
     throw new Error("La borne PDF.js n'a pas été appliquée");
   }
 
