@@ -4600,5 +4600,35 @@
       "sage-lr42bwmxyctb-20261224"
     ],
     "limitations": "Le périmètre et les horaires sont ceux de l’avis de l’éditeur."
+  },
+  {
+    "id": "ipaidthat-securite-20261225",
+    "platformSlugs": [
+      "ipaidthat"
+    ],
+    "kind": "security",
+    "scope": "pa",
+    "verification": "relayed_notice",
+    "affectedService": "Service de facturation électronique de la Caisse d’Épargne",
+    "relationship": {
+      "note": "iPaidThat opère le service Gestion de factures pour les Caisses d’Épargne et les Banques Populaires. La notification rendue publique vise la Caisse d’Épargne.",
+      "sourceIds": [
+        "ipaidthat-bpce-20261209"
+      ]
+    },
+    "title": "iPaidThat et Caisse d’Épargne, des IBAN potentiellement exposés",
+    "summary": "La Caisse d’Épargne informe ses clients professionnels d’un incident survenu le 25 décembre sur son service de facturation électronique, opéré par iPaidThat. La banque évoque une exposition possible des raisons sociales et des IBAN. Elle indique que les factures, les documents comptables, les identifiants de connexion, les données de cartes et les soldes sont restés à l’abri. Selon la banque, iPaidThat a suspendu les accès concernés, corrigé la faille et renforcé la surveillance. La banque indique que le service est resté opérationnel et qu’elle et son prestataire ont prévenu les autorités compétentes et déposé plainte.",
+    "status": "monitoring",
+    "startedAt": "2026-12-25",
+    "detectedAt": null,
+    "firstReportedAt": "2026-12-30",
+    "firstObservedAt": "2026-12-30",
+    "resolutionReportedAt": null,
+    "updatedAt": "2026-12-30",
+    "checkedAt": "2026-12-30",
+    "sourceIds": [
+      "frenchbreaches-ipaidthat-20261230"
+    ],
+    "limitations": "FrenchBreaches a publié la notification client le 30 décembre. Le nombre d’entreprises concernées, une extraction de données et un impact sur les échanges réglementaires restent à établir. La notification concerne les clients professionnels de la Caisse d’Épargne."
   }
 ]

@@ -6486,5 +6486,13 @@
     "url": "https://status.sage.com/incidents/tj09vfyq8stm",
     "type": "documentation",
     "accessedAt": "2026-12-24"
+  },
+  {
+    "id": "frenchbreaches-ipaidthat-20261230",
+    "title": "Notification de la Caisse d’Épargne sur l’incident iPaidThat, relayée le 30 décembre",
+    "publisher": "FrenchBreaches",
+    "url": "https://frenchbreaches.com/alertes/caisse-epargne-cyberattaque-ipaidthat-iban-facturation-electronique-myacfiu9wv1wjznh51m",
+    "type": "press",
+    "accessedAt": "2026-12-30"
   }
 ]

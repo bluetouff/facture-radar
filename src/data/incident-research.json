@@ -599,10 +599,10 @@
   },
   {
     "platformSlug": "ipaidthat",
-    "checkedAt": "2026-12-12",
+    "checkedAt": "2026-12-30",
     "status": "searched",
     "feedIds": [],
-    "note": "L’historique disponible et les avis retenus figurent dans le journal."
+    "note": "La Caisse d’Épargne a signalé à ses clients professionnels un incident du 25 décembre sur le service de facturation électronique opéré par iPaidThat. Les raisons sociales et les IBAN ont pu être exposés. Le nombre de clients concernés et une éventuelle extraction de données restent à établir."
   },
   {
     "platformSlug": "itesoft",
