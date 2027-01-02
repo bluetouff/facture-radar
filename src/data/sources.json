@@ -6558,5 +6558,29 @@
     "url": "https://www.teamsystem.com/media/files/1619_CS_TeamSystem-Sellsy_ENG.pdf",
     "type": "documentation",
     "accessedAt": "2027-01-02"
+  },
+  {
+    "id": "frenchbreaches-sovos-20270102",
+    "publisher": "FrenchBreaches",
+    "title": "Revendication de vol de données chez Sovos rapportée le 2 janvier",
+    "url": "https://frenchbreaches.com/blog/sovos-piratage-facturation-electronique-donnees-fiscales",
+    "type": "press",
+    "accessedAt": "2027-01-02"
+  },
+  {
+    "id": "effinitive-sovos-claim-20270102",
+    "publisher": "Effinitive Watch",
+    "title": "Effinitive Watch recense la revendication WhiteArmor contre Sovos",
+    "url": "https://watch.effinitive.com/incident/sovos-2027-01",
+    "type": "press",
+    "accessedAt": "2027-01-02"
+  },
+  {
+    "id": "sovos-emea-status-20270102",
+    "publisher": "Sovos",
+    "title": "Page d’état Sovos EMEA consultée le 2 janvier",
+    "url": "https://emea.status.sovos.com/",
+    "type": "documentation",
+    "accessedAt": "2027-01-02"
   }
 ]

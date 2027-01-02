@@ -108,8 +108,8 @@ test("le manifeste et les ressources couvrent tout le corpus public", () => {
     journeys: 159,
     invoiceRoutes: 6,
     directRoutingOptions: 3,
-    sources: 820,
-    incidentNotices: 203,
+    sources: 823,
+    incidentNotices: 204,
     observedPublicSites: 11,
   });
   const directory = getResourceByUri("pacheck://corpus/official-directory", revision) as { approved: unknown[]; pending: unknown[] };

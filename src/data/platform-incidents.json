@@ -4710,5 +4710,30 @@
       "frenchbreaches-clementine-20270101"
     ],
     "limitations": "L’origine des messages, une compromission du cabinet et une éventuelle fuite de données restent à établir. Clémentine est absente de la liste des plateformes agréées du relevé DGFiP du 12 décembre. En cas de courriel suspect, évitez de saisir vos coordonnées ou d’effectuer un paiement et passez par votre contact habituel."
+  },
+  {
+    "id": "sovos-revendication-20270102",
+    "platformSlugs": [
+      "sovos"
+    ],
+    "kind": "security",
+    "scope": "publisher_service",
+    "verification": "reported_claim",
+    "affectedService": "Sovos, service concerné à préciser",
+    "title": "Sovos, un groupe revendique le vol de 26,5 millions d’enregistrements",
+    "summary": "Le 2 janvier, FrenchBreaches relaie une revendication de vol de données chez Sovos. Le groupe WhiteArmor affirme détenir environ 26,5 millions d’enregistrements. Les données revendiquées comprennent des informations personnelles, des identifiants fiscaux et des déclarations fiscales. Effinitive Watch recense la même revendication.",
+    "status": "unknown",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2027-01-02",
+    "firstObservedAt": "2027-01-02",
+    "resolutionReportedAt": null,
+    "updatedAt": "2027-01-02",
+    "checkedAt": "2027-01-02",
+    "sourceIds": [
+      "frenchbreaches-sovos-20270102",
+      "effinitive-sovos-claim-20270102"
+    ],
+    "limitations": "L’origine des données, leur extraction et le nombre de clients ou de personnes concernés restent à établir. Aucune confirmation publique de Sovos n’a été retrouvée lors du contrôle du 2 janvier. Les sources ne précisent aucun impact sur les échanges réglementaires de sa plateforme agréée en France."
   }
 ]

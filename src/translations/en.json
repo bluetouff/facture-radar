@@ -7064,5 +7064,19 @@
   "Lire le signalement Clémentine": "Read the Clémentine report",
   "8 notifications relayées · 4 signalements à confirmer": "8 relayed notices · 4 unconfirmed reports",
   "Cyberattaque.org · signalement rapporté ↗": "Cyberattaque.org · press report ↗",
-  "FrenchBreaches · signalement rapporté ↗": "FrenchBreaches · press report ↗"
+  "FrenchBreaches · signalement rapporté ↗": "FrenchBreaches · press report ↗",
+  "Revendication de vol de données chez Sovos rapportée le 2 janvier": "Data theft claim involving Sovos reported on 2 January",
+  "Effinitive Watch recense la revendication WhiteArmor contre Sovos": "Effinitive Watch lists WhiteArmor’s claim involving Sovos",
+  "Page d’état Sovos EMEA consultée le 2 janvier": "Sovos EMEA status page checked on 2 January",
+  "Sovos, un groupe revendique le vol de 26,5 millions d’enregistrements": "A group claims it stole 26.5 million records from Sovos",
+  "Le 2 janvier, FrenchBreaches relaie une revendication de vol de données chez Sovos. Le groupe WhiteArmor affirme détenir environ 26,5 millions d’enregistrements. Les données revendiquées comprennent des informations personnelles, des identifiants fiscaux et des déclarations fiscales. Effinitive Watch recense la même revendication.": "On 2 January, FrenchBreaches reported a data theft claim involving Sovos. WhiteArmor claims it holds about 26.5 million records. The group claims these include personal information, tax identifiers and tax returns. Effinitive Watch lists the same claim.",
+  "L’origine des données, leur extraction et le nombre de clients ou de personnes concernés restent à établir. Aucune confirmation publique de Sovos n’a été retrouvée lors du contrôle du 2 janvier. Les sources ne précisent aucun impact sur les échanges réglementaires de sa plateforme agréée en France.": "The origin and extraction of the data and the number of customers or people affected remain unconfirmed. The 2 January review found no public confirmation from Sovos. The sources identify no impact on regulated invoice exchanges through its accredited platform in France.",
+  "Sovos, service concerné à préciser": "Sovos, affected service unknown",
+  "Le 2 janvier, la revendication concernant Sovos reste non confirmée. La page d’état EMEA affiche un fonctionnement normal lors de la consultation. Le périmètre des données revendiquées et l’impact éventuel sur les flux français restent à préciser.": "On 2 January the claim involving Sovos remains unconfirmed. The EMEA status page showed normal operation when checked. The scope of the claimed data and any impact on French flows remain unclear.",
+  "La recherche nominative des 159 PA date du 12 décembre. Les 32 sources de collecte ont été relues le 24 décembre. Le relevé du 2 janvier complète iPaidThat et documente les avis Sellsy ainsi que les signalements Clémentine et Sovos.": "The name-by-name review of 159 accredited platforms dates to 12 December. The 32 monitored sources were reviewed on 24 December. The 2 January update adds information on iPaidThat and documents the Sellsy notices and the Clémentine and Sovos reports.",
+  "WhiteArmor revendique le vol d’environ 26,5 millions d’enregistrements. La nature du service visé et l’impact éventuel sur les flux français restent à établir.": "WhiteArmor claims it stole about 26.5 million records. The service involved and any impact on French flows remain unconfirmed.",
+  "Lire le signalement Sovos": "Read the Sovos report",
+  "8 notifications relayées · 5 signalements à confirmer": "8 relayed notices · 5 unconfirmed reports",
+  "Effinitive Watch · signalement rapporté ↗": "Effinitive Watch · press report ↗",
+  "Application de l’éditeur · Signalement non confirmé · État non précisé": "Provider application · Unconfirmed report · Status unknown"
 }
