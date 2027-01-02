@@ -599,10 +599,10 @@
   },
   {
     "platformSlug": "ipaidthat",
-    "checkedAt": "2026-12-30",
+    "checkedAt": "2027-01-02",
     "status": "searched",
     "feedIds": [],
-    "note": "La Caisse d’Épargne a signalé à ses clients professionnels un incident du 25 décembre sur le service de facturation électronique opéré par iPaidThat. Les raisons sociales et les IBAN ont pu être exposés. Le nombre de clients concernés et une éventuelle extraction de données restent à établir."
+    "note": "BPCE a confirmé une exposition de raisons sociales et d’IBAN. Une seconde notification, cette fois de Banque Populaire, complète celle de la Caisse d’Épargne sur l’incident iPaidThat du 25 décembre."
   },
   {
     "platformSlug": "itesoft",
@@ -891,10 +891,10 @@
   },
   {
     "platformSlug": "sellsy",
-    "checkedAt": "2026-12-12",
+    "checkedAt": "2027-01-02",
     "status": "searched",
     "feedIds": [],
-    "note": "L’historique disponible et les avis retenus figurent dans le journal."
+    "note": "Sellsy signale un accès non autorisé à des données du module Rapports. Le 2 janvier, son application affiche une maintenance et annonce une reprise le 4 à 9 h, heure de Paris, sous réserve des vérifications de sécurité."
   },
   {
     "platformSlug": "septeo",

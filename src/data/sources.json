@@ -6494,5 +6494,45 @@
     "url": "https://frenchbreaches.com/alertes/caisse-epargne-cyberattaque-ipaidthat-iban-facturation-electronique-myacfiu9wv1wjznh51m",
     "type": "press",
     "accessedAt": "2026-12-30"
+  },
+  {
+    "id": "frenchbreaches-banque-populaire-ipaidthat-20270101",
+    "publisher": "FrenchBreaches",
+    "title": "Notification Banque Populaire sur iPaidThat relayée le 1er janvier",
+    "url": "https://frenchbreaches.com/alertes/banque-populaire-iban-ipaidthat-facturation-electronique-myd06jd7c7e9bjgz8m",
+    "type": "press",
+    "accessedAt": "2027-01-02"
+  },
+  {
+    "id": "tomsguide-bpce-ipaidthat-20261231",
+    "publisher": "Tom’s Guide",
+    "title": "Réponse de BPCE sur les données exposées chez iPaidThat",
+    "url": "https://www.tomsguide.fr/des-iban-exposes-apres-une-cyberattaque-la-caisse-depargne-alerte-ses-clients/",
+    "type": "press",
+    "accessedAt": "2027-01-02"
+  },
+  {
+    "id": "frenchbreaches-sellsy-20270101",
+    "publisher": "FrenchBreaches",
+    "title": "Notification client Sellsy relayée le 1er janvier",
+    "url": "https://frenchbreaches.com/alertes/sellsy-cyberattaque-fuite-donnees-bancaires-facturation-clients-mydgq8prn9n7dauk2k8",
+    "type": "press",
+    "accessedAt": "2027-01-02"
+  },
+  {
+    "id": "sellsy-application-maintenance-20270102",
+    "publisher": "Sellsy",
+    "title": "Application Sellsy, maintenance et horaire de reprise affichés",
+    "url": "https://app.sellsy.com/",
+    "type": "documentation",
+    "accessedAt": "2027-01-02"
+  },
+  {
+    "id": "sellsy-public-status-20270102",
+    "publisher": "Sellsy",
+    "title": "Page d’état Sellsy, indisponibilité majeure affichée le 2 janvier",
+    "url": "https://status.sellsy.com/",
+    "type": "documentation",
+    "accessedAt": "2027-01-02"
   }
 ]

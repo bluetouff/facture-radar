@@ -4609,26 +4609,77 @@
     "kind": "security",
     "scope": "pa",
     "verification": "relayed_notice",
-    "affectedService": "Service de facturation électronique de la Caisse d’Épargne",
+    "affectedService": "Services de facturation électronique Caisse d’Épargne et Banque Populaire",
     "relationship": {
-      "note": "iPaidThat opère le service Gestion de factures pour les Caisses d’Épargne et les Banques Populaires. La notification rendue publique vise la Caisse d’Épargne.",
+      "note": "iPaidThat opère le service Gestion de factures pour les Caisses d’Épargne et les Banques Populaires. Des notifications aux clients professionnels des deux réseaux décrivent le même incident.",
       "sourceIds": [
         "ipaidthat-bpce-20261209"
       ]
     },
-    "title": "iPaidThat et Caisse d’Épargne, des IBAN potentiellement exposés",
-    "summary": "La Caisse d’Épargne informe ses clients professionnels d’un incident survenu le 25 décembre sur son service de facturation électronique, opéré par iPaidThat. La banque évoque une exposition possible des raisons sociales et des IBAN. Elle indique que les factures, les documents comptables, les identifiants de connexion, les données de cartes et les soldes sont restés à l’abri. Selon la banque, iPaidThat a suspendu les accès concernés, corrigé la faille et renforcé la surveillance. La banque indique que le service est resté opérationnel et qu’elle et son prestataire ont prévenu les autorités compétentes et déposé plainte.",
+    "title": "iPaidThat, BPCE confirme une exposition de raisons sociales et d’IBAN",
+    "summary": "L’incident du 25 décembre chez iPaidThat a d’abord été signalé aux clients professionnels de la Caisse d’Épargne. Dans une réponse publiée le 31 décembre par Tom’s Guide, BPCE confirme que l’enquête a établi une exposition de raisons sociales et d’IBAN. La notification de Banque Populaire, relayée le 1er janvier par FrenchBreaches, indique que ces mêmes données ont pu être exposées chez ses clients professionnels. Les banques déclarent que les services sont restés opérationnels après sécurisation.",
     "status": "monitoring",
     "startedAt": "2026-12-25",
     "detectedAt": null,
     "firstReportedAt": "2026-12-30",
     "firstObservedAt": "2026-12-30",
     "resolutionReportedAt": null,
-    "updatedAt": "2026-12-30",
-    "checkedAt": "2026-12-30",
+    "updatedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "sourceIds": [
-      "frenchbreaches-ipaidthat-20261230"
+      "frenchbreaches-ipaidthat-20261230",
+      "tomsguide-bpce-ipaidthat-20261231",
+      "frenchbreaches-banque-populaire-ipaidthat-20270101"
     ],
-    "limitations": "FrenchBreaches a publié la notification client le 30 décembre. Le nombre d’entreprises concernées, une extraction de données et un impact sur les échanges réglementaires restent à établir. La notification concerne les clients professionnels de la Caisse d’Épargne."
+    "limitations": "BPCE confirme une exposition sans en chiffrer le périmètre. Une extraction de données et un impact sur les échanges réglementaires restent à établir. Les notifications excluent une exposition des factures, documents comptables, identifiants, données de cartes et soldes."
+  },
+  {
+    "id": "sellsy-securite-20261230",
+    "platformSlugs": [
+      "sellsy"
+    ],
+    "kind": "security",
+    "scope": "publisher_service",
+    "verification": "relayed_notice",
+    "affectedService": "Environnement de test et module Rapports de Sellsy",
+    "title": "Sellsy, accès non autorisé à des données du module Rapports",
+    "summary": "Dans une notification client relayée par FrenchBreaches le 1er janvier, Sellsy indique avoir détecté et coupé le 30 décembre un accès non autorisé à un environnement de test. L’accès remonterait au moins au 21 décembre. Une partie des données du module Rapports a été consultée les 24 et 25 décembre. Sellsy cite notamment des coordonnées professionnelles, des données de ventes et de paiement, des IBAN, des BIC et des informations sur les mandats SEPA. La notification annonce une suspension préventive à partir du 31 décembre à 18 h, heure de Paris. Elle conditionne la reprise aux vérifications de sécurité.",
+    "status": "investigating",
+    "startedAt": null,
+    "detectedAt": "2026-12-30",
+    "firstReportedAt": "2027-01-01",
+    "firstObservedAt": "2027-01-02",
+    "resolutionReportedAt": null,
+    "updatedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
+    "sourceIds": [
+      "frenchbreaches-sellsy-20270101"
+    ],
+    "limitations": "Le nombre de clients concernés, une extraction de données et l’accès à certains documents partagés restent à établir. Sellsy exclut à ce stade les mots de passe et les données de cartes de paiement. La notification situe l’accès dans les données du logiciel. Le périmètre des flux réglementaires reste à préciser."
+  },
+  {
+    "id": "sellsy-suspension-20261231",
+    "platformSlugs": [
+      "sellsy"
+    ],
+    "kind": "availability",
+    "scope": "publisher_service",
+    "verification": "primary_notice",
+    "affectedService": "Application Sellsy",
+    "title": "Sellsy suspend son application et vise une reprise le 4 janvier",
+    "summary": "Le 2 janvier, l’application Sellsy affiche une maintenance et répond en HTTP 503. La page d’état signale une indisponibilité majeure. Le portail annonce une réouverture le 4 janvier à 9 h, heure de Paris.",
+    "status": "identified",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2027-01-02",
+    "firstObservedAt": "2027-01-02T11:02:37Z",
+    "resolutionReportedAt": null,
+    "updatedAt": "2027-01-02",
+    "checkedAt": "2027-01-02",
+    "sourceIds": [
+      "sellsy-application-maintenance-20270102",
+      "sellsy-public-status-20270102"
+    ],
+    "limitations": "Le 4 janvier à 9 h est l’horaire annoncé. L’heure de reprise effective et l’impact sur les échanges de la plateforme agréée restent à confirmer. Cette suspension fait suite au même incident que l’avis de sécurité Sellsy."
   }
 ]
