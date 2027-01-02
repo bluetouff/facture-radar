@@ -80,7 +80,7 @@ export function validateIncidents(input: unknown): PlatformIncident[] {
 }
 export const platformIncidents = validateIncidents(rawIncidents);
 export const incidentScopeLabels = { pa: "Facturation électronique", publisher_service: "Application de l’éditeur", upstream: "Dépendance externe", connected_service: "Service connecté à la PA", ecosystem_service: "Service hors annuaire PA" } as const;
-export const incidentVerificationLabels = { primary_notice: "Avis officiel", relayed_notice: "Notification relayée", reported_claim: "Revendication non confirmée" } as const;
+export const incidentVerificationLabels = { primary_notice: "Avis officiel", relayed_notice: "Notification relayée", reported_claim: "Signalement non confirmé" } as const;
 export const incidentStatusLabels = { investigating: "Investigation annoncée", identified: "Cause identifiée", monitoring: "Sous surveillance", resolved: "Résolution annoncée", unknown: "État non précisé" } as const;
 
 const httpsUrl = z.url().refine(value => new URL(value).protocol === "https:" && !new URL(value).username && !new URL(value).password);
@@ -1473,12 +1473,12 @@ for (const item of incidentCoverage) {
     if (!source || source.accessedAt > item.checkedAt) throw new Error(`Preuve de couverture invalide : ${id}`);
   }
 }
-export const incidentWatchLimit = "Ce journal réunit les avis des éditeurs, les notifications relayées et les revendications à confirmer. Chaque signalement précise son niveau de confirmation et le service concerné. Certains avis se recoupent. La couverture reste partielle ; l’évaluation de la disponibilité et de la sécurité exige aussi des mesures techniques et des audits.";
+export const incidentWatchLimit = "Ce journal réunit les avis des éditeurs, les notifications relayées et les signalements à confirmer. Chaque signalement précise son niveau de confirmation et le service concerné. Certains avis se recoupent. La couverture reste partielle ; l’évaluation de la disponibilité et de la sécurité exige aussi des mesures techniques et des audits.";
 export const securityReview = {
   checkedAt: INCIDENT_WATCH_CHECKED_AT,
   status: "public_search_completed" as const,
   platformCount: incidentResearch.length,
-  note: "La recherche nominative des 159 PA date du 12 décembre. Les 32 sources de collecte ont été relues le 24 décembre. Le relevé du 2 janvier complète l’avis iPaidThat et ajoute l’incident Sellsy.",
+  note: "La recherche nominative des 159 PA date du 12 décembre. Les 32 sources de collecte ont été relues le 24 décembre. Le relevé du 2 janvier complète iPaidThat et documente les avis Sellsy et le signalement Clémentine.",
   sourceIds: ["tradeshift-php-notice-20261022","tradeshift-php-review-20261118","axway-php-response-20261023","axonaut-claim-20260629","fiducial-security-20261001","aife-vosfactures-reprise-20261004","aife-vosfactures-20261002","factuali-notification-relayed-20261001","fuitesinfos-vosfactures-20261001","fakturownia-security-20260929","cert-fr-sap-20260908","cert-fr-sap-20261013","sap-patch-day-20261013","blg-security-20260810","frenchbreaches-welyb-20260915","welyb-cecurity-integration","frenchbreaches-zenfirst-20260917","zenfirst-integration-20260920","frenchbreaches-altagem-20260921","altagem-iopole-integration-20260923","frenchbreaches-faktus-20260919","faktus-financement-20260923","cert-fr-sap-20261110","tradeshift-java-notice-20261124","macompta-security-20261202","sia-habitat-maileva-20261127","axway-marketplace-vulnerability-20261130","macompta-reprise-20261204","oxatis-security-20261207","cert-fr-sap-20261208","moselis-maileva-20261211","esker-maintenance-20261211","macompta-notification-20261209","ramirent-basware-20261222","engie-belgique-basware-20261224","frenchbreaches-ipaidthat-20261230","frenchbreaches-banque-populaire-ipaidthat-20270101","tomsguide-bpce-ipaidthat-20261231","frenchbreaches-sellsy-20270101"],
   findings: [
     {"platformSlug":"esker","type":"vulnerability_advisory","title":"Esker déploie des correctifs Microsoft à titre préventif","note":"Le 11 décembre, Esker annonce une intervention sur ses environnements de production. Il prévient les utilisateurs de possibles déconnexions, difficultés de connexion et ralentissements temporaires. Cette annonce décrit un risque de perturbation pendant la maintenance.","sourceIds":["esker-maintenance-20261211"]},

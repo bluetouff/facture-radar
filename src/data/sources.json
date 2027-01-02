@@ -6534,5 +6534,29 @@
     "url": "https://status.sellsy.com/",
     "type": "documentation",
     "accessedAt": "2027-01-02"
+  },
+  {
+    "id": "cyberattaque-clementine-20270102",
+    "publisher": "Cyberattaque.org",
+    "title": "Clémentine, faux remboursements et formulaire suspect signalés",
+    "url": "https://www.cyberattaque.org/clementine-fr-une-possible-cyberattaque-inquiete-les-clients-du-cabinet-comptable/",
+    "type": "press",
+    "accessedAt": "2027-01-02"
+  },
+  {
+    "id": "frenchbreaches-clementine-20270101",
+    "publisher": "FrenchBreaches",
+    "title": "Signalements de courriels de faux remboursement chez Clémentine",
+    "url": "https://frenchbreaches.com/blog/clementine-piratage-suspecte-faux-remboursements",
+    "type": "press",
+    "accessedAt": "2027-01-02"
+  },
+  {
+    "id": "teamsystem-sellsy-clementine-20250924",
+    "publisher": "TeamSystem",
+    "title": "TeamSystem confirme ses acquisitions de Sellsy et de Clémentine",
+    "url": "https://www.teamsystem.com/media/files/1619_CS_TeamSystem-Sellsy_ENG.pdf",
+    "type": "documentation",
+    "accessedAt": "2027-01-02"
   }
 ]

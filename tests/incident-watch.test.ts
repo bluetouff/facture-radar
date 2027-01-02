@@ -134,7 +134,7 @@ test("revue du 4 octobre : alertes regroupées et attribution limitée au servic
   assert.equal(fiducial.verification, "primary_notice");
   assert.equal(fiducial.resolutionReportedAt, null);
   assert.equal(welyb.status, "resolved");
-  assert.equal(platformIncidents.filter(event => event.kind === "security").length, 15);
+  assert.equal(platformIncidents.filter(event => event.kind === "security").length, 16);
 });
 
 test("nouvelles précisions de fiches : droits, portabilité et prix sans extrapolation", () => {
@@ -169,7 +169,7 @@ test("dates au jour près, détection et résolution sans date restent fidèles 
 });
 
 test("les avis distinguent PA, application et dépendance sans durée inventée", () => {
-  assert.equal(platformIncidents.length, 202);
+  assert.equal(platformIncidents.length, 203);
   assert.equal(platformIncidents.filter(event => event.scope === "pa").length, 37);
   assert.equal(platformIncidents.find(event => event.id === "esker-french-b2b-20260915")!.status, "unknown");
   assert.equal(incidentsForPlatform("pennylane").incidents.find(event => event.id === "pennylane-rqvcqnkmj9bl")?.scope, "publisher_service");
@@ -202,7 +202,7 @@ test("revue du 10 octobre : avis regroupés, onboarding et connecteur hors PA", 
   const catchup = platformIncidents.find(event => event.id === "welyb-envois-20260925")!;
   assert.equal(catchup.status, "resolved");
   assert.equal(catchup.resolutionReportedAt, "2026-10-08");
-  assert.equal(platformIncidents.filter(event => event.kind === "security").length, 15);
+  assert.equal(platformIncidents.filter(event => event.kind === "security").length, 16);
 });
 
 test("revue du 14 octobre : flux français, dépendance et avis sans date restent distincts", () => {
@@ -310,7 +310,7 @@ test("les nouvelles alertes de service, la notification Moselis et la maintenanc
   assert.equal(notices[0]!.id, "maileva-security-confirmation-20261115");
   assert.equal(notices[0]!.updatedAt, "2026-12-11");
   assert.equal(notices[0]!.detectedAt, null);
-  assert.equal(platformIncidents.filter(item => item.kind === "security").length, 15);
+  assert.equal(platformIncidents.filter(item => item.kind === "security").length, 16);
   assert.ok(securityReview.findings.some(item => item.sourceIds.includes("esker-maintenance-20261211")));
   assert.ok(!platformIncidents.some(item => item.sourceIds.includes("esker-maintenance-20261211")));
 });
@@ -525,7 +525,7 @@ test("Zenfirst reste hors des fiches PA et sa revendication demeure qualifiée d
   assert.equal(corpus.incidents.find(item => item.id === event.id)?.verification, "reported_claim");
   for (const change of [{ platformSlugs: ["cecurity"] }, { affectedService: undefined }, { verification: "primary_notice" }, { status: "resolved" }, { scope: "pa" }]) assert.throws(() => validateIncidents([{ ...event, ...change }]));
   const xml = renderIncidentRss([event]);
-  assert.match(xml, /Revendication non confirmée/);
+  assert.match(xml, /Signalement non confirmé/);
   assert.match(xml, /Service hors annuaire PA/);
   assert.match(xml, /impact sur une PA est non documenté/);
   assert.ok(!xml.includes("<pubDate>"));
@@ -560,7 +560,7 @@ test("une mise à jour est détectée sans répéter un avis inchangé", () => {
 });
 test("API et MCP présentent incidents, couverture et mêmes sources", () => {
   const result = getResourceByUri("pacheck://corpus/incidents", {revision:"test",builtAt:"2026-09-16"}) as ReturnType<typeof incidentWatchCorpus>;
-  assert.equal(result.incidents.length, 202);
+  assert.equal(result.incidents.length, 203);
   assert.deepEqual(getPlatform("esker")!.incidentWatch.incidents, incidentsForPlatform("esker").incidents);
 });
 
@@ -579,7 +579,7 @@ test("Altagem est attribué au service connecté et Faktus reste hors des fiches
   assert.throws(() => validateIncidents([{ ...event, relationship: undefined }]));
   assert.throws(() => validateIncidents([{ ...event, status: "resolved" }]));
   const xml = renderIncidentRss([event]);
-  assert.match(xml, /Revendication non confirmée/);
+  assert.match(xml, /Signalement non confirmé/);
   assert.match(xml, /impact sur la PA Iopole/);
   assert.deepEqual(getPlatform("iopole")!.incidentWatch.incidents, incidentsForPlatform("iopole").incidents);
   const faktus = platformIncidents.find(event => event.id === "faktus-claim-20260919")!;
@@ -690,6 +690,21 @@ test("Sellsy : la suspension annoncée et l’accès aux rapports forment deux a
   assert.deepEqual(suspension.sourceIds, ["sellsy-application-maintenance-20270102", "sellsy-public-status-20270102"]);
 });
 
+test("Clémentine reste un signalement hors annuaire PA sans attribution à Sellsy", () => {
+  const event = platformIncidents.find(item => item.id === "clementine-hameconnage-20270101");
+  assert.ok(event);
+  assert.equal(event.kind, "security");
+  assert.equal(event.scope, "ecosystem_service");
+  assert.equal(event.verification, "reported_claim");
+  assert.equal(event.status, "unknown");
+  assert.deepEqual(event.platformSlugs, []);
+  assert.equal(event.firstReportedAt, "2027-01-01");
+  assert.equal(event.startedAt, null);
+  assert.equal(event.resolutionReportedAt, null);
+  assert.equal(incidentsForPlatform("sellsy").incidents.some(item => item.id === event.id), false);
+  assert.deepEqual(event.relationship?.sourceIds, ["teamsystem-sellsy-clementine-20250924"]);
+});
+
 test("chaque PA a une recherche datée ; collecte et incidents restent distincts", () => {
   assert.equal(incidentResearch.length, 159);
   assert.deepEqual([...incidentResearch.map(item => item.platformSlug)].sort(), platforms.map(item => item.slug).sort());
@@ -698,7 +713,7 @@ test("chaque PA a une recherche datée ; collecte et incidents restent distincts
   assert.equal(incidentsForPlatform("abby").security.status, "public_search_completed");
   assert.equal(incidentsForPlatform("weproc").incidents.length, 8);
   assert.equal(incidentsForPlatform("spendesk").incidents.filter(event => event.scope === "pa").length, 3);
-  assert.equal(platformIncidents.filter(event => event.kind === "security").length, 15);
+  assert.equal(platformIncidents.filter(event => event.kind === "security").length, 16);
   assert.ok(incidentWatchCorpus().securityReview.findings.every(finding => ["outside_period", "vulnerability_advisory"].includes(finding.type)));
 });
 

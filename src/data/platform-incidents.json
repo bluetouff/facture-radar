@@ -4681,5 +4681,34 @@
       "sellsy-public-status-20270102"
     ],
     "limitations": "Le 4 janvier à 9 h est l’horaire annoncé. L’heure de reprise effective et l’impact sur les échanges de la plateforme agréée restent à confirmer. Cette suspension fait suite au même incident que l’avis de sécurité Sellsy."
+  },
+  {
+    "id": "clementine-hameconnage-20270101",
+    "platformSlugs": [],
+    "kind": "security",
+    "scope": "ecosystem_service",
+    "verification": "reported_claim",
+    "affectedService": "Cabinet d’expertise comptable en ligne Clémentine",
+    "relationship": {
+      "note": "TeamSystem a annoncé avoir acquis Clémentine et Sellsy. Un lien technique entre les deux incidents reste à établir.",
+      "sourceIds": [
+        "teamsystem-sellsy-clementine-20250924"
+      ]
+    },
+    "title": "Clémentine, des courriels de faux remboursement signalés",
+    "summary": "Le 1er janvier, Cyberattaque.org et FrenchBreaches rapportent des courriels qui se présentent comme envoyés par le cabinet comptable Clémentine et qui promettent un remboursement. Ils invitent leurs destinataires à fournir des coordonnées bancaires. Le 2 janvier, Cyberattaque.org signale aussi une demande de paiement après une étape de vérification sur le site du cabinet.",
+    "status": "unknown",
+    "startedAt": null,
+    "detectedAt": null,
+    "firstReportedAt": "2027-01-01",
+    "firstObservedAt": "2027-01-02",
+    "resolutionReportedAt": null,
+    "updatedAt": "2027-01-02",
+    "checkedAt": "2027-01-02",
+    "sourceIds": [
+      "cyberattaque-clementine-20270102",
+      "frenchbreaches-clementine-20270101"
+    ],
+    "limitations": "L’origine des messages, une compromission du cabinet et une éventuelle fuite de données restent à établir. Clémentine est absente de la liste des plateformes agréées du relevé DGFiP du 12 décembre. En cas de courriel suspect, évitez de saisir vos coordonnées ou d’effectuer un paiement et passez par votre contact habituel."
   }
 ]
